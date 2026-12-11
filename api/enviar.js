@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
   const skip = new Set(['tipo', '_honey', '_subject', '_replyto', 'Como responder']);
   const rows = Object.entries(d).filter(([k]) => !skip.has(k) && !k.startsWith('_')).slice(0, 30).map(([k, v]) => [clip(k, 60), clip(v, 4000)]);
   const to = process.env.MAIL_TO || user;
-  const tx = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });
+  const tx = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass }, connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 12000 });
 
   try {
     if (tipo === 'newsletter') {
@@ -73,7 +73,7 @@ module.exports = async (req, res) => {
     linhas.push('', 'Obrigado,', nome);
     const corpo = linhas.join('\n');
     const meta = `Enviado pelo formulário do site · Ref. ${g('Referência')} · ${g('Recebido em')} · ${g('Dispositivo')} · clicou em: ${g('Clicou em')} · veio de: ${g('Chegou ao site por')} · consentimento RGPD: sim`;
-    await tx.sendMail({
+    const pInterno = tx.sendMail({
       from: { name: nome, address: user }, sender: user, to, replyTo: { name: nome, address: email },
       subject: `Pedido de proposta · ${servico || 'Contabilidade'}${has('Empresa') ? ' · ' + g('Empresa') : ''}`,
       text: corpo + '\n\n--\n' + meta,
@@ -82,8 +82,7 @@ module.exports = async (req, res) => {
     // confirmação para o cliente (se falhar, o pedido já foi entregue)
     const en = d['Idioma do site'] === 'Inglês';
     const primeiro = nome.split(/\s+/)[0];
-    try {
-      await tx.sendMail({
+    const pConf = tx.sendMail({
         from: { name: 'NOXX Accounting for Life', address: user }, to: { name: nome, address: email },
         subject: en ? 'We received your request · NOXX' : 'Recebemos o seu pedido · NOXX',
         html: shell(en ? `Thank you, ${primeiro}` : `Obrigado, ${primeiro}`,
@@ -92,7 +91,10 @@ module.exports = async (req, res) => {
           rows.filter(([k]) => ['Nome', 'E-mail', 'Telefone', 'Empresa', 'Perfil', 'Serviço pretendido', 'Mensagem', 'Referência'].includes(k)),
           en ? 'If you need to add anything, simply reply to this e-mail.' : 'Se precisar de acrescentar alguma coisa, basta responder a este e-mail.')
       });
-    } catch (e) { console.warn('confirmação falhou', e.message); }
+    // os dois e-mails seguem em paralelo; a confirmação pode falhar sem afetar o pedido
+    const [ri, rc] = await Promise.allSettled([pInterno, pConf]);
+    if (rc.status === 'rejected') console.warn('confirmação falhou', rc.reason && rc.reason.message);
+    if (ri.status === 'rejected') throw ri.reason;
     return res.status(200).json({ success: true });
   } catch (e) {
     console.error('envio falhou', e.message);
