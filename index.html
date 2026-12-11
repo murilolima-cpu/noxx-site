@@ -879,8 +879,11 @@ $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 /* form 3 passos */
 let fpg=0,fprof=-1,sending=false;
 const FORM_TO='financeiro@noxx.pt';
+const W3KEY=''; // chave Web3Forms (web3forms.com) ligada a financeiro@noxx.pt; vazia = FormSubmit
 async function sendForm(data){if($('f-hp')&&$('f-hp').value)return true;
- try{const r=await fetch('https://formsubmit.co/ajax/'+FORM_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({_template:'table',_captcha:'false'},data))});
+ try{let url='https://formsubmit.co/ajax/'+FORM_TO,body=Object.assign({_template:'table',_captcha:'false'},data);
+  if(W3KEY){body={access_key:W3KEY,from_name:'Site NOXX'};for(const k in data){if(k==='_subject')body.subject=data[k];else if(k==='_replyto')body.replyto=data[k];else body[k]=data[k]}url='https://api.web3forms.com/submit'}
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));const ok=r.ok&&(j.success===true||j.success==='true');
   if(!ok){window.lastFormMsg=(j&&j.message)||('HTTP '+r.status);console.warn('FormSubmit:',r.status,j)}return ok}catch(e){window.lastFormMsg=String(e);console.warn('FormSubmit:',e);return false}}
 function renderForm(){const d=D[L];
