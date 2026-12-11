@@ -399,7 +399,8 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
 .nw.ft p{color:#d4e0ec;font-size:17px}
 .nw.ft time{color:#b9cadb}.nw.ft a.go{color:#fff}.nw.ft .src{background:rgba(255,255,255,.14);color:#fff}
 .nwn{margin-top:30px;color:var(--soft);font-size:13.5px;max-width:80ch}
-.nl{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.nl{background:var(--navy);color:#fff;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.12)}
+.nl label a{color:#fff;text-decoration:underline}
 .nl .wrap{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;padding-top:70px;padding-bottom:70px}
 .nl svg.bk{position:absolute;inset:0;width:100%;height:100%}
 .nl h2{font-size:clamp(28px,3.2vw,42px)}
@@ -568,19 +569,6 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
  </div>
 </section>
 
-<!-- NEWSLETTER -->
-<section class="nl" id="newsletter">
- <svg class="bk" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gnl" x1="0" x2="1"><stop offset="0" stop-color="#16385F"/><stop offset="1" stop-color="#2b5582"/></linearGradient></defs><rect width="1600" height="400" fill="url(#gnl)"/><g fill="none" stroke-linecap="round"><path d="M1150 -40l300 480" stroke="#fff" stroke-opacity=".07" stroke-width="110"/><path d="M1080 460l120-170" stroke="#9DB03F" stroke-opacity=".45" stroke-width="110"/></g></svg>
- <div class="wrap">
-  <div class="rv"><span class="lbl" style="color:#cfe0a0">Newsletter</span><h2 style="margin-top:10px" data-i="l0">O essencial da fiscalidade, uma vez por mês</h2><p data-i="l1">Prazos do mês, alterações da lei e o que significam para si. Sem spam; pode cancelar quando quiser.</p></div>
-  <form class="nlf rv d1" id="nlf" novalidate>
-   <div class="nlr"><input id="nl-e" type="email" placeholder="O seu e-mail" data-ph="l2" autocomplete="email" aria-label="E-mail"><button type="submit"><span data-i="l3">Subscrever</span><span class="ar"></span></button></div>
-   <label><input type="checkbox" id="nl-ok"><span data-i="l4">Aceito receber a newsletter da NOXX e sei que posso cancelar a qualquer momento. <a href="privacidade.html" target="_blank">Privacidade</a></span></label>
-   <div class="nlm" id="nlm" role="status"></div>
-  </form>
- </div>
-</section>
-
 <!-- AGENDA -->
 <section class="pad agd" id="agenda">
  <div class="wrap">
@@ -718,6 +706,19 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
   </div>
  </div>
 </section>
+<!-- NEWSLETTER -->
+<section class="nl" id="newsletter">
+ <svg class="bk" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gnl" x1="0" x2="1"><stop offset="0" stop-color="#16385F"/><stop offset="1" stop-color="#2b5582"/></linearGradient></defs><rect width="1600" height="400" fill="url(#gnl)"/><g fill="none" stroke-linecap="round"><path d="M1150 -40l300 480" stroke="#fff" stroke-opacity=".07" stroke-width="110"/><path d="M1080 460l120-170" stroke="#9DB03F" stroke-opacity=".45" stroke-width="110"/></g></svg>
+ <div class="wrap">
+  <div class="rv"><span class="lbl" style="color:#cfe0a0">Newsletter</span><h2 style="margin-top:10px" data-i="l0">O essencial da fiscalidade, uma vez por mês</h2><p data-i="l1">Prazos do mês, alterações da lei e o que significam para si. Sem spam; pode cancelar quando quiser.</p></div>
+  <form class="nlf rv d1" id="nlf" novalidate>
+   <div class="nlr"><input id="nl-e" type="email" placeholder="O seu e-mail" data-ph="l2" autocomplete="email" aria-label="E-mail"><button type="submit"><span data-i="l3">Subscrever</span><span class="ar"></span></button></div>
+   <label><input type="checkbox" id="nl-ok"><span data-i="l4">Aceito receber a newsletter da NOXX e sei que posso cancelar a qualquer momento. <a href="privacidade.html" target="_blank">Privacidade</a></span></label>
+   <div class="nlm" id="nlm" role="status"></div>
+  </form>
+ </div>
+</section>
+
 </main>
 
 <footer>
