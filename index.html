@@ -596,7 +596,7 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
    <div class="lst rv d1">
     <div class="hd"><h3 data-i="a7">Agenda</h3><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></div>
     <div id="evs"></div>
-    <div class="ft"><small data-i="a8">Datas gerais habituais. Podem mudar por lei ou prorrogação; confirmamos sempre o seu caso.</small><a class="bt sm" href="#contactos"><span data-i="a9">Receber lembretes</span><span class="ar"></span></a></div>
+    <div class="ft"><small data-i="a8">Datas gerais habituais. Podem mudar por lei ou prorrogação; confirmamos sempre o seu caso.</small><a class="bt sm" href="#newsletter"><span data-i="a9">Receber lembretes</span><span class="ar"></span></a></div>
    </div>
   </div>
  </div>
@@ -706,12 +706,13 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
      </div></div>
     <div class="pg" data-pg="2"><h3 data-i="e9">Conte-nos o seu caso</h3><p class="sub" data-i="e10">Passo 3 de 3 · Quanto mais detalhe, melhor a proposta</p>
      <div class="fl"><textarea id="f-m" placeholder=" "></textarea><label for="f-m" data-i="e11">Mensagem</label></div>
+     <input type="text" id="f-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
      <label class="cb"><input type="checkbox" id="f-ok"><span data-i="e12">Li e aceito a <a href="privacidade.html" target="_blank">política de privacidade</a> e autorizo o tratamento dos meus dados para resposta a este pedido.</span></label></div>
     <p class="fe" id="e-err" role="alert"></p>
     <div class="nav3"><button type="button" class="bt gh" id="e-back" style="visibility:hidden"><span class="ar bk"></span><span data-i="e13">Voltar</span></button><button type="submit" class="bt" id="e-next"><span id="e-nl">Continuar</span><span class="ar"></span></button></div>
    </form>
    <div class="ok" id="done" role="status" tabindex="-1"><svg viewBox="0 0 40 40"><use href="#xm"/></svg><h3 data-i="e14">Pedido enviado</h3><div id="done-t"></div><button type="button" class="bt gh" id="e-new"><span data-i="e16">Novo pedido</span></button></div>
-   <p class="fnote" data-i="c15">Pré-visualização: no site final, o pedido segue para financeiro@noxx.pt.</p>
+   <p class="fnote" data-i="c15">O pedido é enviado para a nossa equipa e respondemos em dias úteis.</p>
    </div>
   </div>
  </div>
@@ -743,7 +744,7 @@ a0:'Deadlines that matter',a1:'Next deadline',a2:'days',a3:'hours',a4:'min',a5:'
 b0:'More than numbers,',b0b:'a relationship of trust',b1:'Since 1972 NOXX has supported companies and families in Lisbon. Today we are a multidisciplinary team of certified accountants, with clients from more than 20 nationalities.',b2:'We turn tax into clear decisions, anticipate deadlines and stay close all year round, not only when returns are due.',b3:"Let's talk",
 i0:'New to Portugal?',i0b:'We speak your language.',i1:'If you have recently arrived in Portugal or want to open a business here, we explain the Portuguese tax system simply and handle the legal obligations so you can start with confidence.',i2:'Talk to our international team',i3:'nationalities supported',i4:'service',i5:'team, from start to finish',
 n6:'News',w0:'Tax news',w1:'News selected by NOXX from the Order of Certified Accountants, the State Budget and specialist press. Summaries are ours: always read the original source and talk to us before deciding.',l0:'The essentials of tax, once a month',l1:'This month\'s deadlines, changes in the law and what they mean for you. No spam; unsubscribe anytime.',l2:'Your e-mail',l3:'Subscribe',l4:'I agree to receive the NOXX newsletter and know I can unsubscribe at any time. <a href="privacidade.html" target="_blank">Privacy</a>',q0:'Frequently asked questions',q1:"Can't find what you need? Call or write to us: we reply on business days.",r0:'Careers',r1:"We're hiring: Accounting Technician",r2:'Send CV',
-c0:'Contact us',c1:'Phone',c2:'Address',c3:'Hours',c4:'Monday to Friday<br>9:00–13:00 · 14:00–18:00',c5:'Already a NOXX client? Your review helps others find us.',c6:'Review us on Google',c7:'Request a proposal',c8:'General enquiry',c9:'Name',c10:'Company (optional)',c11:'Phone',c12:'Profile',c13:'How can we help?',c14:'I agree that NOXX may use this data to reply to my request.',c15:'Preview: on the live site, the request goes to financeiro@noxx.pt.',c16:'Send request',c17:'Thank you!',c18:'We received your request and will reply on business days. (Preview: nothing was sent.)',ce:'Required',ce2:'Invalid e-mail',
+c0:'Contact us',c1:'Phone',c2:'Address',c3:'Hours',c4:'Monday to Friday<br>9:00–13:00 · 14:00–18:00',c5:'Already a NOXX client? Your review helps others find us.',c6:'Review us on Google',c7:'Request a proposal',c8:'General enquiry',c9:'Name',c10:'Company (optional)',c11:'Phone',c12:'Profile',c13:'How can we help?',c14:'I agree that NOXX may use this data to reply to my request.',c15:'Your request goes to our team and we reply on business days.',c16:'Send request',c17:'Thank you!',c18:'We received your request and will reply on business days. (Preview: nothing was sent.)',ce:'Required',ce2:'Invalid e-mail',
 o1:'Certified accountants since 1972',o2:'Companies',o3:'Freelancers',o4:'Individuals',o5:'Follow us',o6:'Complaints Book',o7:'© 2026 NOXX. All rights reserved.',o8:'Privacy policy',o9:'Cookies',o10:'Dispute resolution',o11:'Legal information',o12:'Certified accountants registered with the OCC',k1:'Call'};
 const PT={};document.querySelectorAll('[data-i]').forEach(e=>{PT[e.dataset.i]??=e.innerHTML});
 
@@ -774,9 +775,9 @@ const D={pt:{
   [4,'OE 2027','2026-11-24','Dedução das rendas sobe para 1.000 €','O limite da dedução à coleta passa de 900 € para 1.000 €, e até 1.100 € para rendimentos mais baixos.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',4,0],
   [4,'OE 2027','2026-11-24','IRS Jovem mantém-se em 2027','O regime continua a aplicar-se a jovens até aos 35 anos, nos primeiros dez anos de rendimentos do trabalho.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',4,0],
   [1,'Ordem','2026-12-04','PPR: vantagens fiscais à entrada e à saída','Artigo técnico da Ordem sobre como os PPR podem servir também de alternativa de investimento, tendo em conta as regras de resgate.','https://www.occ.pt/pt-pt/noticias/ppr-beneficios-fiscais-entrada-e-tributacao-favoravel-saida',4,1]],
- nlok:'Obrigado! (Pré-visualização: a subscrição não foi registada.)',nlbad:'Indique um e-mail válido e aceite a subscrição.',
+ nlok:'Obrigado! A sua subscrição foi registada.',nlfail:'Não foi possível registar agora. Tente novamente mais tarde.',nlbad:'Indique um e-mail válido e aceite a subscrição.',
  pf:['Empresa','Independente / ENI','Particular','Internacional'],
- f3:{next:'Continuar',send:'Enviar pedido',other:'Ainda não sei / outro assunto',err0:'Escolha o seu perfil para continuar.',err1:'Indique o seu nome e um e-mail válido.',err2:'Para enviar, aceite o tratamento dos dados.',thanks:'Obrigado, {n}. Recebemos o seu pedido e respondemos em dias úteis. (Pré-visualização: nada foi enviado.)',l1:'Perfil',l2:'Serviço'}
+ svcta:'Pedir proposta para este serviço',f3:{next:'Continuar',send:'Enviar pedido',other:'Ainda não sei / outro assunto',err0:'Escolha o seu perfil para continuar.',err1:'Indique o seu nome e um e-mail válido.',err2:'Para enviar, aceite o tratamento dos dados.',thanks:'Obrigado, {n}. Recebemos o seu pedido e respondemos em dias úteis.',sending:'A enviar…',fail:'Não foi possível enviar agora. Tente novamente ou escreva para <a href="mailto:financeiro@noxx.pt">financeiro@noxx.pt</a>.',l1:'Perfil',l2:'Serviço'}
 },en:{
  slides:['Since 1972 alongside companies and families','20+ nationalities, one team','We are NOXX. Accounting for life.'],
  cats:['All','Individuals','Companies','Freelancers','International'],
@@ -804,9 +805,9 @@ const D={pt:{
   [4,'Budget 2027','2026-11-24','Rent deduction rises to €1,000','The tax credit limit rises from €900 to €1,000, and up to €1,100 for lower incomes.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',4,0],
   [4,'Budget 2027','2026-11-24','IRS Jovem continues in 2027','The regime still applies to young people up to age 35, for their first ten years of work income.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',4,0],
   [1,'Order','2026-12-04','PPR retirement plans: tax advantages in and out','A technical article from the Order on how PPR plans can also work as an investment option, considering the withdrawal rules.','https://www.occ.pt/pt-pt/noticias/ppr-beneficios-fiscais-entrada-e-tributacao-favoravel-saida',4,1]],
- nlok:'Thank you! (Preview: the subscription was not saved.)',nlbad:'Enter a valid e-mail and accept the subscription.',
+ nlok:'Thank you! Your subscription has been saved.',nlfail:'We could not save it right now. Please try again later.',nlbad:'Enter a valid e-mail and accept the subscription.',
  pf:['Company','Freelancer / sole trader','Individual','International'],
- f3:{next:'Continue',send:'Send request',other:'Not sure yet / other matter',err0:'Choose your profile to continue.',err1:'Please enter your name and a valid e-mail.',err2:'To send, please accept the data processing.',thanks:'Thank you, {n}. We received your request and will reply on business days. (Preview: nothing was sent.)',l1:'Profile',l2:'Service'}
+ svcta:'Request a proposal for this service',f3:{next:'Continue',send:'Send request',other:'Not sure yet / other matter',err0:'Choose your profile to continue.',err1:'Please enter your name and a valid e-mail.',err2:'To send, please accept the data processing.',thanks:'Thank you, {n}. We received your request and will reply on business days.',sending:'Sending…',fail:'We could not send it right now. Please try again or write to <a href="mailto:financeiro@noxx.pt">financeiro@noxx.pt</a>.',l1:'Profile',l2:'Service'}
 }};
 let L='pt';
 
@@ -851,7 +852,7 @@ document.querySelectorAll('.odo').forEach(buildOdo);
 
 /* services */
 let open=0;
-function renderSv(){$('svl').innerHTML=D[L].sv.map((s,i)=>`<div class="sv${i===open?' op':''}"><button type="button" aria-expanded="${i===open}" data-k="${i}"><span class="no">0${i+1}</span><h3>${s[0]}</h3><span class="pm"><svg width="18" height="18"><use href="#pl"/></svg></span></button><div class="bd"><div><div class="in2"><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div></div>`).join('')}
+function renderSv(){$('svl').innerHTML=D[L].sv.map((s,i)=>`<div class="sv${i===open?' op':''}"><button type="button" aria-expanded="${i===open}" data-k="${i}"><span class="no">0${i+1}</span><h3>${s[0]}</h3><span class="pm"><svg width="18" height="18"><use href="#pl"/></svg></span></button><div class="bd"><div><div class="in2"><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="bt sm" href="#contactos" data-sv="${i}"><span>${D[L].svcta}</span><span class="ar"></span></a></div></div></div></div>`).join('')}
 $('svl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;open=open===k?-1:k;document.querySelectorAll('.sv').forEach((s,i)=>{s.classList.toggle('op',i===open);s.firstChild.setAttribute('aria-expanded',i===open)})});
 
 /* agenda */
@@ -873,7 +874,11 @@ function renderRest(){const d=D[L];
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.parentElement;const o=!q.classList.contains('op');q.classList.toggle('op',o);b.setAttribute('aria-expanded',o)});
 
 /* form 3 passos */
-let fpg=0,fprof=-1;
+let fpg=0,fprof=-1,sending=false;
+const FORM_TO='financeiro@noxx.pt';
+async function sendForm(data){if($('f-hp')&&$('f-hp').value)return true;
+ try{const r=await fetch('https://formsubmit.co/ajax/'+FORM_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({_template:'table',_captcha:'false'},data))});
+  const j=await r.json().catch(()=>({}));return r.ok&&(j.success===true||j.success==='true')}catch(e){return false}}
 function renderForm(){const d=D[L];
  $('e-t').innerHTML=d.pf.map((p,i)=>`<label><input type="radio" name="perfil" value="${i}"${i===fprof?' checked':''}><span>${p}</span></label>`).join('');
  const sel=$('e-s'),v=sel.selectedIndex;sel.innerHTML=d.sv.map(x=>`<option>${x[0]}</option>`).join('')+`<option>${d.f3.other}</option>`;sel.selectedIndex=Math.max(0,v);
@@ -890,12 +895,15 @@ $('fm').addEventListener('submit',e=>{e.preventDefault();const t=D[L].f3,er=$('e
   n.parentElement.classList.toggle('err',!okn);m.parentElement.classList.toggle('err',!oke);
   if(!okn||!oke){er.textContent=t.err1;(okn?m:n).focus();return}return showPg(2)}
  const c=$('f-ok');c.parentElement.classList.toggle('err',!c.checked);if(!c.checked){er.textContent=t.err2;return}
+ if(sending)return;sending=true;const nb=$('e-next');nb.disabled=true;$('e-nl').textContent=t.sending;
+ sendForm({_subject:'Pedido de proposta pelo site · '+D[L].pf[fprof]+' · '+$('f-n').value.trim(),Perfil:D[L].pf[fprof],'Serviço':$('e-s').value,Nome:$('f-n').value.trim(),'E-mail':$('f-e').value.trim(),Telefone:$('f-t').value.trim()||'-',Empresa:$('f-c').value.trim()||'-',Mensagem:$('f-m').value.trim()||'-',Idioma:L.toUpperCase(),_replyto:$('f-e').value.trim()}).then(ok=>{sending=false;nb.disabled=false;$('e-nl').textContent=t.send;if(!ok){er.innerHTML=t.fail;return}
  const nm=$('f-n').value.trim().split(/\s+/)[0];
  $('done-t').innerHTML=`<p>${t.thanks.replace('{n}',nm.replace(/[<>&]/g,''))}</p><dl><dt>${t.l1}</dt><dd>${D[L].pf[fprof]}</dd><dt>${t.l2}</dt><dd>${$('e-s').value}</dd><dt>E-mail</dt><dd>${$('f-e').value.trim().replace(/[<>&]/g,'')}</dd></dl>`;
- const w=document.querySelector('.fw');w.classList.add('sent');$('done').focus({preventScroll:true})});
+ const w=document.querySelector('.fw');w.classList.add('sent');$('done').focus({preventScroll:true})})});
 $('e-new').addEventListener('click',()=>{$('fm').reset();fprof=-1;renderForm();showPg(0);document.querySelector('.fw').classList.remove('sent')});
 ['f-n','f-e'].forEach(id=>$(id).addEventListener('input',e=>{e.target.parentElement.classList.remove('err');$('e-err').textContent=''}));
 $('f-ok').addEventListener('change',e=>{e.target.parentElement.classList.remove('err');$('e-err').textContent=''});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b){$('e-s').selectedIndex=+b.dataset.sv;showPg(0)}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pre]');if(!a)return;fprof=+a.dataset.pre;renderForm();showPg(0)});
 
 
@@ -910,7 +918,9 @@ function renderNews(){const d=D[L];
  let first=true;
  $('news').innerHTML=d.news.map(n=>{const ok=match(n);const ft=ok&&first;if(ok)first=false;return `<article class="nw${ft?' ft':''}${ok?'':' hide'}"><div class="mt"><span class="src${n[7]?' occ':''}">${n[1]}</span><time datetime="${n[2]}">${nd(n[2])}</time></div><h3>${n[3]}</h3><p>${n[4]}</p><a class="go" href="${n[5]}" target="_blank" rel="noopener">${d.read} ${EXT}</a></article>`}).join('')}
 $('nchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ncat=+b.dataset.c;renderNews()});
-$('nlf').addEventListener('submit',e=>{e.preventDefault();const v=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('nl-e').value.trim())&&$('nl-ok').checked;const m=$('nlm');m.className='nlm'+(v?'':' bad');m.textContent=v?D[L].nlok:D[L].nlbad;if(v){$('nl-e').value='';$('nl-ok').checked=false}});
+$('nlf').addEventListener('submit',async e=>{e.preventDefault();const em=$('nl-e').value.trim(),v=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)&&$('nl-ok').checked;const m=$('nlm');if(!v){m.className='nlm bad';m.textContent=D[L].nlbad;return}
+ m.className='nlm';m.textContent=D[L].f3.sending;const ok=await sendForm({_subject:'Nova subscrição da newsletter (site)','E-mail':em,Idioma:L.toUpperCase(),Consentimento:'Sim, '+new Date().toISOString()});
+ m.className='nlm'+(ok?'':' bad');m.textContent=ok?D[L].nlok:D[L].nlfail;if(ok){$('nl-e').value='';$('nl-ok').checked=false}});
 
 /* i18n */
 function apply(){const T=L==='en'?EN:PT;document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;if(T[k]!=null)e.innerHTML=T[k]});
