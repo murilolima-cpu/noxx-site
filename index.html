@@ -1,490 +1,933 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noxx Accounting for Life</title>
-<meta name="description" content="Contabilidade, fiscalidade e gestão em Lisboa desde 1972. Empresas, particulares e clientes internacionais.">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOXX · Proposta C</title>
+<meta name="description" content="NOXX Accounting for Life & Partners: contabilistas certificados em Lisboa desde 1972. Contabilidade, fiscalidade, IRS, processamento salarial e consultoria para empresas, trabalhadores independentes, particulares e clientes internacionais.">
+<link rel="canonical" href="https://noxx.pt/">
+<meta property="og:title" content="NOXX Accounting for Life · Contabilistas certificados em Lisboa">
+<meta property="og:description" content="Contabilidade, fiscalidade e gestão desde 1972. Mais de 500 clientes de mais de 20 nacionalidades.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AccountingService","name":"NOXX Accounting for Life & Partners","legalName":"NOXX Accounting for Life & Partners, Lda","alternateName":"NOXX","url":"https://noxx.pt/","telephone":"+351213536538","email":"noxx@noxx.pt","vatID":"PT504118420","foundingDate":"1972","address":{"@type":"PostalAddress","streetAddress":"Edifício Espaço Castilho, Rua Castilho 13D 3º B","postalCode":"1250-066","addressLocality":"Lisboa","addressCountry":"PT"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"14:00","closes":"18:00"}],"areaServed":"PT","knowsLanguage":["pt","en"],"sameAs":["https://www.linkedin.com/company/noxx-accounting-for-life/","https://www.instagram.com/noxx_accounting_for_life/"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#F6F7F9;
-  --surface:#FFFFFF;
-  --text:#14213D;
-  --text-soft:#5B6B78;
-  --text-faint:#98A2AD;
-  --line: rgba(20,33,61,0.12);
-  --accent:#2A4867;
-  --accent-hover:#3B5C7E;
-  --accent-contrast:#FFFFFF;
-  --accent-wash: rgba(42,72,103,0.07);
-  --shadow-sm: 0 2px 10px rgba(20,33,61,0.06);
-  --shadow-md: 0 10px 26px rgba(20,33,61,0.10);
-  --shadow-lg: 0 22px 50px rgba(20,33,61,0.14);
-  --nav-bg: rgba(246,247,249,0.85);
-  --band-bg:#14213D;
-  --band-fg:#FFFFFF;
-  --band-fg-soft:#B9C2D0;
-  --band-accent:#8FA8C7;
+/* VOICE  institutional, editorial, confident: a large firm's calm, in NOXX colours
+   IDEA   the NOXX broken X plays the role of a signature mark: section marker, collapsed logo, slide art
+   LAYOUT inspired by top PT professional-services sites: navy top bar, white header, full-bleed hero slider,
+          card carousel, big thin numbers, giant marquee, square buttons with long arrows
+   COLOUR navy #16385F (structure), blue #375F8D, olive #9DB03F (single accent), white, light grey */
+:root{--navy:#16385F;--blue:#375F8D;--ol:#9DB03F;--ol2:#869E4F;--ink:#0f2238;--soft:#55667a;--line:#dfe5ec;--grey:#f3f5f7;--w:1180px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:#fff;color:var(--ink);font:300 17px/1.65 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Quicksand,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;z-index:99}.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--ol);outline-offset:3px}
+
+/* buttons: square, long arrow */
+.bt{display:inline-flex;align-items:center;gap:14px;padding:14px 22px;background:var(--navy);color:#fff;font:700 15px Quicksand,sans-serif;border:1px solid var(--navy);transition:background .3s,color .3s,border-color .3s}
+.bt .ar{display:inline-block;width:26px;height:10px;position:relative;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.bt .ar::before{content:"";position:absolute;left:0;right:2px;top:50%;height:1.5px;background:currentColor}
+.bt .ar::after{content:"";position:absolute;right:1px;top:50%;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.bt:hover .ar{width:38px}
+.bt:hover{background:var(--blue);border-color:var(--blue)}
+.bt.wh{background:#fff;color:var(--navy);border-color:#fff}.bt.wh:hover{background:var(--ol);border-color:var(--ol);color:var(--navy)}
+.bt.ol{background:var(--ol);border-color:var(--ol);color:var(--navy)}.bt.ol:hover{background:#fff;border-color:#fff}
+.bt.ln{background:transparent;color:var(--navy)}.bt.ln:hover{background:var(--navy);color:#fff}
+.bt.sm{padding:10px 18px;font-size:14px}
+.circ{width:42px;height:42px;border-radius:50%;border:1px solid currentColor;background:transparent;display:grid;place-items:center;transition:background .3s,color .3s,opacity .3s}
+.circ svg{width:18px}
+.circ.f{background:var(--navy);border-color:var(--navy);color:#fff}
+.circ:disabled{opacity:.25;cursor:default}
+
+/* section heading with the broken-X marker */
+.sh{display:flex;gap:14px;align-items:flex-start;font-size:clamp(34px,4.4vw,56px)}
+.sh .mk{flex:none;width:.5em;height:.5em;margin-top:.18em;color:var(--ol)}
+.sh.lt{color:#fff}
+.lbl{font:700 13px Quicksand,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+
+/* top bar + header */
+.tb{background:var(--navy);color:#dfe8f2;font-size:13.5px;font-weight:400}
+.tb .wrap{display:flex;justify-content:flex-end;align-items:center;gap:22px;height:38px}
+.tb a:hover{color:#fff}.tb .dot{width:4px;height:4px;border-radius:50%;background:var(--ol)}
+.lang{display:flex;gap:2px}.lang button{background:none;border:0;padding:2px 5px;font-weight:700;font-size:13px;color:#9fb3c9}.lang button[aria-pressed=true]{color:#fff}
+header{position:sticky;top:0;z-index:50;background:#fff;transition:box-shadow .3s}
+header.sc{box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(22,56,95,.35)}
+.hb{display:flex;align-items:center;gap:28px;height:84px;transition:height .35s}
+header.sc .hb{height:70px}
+.logo{display:block;position:relative;height:50px;width:132px;color:var(--navy);flex:none}
+.logo svg{position:absolute;left:0;top:50%;transform:translateY(-50%);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.logo .full{width:132px}
+.logo .mono{width:40px;opacity:0;transform:translateY(-50%) scale(.6)}
+header.sc .logo .full{opacity:0;transform:translateY(-50%) translateX(-14px)}
+header.sc .logo .mono{opacity:1;transform:translateY(-50%) scale(1)}
+nav.mn{margin-left:auto;display:flex;gap:26px;font-size:15.5px;font-weight:400}
+nav.mn a{position:relative;padding:6px 0}
+nav.mn a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ol);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+nav.mn a:hover::after,nav.mn a.on::after{transform:scaleX(1);transform-origin:left}
+.burg{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;position:relative}
+.burg i{position:absolute;left:10px;right:10px;height:2px;background:var(--navy);transition:transform .3s,opacity .3s}
+.burg i:nth-child(1){top:15px}.burg i:nth-child(2){top:21px}.burg i:nth-child(3){top:27px}
+body.mo .burg i:nth-child(1){transform:translateY(6px) rotate(45deg)}body.mo .burg i:nth-child(2){opacity:0}body.mo .burg i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mob{position:fixed;inset:0;top:0;z-index:45;background:var(--navy);color:#fff;padding:120px 28px 40px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+body.mo .mob{transform:none}
+.mob a{font:700 30px Quicksand,sans-serif;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.mob .bt{margin-top:24px;font-size:16px;align-self:flex-start;border-bottom:0}
+
+/* hero slider */
+.hero{position:relative;height:min(88vh,820px);min-height:600px;color:#fff;overflow:hidden;background:var(--navy)}
+.bgs,.bg{position:absolute;inset:0}
+.bg{opacity:0;transition:opacity 1.2s ease}
+.bg.on{opacity:1}
+.bg .art{position:absolute;inset:-4%;transform:scale(1.08);transition:transform 7s linear}
+.bg.on .art{transform:scale(1)}
+.bg svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,52,.72) 0%,rgba(10,30,52,.35) 55%,rgba(10,30,52,.1) 100%);pointer-events:none}
+.hc{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:20px}
+.slides{display:grid}
+.sl{grid-area:1/1;display:flex;flex-direction:column;gap:34px;pointer-events:none}
+.sl.on{pointer-events:auto}
+.sl h1,.sl h2{display:flex;gap:16px;font-size:clamp(38px,5.4vw,72px);max-width:15ch;font-weight:700}
+.sl .mk{flex:none;width:.42em;height:.42em;margin-top:.2em;color:var(--ol)}
+.hl{display:block;overflow:hidden;padding-bottom:.06em}
+.hl>span{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.sl.on .hl>span{transform:none}
+.sl.on .hl:nth-child(2)>span{transition-delay:.08s}.sl.on .hl:nth-child(3)>span{transition-delay:.16s}
+.sl .mk{opacity:0;transform:scale(.4) rotate(-40deg);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.sl.on .mk{opacity:1;transform:none}
+.sl .bt{align-self:flex-start;margin-left:calc(clamp(38px,5.4vw,72px)*.42 + 16px);opacity:0;transform:translateY(14px);transition:opacity .6s .35s,transform .6s .35s,background .3s,color .3s,border-color .3s}
+.sl.on .bt{opacity:1;transform:none}
+.hn{margin-top:40px;width:min(320px,100%)}
+.bars{display:flex;gap:4px;margin-bottom:14px}
+.bars i{flex:1;height:2px;background:rgba(255,255,255,.28);position:relative;overflow:hidden}
+.bars i b{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.bars i.done b{transform:scaleX(1)}
+.bars i.run b{animation:fill var(--dur,7s) linear forwards}
+.hero.paused .bars i.run b{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.nx{font:700 14px Quicksand,sans-serif}.nx span{font-weight:400;opacity:.8;margin-left:6px}
+.nxt{font:600 16px/1.35 Quicksand,sans-serif;margin:10px 0 20px;min-height:44px;transition:opacity .4s}
+.arw{display:flex;gap:12px;color:#fff}
+.arw .circ:hover{background:#fff;color:var(--navy)}
+.scrl{position:absolute;right:max(24px,calc((100vw - var(--w))/2 + 24px));bottom:34px;z-index:2;display:flex;align-items:center;gap:12px;font:600 12px Quicksand,sans-serif;letter-spacing:.18em;text-transform:uppercase;writing-mode:vertical-rl}
+.scrl i{display:block;width:1px;height:60px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.scrl i::after{content:"";position:absolute;left:0;top:-30px;width:1px;height:30px;background:#fff;animation:drip 2s infinite}
+@keyframes drip{to{top:60px}}
+
+
+.hp{max-width:720px}
+.kk{display:block;font:700 13px Quicksand,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cfe0a0;margin-bottom:26px}
+.hp h1{display:flex;gap:16px;font-size:clamp(40px,5.6vw,76px);font-weight:700}
+.hp .mk{flex:none;width:.42em;height:.42em;margin-top:.2em;color:var(--ol)}
+.hp .hl>span{transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.hero.go .hl>span{transform:none}
+.hero.go .hl:nth-child(2)>span{transition-delay:.1s}.hero.go .hl:nth-child(3)>span{transition-delay:.2s}
+.hd{font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:#dbe6f1;max-width:58ch;margin:28px 0 0 calc(clamp(40px,5.6vw,76px)*.42 + 16px);opacity:0;transform:translateY(16px);transition:opacity .8s .45s,transform .8s .45s}
+.hb2{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 0 calc(clamp(40px,5.6vw,76px)*.42 + 16px);opacity:0;transform:translateY(16px);transition:opacity .8s .6s,transform .8s .6s}
+.hf{display:flex;margin:56px 0 0 calc(clamp(40px,5.6vw,76px)*.42 + 16px);opacity:0;transition:opacity .8s .8s;flex-wrap:wrap}
+.hf div{padding:0 28px;border-left:1px solid rgba(255,255,255,.25)}.hf div:first-child{padding-left:0;border-left:0}
+.hf b{display:block;font:300 34px/1 Quicksand,sans-serif}.hf span{font-size:13.5px;color:#c4d3e2}
+.hero.go .hd,.hero.go .hb2,.hero.go .hf{opacity:1;transform:none}
+.bt.gh{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.bt.gh:hover{background:#fff;color:var(--navy)}
+@media (max-width:820px){.hd,.hb2,.hf{margin-left:0}.hf{gap:18px 0}.hf div{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){.hp .hl>span,.hd,.hb2,.hf{transform:none;opacity:1}}
+
+
+.lead{margin-top:90px}
+.lead .lh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.lead .lh h3{font-size:clamp(26px,3vw,38px)}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.pc{display:grid;grid-template-columns:160px 1fr;gap:28px;align-items:center;border-top:1px solid var(--line);padding-top:28px}
+.pc .av{aspect-ratio:1;background:var(--navy);color:#fff;display:grid;place-items:center;position:relative;overflow:hidden;font:300 54px Quicksand,sans-serif;letter-spacing:-.02em}
+.pc .av::after{content:"";position:absolute;right:-26px;bottom:-26px;width:64px;height:64px;border-radius:50%;border:13px solid rgba(157,176,63,.55);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.pc:hover .av::after{transform:scale(1.25)}
+.pc .rl{font:700 12.5px Quicksand,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ol2)}
+.pc h4{font-size:26px;margin:6px 0 10px}
+.pc p{color:var(--soft);font-size:15.5px}
+@media (max-width:820px){.lg{grid-template-columns:1fr}.pc{grid-template-columns:110px 1fr}.pc .av{font-size:38px}}
+
+
+.lh2{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:44px}
+.lh2 p{color:var(--soft);font-size:18px}
+.lg{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:56px;align-items:end}
+.lt{padding-bottom:10px;border-bottom:1px solid #d9e1e9;max-width:560px}.lt h3{font-size:clamp(30px,3.4vw,44px);margin:8px 0 14px}.lt p{color:var(--soft);margin:0 0 28px}.lb{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+@media(max-width:700px){.lg{grid-template-columns:1fr;gap:26px}.lg .pp{max-width:320px}}
+.pp .ph{aspect-ratio:3/4;background:linear-gradient(160deg,#2b5582,#16385F);position:relative;overflow:hidden;display:grid;place-items:center}
+.pp .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.pp .ph span{font:300 72px Quicksand,sans-serif;color:rgba(255,255,255,.85);letter-spacing:-.02em}
+.pp .ph::after{content:"";position:absolute;right:-40px;bottom:-40px;width:120px;height:120px;border-radius:50%;border:22px solid rgba(157,176,63,.5);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pp:hover .ph::after{transform:scale(1.3)}.pp:hover .ph img{transform:scale(1.05)}
+.pp .lbl{display:block;margin:18px 0 6px}
+.pp h3{font-size:20px}
+@media (max-width:1060px){.pg{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.lh2{grid-template-columns:1fr;gap:20px}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.mask{display:block;overflow:hidden}
+.mask>span{display:block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.in .mask>span,.mask.in>span{transform:none}
+
+section{position:relative}
+.pad{padding:clamp(80px,9vw,130px) 0}
+
+/* em foco carousel */
+.fh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:44px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:#fff;padding:8px 14px;font:600 14px Quicksand,sans-serif;transition:background .25s,color .25s,border-color .25s}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*26px)/4);gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;display:flex;flex-direction:column;transition:opacity .4s}
+.card.hide{display:none}
+.card .im{display:block;aspect-ratio:3/3.5;position:relative;overflow:hidden;background:var(--navy)}
+.card .im svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.card:hover .im svg{transform:scale(1.07)}
+.card .lbl{margin:18px 0 8px}
+.card h3{font-size:19px;line-height:1.3;flex:1}
+.card .bt{margin-top:20px;align-self:flex-start}
+.cnav{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:40px}
+.pl{flex:0 1 360px;height:2px;background:var(--line);position:relative}
+.pl b{position:absolute;left:0;top:0;bottom:0;background:var(--navy);width:30%;transition:left .3s,width .3s}
+.cnav .btns{display:flex;gap:12px;color:var(--navy)}
+.cnav .circ:not(:disabled):hover{background:var(--navy);color:#fff}
+
+/* numbers */
+.nums{color:#fff;overflow:hidden;background:var(--navy)}
+.nums .bgx{position:absolute;inset:0}
+.nums .bgx svg{position:absolute;inset:0;width:100%;height:100%}
+.nums::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,40,70,.55),rgba(15,40,70,.25));z-index:1}
+.nums .wrap{position:relative;z-index:2}
+.ng{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,6vw,90px)}
+.ng .it{border-top:1px solid rgba(255,255,255,.28);padding:34px 0 60px;display:flex;align-items:center;gap:28px}
+.ng .it:nth-child(even){transform:translateY(50%)}
+.ng .it:nth-child(1){border-top:0;padding-top:0;align-items:flex-start}
+.odo{display:inline-flex;font:300 clamp(70px,9vw,128px)/1 Quicksand,sans-serif;letter-spacing:-.02em}
+.odo .c{display:inline-block;height:1em;overflow:hidden}
+.odo .c>span{display:flex;flex-direction:column;transition:transform 2.2s cubic-bezier(.16,.84,.24,1)}
+.odo .c>span>span{height:1em}
+.odo .s{font-weight:400}
+.ng .tx{font:700 22px/1.2 Quicksand,sans-serif;max-width:10ch}
+.ng .it:nth-child(1) h2{font-size:clamp(34px,4vw,50px)}
+.nb{height:140px}
+
+/* services list */
+.svl{border-top:1px solid var(--line);margin-top:50px}
+.sv{border-bottom:1px solid var(--line)}
+.sv>button{width:100%;display:grid;grid-template-columns:70px 1fr auto;gap:20px;align-items:center;text-align:left;background:none;border:0;padding:28px 0;position:relative;overflow:hidden}
+.sv>button::before{content:"";position:absolute;inset:0;background:var(--grey);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.sv>button:hover::before,.sv.op>button::before{transform:none}
+.sv .no{font:400 15px Quicksand,sans-serif;color:var(--soft);padding-left:14px}
+.sv h3{font-size:clamp(22px,2.6vw,34px);font-weight:600;transition:transform .45s cubic-bezier(.2,.8,.2,1),color .3s}
+.sv>button:hover h3{transform:translateX(12px);color:var(--blue)}
+.sv .pm{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;margin-right:14px;transition:transform .45s,background .3s,border-color .3s,color .3s}
+.sv.op .pm{transform:rotate(45deg);background:var(--navy);border-color:var(--navy);color:#fff}
+.sv .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.sv.op .bd{grid-template-rows:1fr}
+.sv .bd>div{overflow:hidden}
+.sv .in2{display:grid;grid-template-columns:70px 1fr 1fr;gap:20px;padding:0 0 34px}
+.sv .in2 p{color:var(--soft);grid-column:2}
+.sv ul{margin:0;padding:0;list-style:none;grid-column:3;display:grid;gap:6px}
+.sv li{display:flex;gap:10px;font-weight:400}.sv li::before{content:"";flex:none;width:14px;height:1.5px;background:var(--ol);margin-top:.8em}
+
+/* agenda */
+.agd{background:var(--grey)}
+.ag{display:grid;grid-template-columns:1fr 1.25fr;gap:26px;margin-top:50px}
+.nxc{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:44px 40px;display:flex;flex-direction:column;min-height:460px}
+.nxc svg.bgk{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.nxc>*{position:relative}
+.nxc h3{font-size:clamp(28px,3vw,38px);margin:16px 0 14px}
+.nxc .dt{font:600 17px Quicksand,sans-serif}
+.cd{display:flex;gap:10px;margin:auto 0 30px;padding-top:30px}
+.cd div{flex:1;border-top:1px solid rgba(255,255,255,.3);padding-top:12px}
+.cd b{display:block;font:300 44px/1 Quicksand,sans-serif;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;opacity:.75}
+.nxc .bt{align-self:flex-start}
+.lst{background:#fff;padding:44px 40px;display:flex;flex-direction:column}
+.lst .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.lst .hd h3{font-size:30px}
+.ev{border-left:1px solid var(--line);padding:4px 0 4px 20px;margin-bottom:22px;position:relative;transition:border-color .3s}
+.ev:hover{border-color:var(--ol)}
+.ev .lbl{font-size:12px}
+.ev h4{font-size:18px;font-weight:600;margin:4px 0}
+.ev time{font-size:14px;color:var(--soft);font-weight:400}
+.ev.pa{opacity:.45}
+.lst .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.lst .ft small{color:var(--soft);font-size:13px;max-width:34ch;line-height:1.4}
+
+/* marquee */
+.mq{padding:clamp(70px,8vw,120px) 0;overflow:hidden}
+.mqt{display:flex;gap:60px;white-space:nowrap;font:700 clamp(64px,9vw,140px)/1 Quicksand,sans-serif;color:#dfe5ec;will-change:transform}
+.mqt span{display:flex;align-items:center;gap:60px;flex:none}
+.mqt svg{width:.45em;height:.45em;color:#e8eedb}
+
+/* about */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.ab .tx p{color:var(--soft);margin-bottom:18px;font-size:18px}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:70px;border-top:1px solid var(--line)}
+.vl{padding:34px 26px 10px 0;border-right:1px solid var(--line);margin-right:26px}
+.vl:last-child{border-right:0;margin-right:0}
+.vl .n{font:300 15px Quicksand,sans-serif;color:var(--ol2)}
+.vl h3{font-size:21px;margin:10px 0}
+.vl p{color:var(--soft);font-size:15.5px}
+
+/* international */
+.intl{color:#fff;overflow:hidden;background:var(--blue)}
+.intl .bgx{position:absolute;inset:0}.intl .bgx svg{width:100%;height:100%}
+.intl .wrap{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:end}
+.intl p{font-size:19px;opacity:.92;margin:26px 0 34px;max-width:52ch}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{border:1px solid rgba(255,255,255,.4);padding:9px 16px;font:600 14px Quicksand,sans-serif;transition:background .3s,color .3s}
+.tags span:hover{background:#fff;color:var(--navy)}
+.lgs{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.3)}
+.lgs div{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.3)}
+.lgs b{font:300 54px/1 Quicksand,sans-serif}.lgs span{font:700 18px Quicksand,sans-serif;text-align:right}
+
+/* faq */
+.fq{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+.fq .q{border-bottom:1px solid var(--line)}
+.fq .q button{width:100%;background:none;border:0;text-align:left;padding:24px 0;display:flex;justify-content:space-between;gap:20px;font:600 19px Quicksand,sans-serif;align-items:center}
+.fq .q button i{flex:none;width:14px;height:14px;position:relative}
+.fq .q button i::before,.fq .q button i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--navy);transition:transform .4s}
+.fq .q button i::after{transform:rotate(90deg)}
+.fq .q.op button i::after{transform:rotate(0)}
+.fq .q .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
+.fq .q.op .bd{grid-template-rows:1fr}
+.fq .q .bd>div{overflow:hidden}
+.fq .q p{color:var(--soft);padding-bottom:24px;max-width:60ch}
+.fq aside p{color:var(--soft);margin:22px 0 28px}
+
+/* contact */
+.ct{background:var(--grey)}
+.cg{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;margin-top:50px}
+.ci dl{margin:0;display:grid;gap:26px}
+.ci dt{font:700 12px Quicksand,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.ci dd{margin:0;font:600 19px/1.4 Quicksand,sans-serif}
+.ci dd a:hover{color:var(--blue)}
+.ci .gr{margin-top:34px;padding:22px 24px;background:#fff;border-left:3px solid var(--ol);font-size:15px;color:var(--soft)}
+.ci .gr a{color:var(--navy);font-weight:700;text-decoration:underline}
+.fw{background:#fff;padding:44px 40px 30px;align-self:start}
+.fw form{background:none;padding:0}
+.s3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:30px}
+.s3 i{height:4px;background:#e3e9ef;position:relative;overflow:hidden}
+.s3 i::after{content:"";position:absolute;inset:0;background:var(--ol);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.s3 i.on::after{transform:scaleX(1)}
+.pg{display:none}.pg.on{display:block;animation:pgin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes pgin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.pg.bkw{animation-name:pgback}@keyframes pgback{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.pg h3{font-size:28px;margin-bottom:6px}
+.pg .sub{font:700 12.5px Quicksand,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 24px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.chips label{position:relative;display:flex;align-items:center;gap:12px;border:1px solid #c9d3de;padding:15px 16px;font:700 15px Quicksand,sans-serif;color:var(--navy);cursor:pointer;transition:border-color .3s,background .3s,color .3s}
+.chips label::before{content:"";flex:none;width:14px;height:14px;border:1.5px solid currentColor;transition:background .3s,box-shadow .3s}
+.chips label:hover{border-color:var(--navy)}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.chips label:has(input:checked)::before{background:var(--ol);border-color:var(--ol);box-shadow:inset 0 0 0 3px var(--navy)}
+.chips label:has(input:focus-visible){outline:2px solid var(--ol);outline-offset:2px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
+.fl{position:relative;padding-top:18px;margin-bottom:18px}
+.fl.full{grid-column:1/-1}
+.fl input,.fl select,.fl textarea{width:100%;border:0;border-bottom:1px solid #b9c5d2;background:transparent;padding:10px 0;font:400 17px "Nunito Sans",sans-serif;color:var(--ink);outline:0;border-radius:0;transition:border-color .3s}
+.fl textarea{resize:vertical;min-height:120px}
+.fl label{position:absolute;left:0;top:28px;color:var(--soft);font-size:16px;pointer-events:none;transition:top .25s,font-size .25s,color .25s}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label,.fl.sel label{top:0;font-size:12.5px;color:var(--blue);font-weight:700;letter-spacing:.04em}
+.fl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ol);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.fl:focus-within::after{transform:scaleX(1)}
+.fl.err input,.fl.err select{border-color:#b3261e}
+.cb{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft);margin:6px 0 6px;cursor:pointer}
+.cb input{margin-top:4px;accent-color:var(--navy)}
+.cb.err{color:#b3261e}
+.fe{min-height:22px;margin:8px 0 4px;color:#b3261e;font-size:14px;font-weight:600}
+.nav3{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #e3e9ef;padding-top:22px}
+.bt.gh{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.bt.gh:hover{background:var(--navy);color:#fff}
+.ar.bk{transform:scaleX(-1)}
+.fnote{margin:18px 0 0;font-size:12.5px;color:var(--soft)}
+.ok{display:none}
+.fw.sent form{display:none}.fw.sent .ok{display:block;animation:pgin .5s}
+.ok svg{width:56px;height:56px;color:var(--ol)}
+.ok h3{font-size:30px;margin:16px 0 10px}.ok p{color:var(--soft);margin-bottom:24px}
+.ok dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 26px;font-size:15px}.ok dt{color:var(--soft)}.ok dd{margin:0;font-weight:700;color:var(--navy)}
+.ci .mp{display:inline-block;margin-top:8px;font-size:14px;color:var(--blue);text-decoration:underline}
+@media(max-width:560px){.fw{padding:30px 20px 24px}.chips,.fr{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--navy);color:#c9d6e4;padding:80px 0 34px;font-weight:400;font-size:15px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;font-size:16px;margin-bottom:16px}
+footer .fg a{display:block;padding:4px 0;transition:color .25s,transform .25s}
+footer .fg a:hover{color:#fff;transform:translateX(4px)}
+.fl2{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);margin-top:60px;padding-top:26px;font-size:13px}
+.big{font:700 clamp(30px,6.4vw,92px)/1 Quicksand,sans-serif;color:rgba(255,255,255,.05);letter-spacing:-.03em;margin-top:50px;user-select:none;white-space:nowrap;overflow:hidden}
+
+
+/* news */
+.nwh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
+.nwg{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:26px}
+.nw{background:#fff;border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;gap:12px;transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.nw:hover{border-color:var(--navy);transform:translateY(-4px);box-shadow:0 18px 40px -26px rgba(22,56,95,.5)}
+.nw.hide{display:none}
+.nw .mt{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.src{font:700 11.5px Quicksand,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;background:var(--grey);color:var(--navy)}
+.src.occ{background:#e8eedb;color:#4f6420}
+.nw time{font-size:13.5px;color:var(--soft);font-weight:400}
+.nw h3{font-size:20px;line-height:1.3}
+.nw p{color:var(--soft);font-size:15.5px;flex:1}
+.nw a.go{font:700 14px Quicksand,sans-serif;color:var(--navy);display:inline-flex;gap:8px;align-items:center;margin-top:6px}
+.nw a.go svg{width:14px;transition:transform .3s}.nw:hover a.go svg{transform:translate(3px,-3px)}
+.nw.ft{grid-row:span 2;background:var(--navy);color:#fff;border-color:var(--navy);position:relative;overflow:hidden;padding:44px 40px}
+.nw.ft::before{content:"";position:absolute;right:-80px;bottom:-60px;width:260px;height:260px;border-radius:50%;border:60px solid rgba(157,176,63,.35)}
+.nw.ft>*{position:relative}
+.nw.ft h3{font-size:clamp(26px,2.6vw,34px)}
+.nw.ft p{color:#d4e0ec;font-size:17px}
+.nw.ft time{color:#b9cadb}.nw.ft a.go{color:#fff}.nw.ft .src{background:rgba(255,255,255,.14);color:#fff}
+.nwn{margin-top:30px;color:var(--soft);font-size:13.5px;max-width:80ch}
+.nl{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.nl .wrap{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;padding-top:70px;padding-bottom:70px}
+.nl svg.bk{position:absolute;inset:0;width:100%;height:100%}
+.nl h2{font-size:clamp(28px,3.2vw,42px)}
+.nl p{color:#cad8e6;margin-top:14px}
+.nl form.nlf{background:none;padding:0;display:flex;flex-direction:column;gap:14px}
+.nlr{display:flex;border-bottom:1px solid rgba(255,255,255,.5);transition:border-color .3s}
+.nlr:focus-within{border-color:var(--ol)}
+.nlr input{flex:1;background:transparent;border:0;color:#fff;font:400 18px "Nunito Sans",sans-serif;padding:14px 0;outline:0}
+.nlr input::placeholder{color:#9fb3c9}
+.nlr button{background:none;border:0;color:#fff;font:700 15px Quicksand,sans-serif;display:flex;align-items:center;gap:12px}
+.nlr button .ar{display:inline-block;width:26px;height:10px;position:relative;transition:width .35s}
+.nlr button .ar::before{content:"";position:absolute;left:0;right:2px;top:50%;height:1.5px;background:currentColor}
+.nlr button .ar::after{content:"";position:absolute;right:1px;top:50%;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.nlr button:hover .ar{width:38px}
+.nlf label{display:flex;gap:10px;font-size:13.5px;color:#b9cadb;align-items:flex-start}
+.nlf label input{accent-color:var(--ol);margin-top:3px}
+.nlm{font:600 15px Quicksand,sans-serif;color:var(--ol);min-height:22px}
+.nlm.bad{color:#ffb4ab}
+@media (max-width:1060px){.nwg{grid-template-columns:1fr 1fr}.nw.ft{grid-column:1/-1;grid-row:auto}}
+@media (max-width:820px){.nwg{grid-template-columns:1fr}.nl .wrap{grid-template-columns:1fr;gap:30px}}
+
+.dock{display:none}
+
+@media (max-width:1060px){
+ nav.mn,.hb>.bt{display:none}.burg{display:block}
+ .track{grid-auto-columns:calc((100% - 26px)/2.2)}
+ .vals{grid-template-columns:1fr 1fr}.vl:nth-child(2){border-right:0;margin-right:0}
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0B1220;
-    --surface:#121F33;
-    --text:#E7ECF3;
-    --text-soft:#9AA8C0;
-    --text-faint:#7C8CA6;
-    --line: rgba(231,236,243,0.12);
-    --accent:#7C9BC4;
-    --accent-hover:#9AB5D8;
-    --accent-contrast:#0B1220;
-    --accent-wash: rgba(124,155,196,0.14);
-    --shadow-sm: 0 2px 10px rgba(0,0,0,0.3);
-    --shadow-md: 0 10px 26px rgba(0,0,0,0.4);
-    --shadow-lg: 0 22px 50px rgba(0,0,0,0.5);
-    --nav-bg: rgba(11,18,32,0.8);
-  }
+@media (max-width:820px){
+ body{font-size:16px}
+ .tb .hide{display:none}
+ .hero{min-height:620px;height:92vh}
+ .scrl{display:none}
+ .ng{grid-template-columns:1fr}.ng .it:nth-child(even){transform:none}.nb{height:0}
+ .ag,.ab,.intl .wrap,.fq,.cg{grid-template-columns:1fr;gap:34px}
+ .sv>button{grid-template-columns:44px 1fr auto}.sv .no{padding-left:4px}
+ .sv .in2{grid-template-columns:1fr}.sv .in2 p,.sv ul{grid-column:1}
+ .fr{grid-template-columns:1fr}
+ .fg{grid-template-columns:1fr 1fr}
+ form,.lst,.nxc{padding:32px 24px}
+ .track{grid-auto-columns:78%}
+ .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);transform:translateY(100%);transition:transform .4s}
+ .dock.on{transform:none}
+ .dock a{flex:1;text-align:center;padding:15px;font:700 15px Quicksand,sans-serif}
+ .dock a+a{background:var(--navy);color:#fff}
+ footer{padding-bottom:90px}
 }
-:root[data-theme="dark"]{
-  --bg:#0B1220;
-  --surface:#121F33;
-  --text:#E7ECF3;
-  --text-soft:#9AA8C0;
-  --text-faint:#7C8CA6;
-  --line: rgba(231,236,243,0.12);
-  --accent:#7C9BC4;
-  --accent-hover:#9AB5D8;
-  --accent-contrast:#0B1220;
-  --accent-wash: rgba(124,155,196,0.14);
-  --shadow-sm: 0 2px 10px rgba(0,0,0,0.3);
-  --shadow-md: 0 10px 26px rgba(0,0,0,0.4);
-  --shadow-lg: 0 22px 50px rgba(0,0,0,0.5);
-  --nav-bg: rgba(11,18,32,0.8);
+@media (max-width:520px){.vals{grid-template-columns:1fr}.vl{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:26px}.fg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .rv{opacity:1;transform:none}.hl>span,.mask>span{transform:none}
 }
-
-*{box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  -webkit-font-smoothing:antialiased;
-  font-size:17px;line-height:1.6;
-}
-h1,h2,h3,.disp{font-family:'Poppins',sans-serif;font-weight:900;letter-spacing:0;text-wrap:balance;}
-a{color:inherit;}
-img{max-width:100%;display:block;}
-.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
-.tnum{font-variant-numeric:tabular-nums;}
-@media (prefers-reduced-motion: reduce){ *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important;} }
-
-/* ===== nav ===== */
-header{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1180px;margin:0 auto;gap:24px;}
-.wordmark{height:30px;width:auto;display:block;}
-.nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
-.nav-links a{font-family:'Inter',sans-serif;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:1.3px;color:var(--text-soft);position:relative;padding-bottom:3px;}
-.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--accent);transition:right .25s ease;}
-.nav-links a:hover{color:var(--text);}
-.nav-links a:hover::after{right:0;}
-.nav-cta{font-family:'Inter',sans-serif;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:1.3px;background:var(--accent);color:var(--accent-contrast);padding:11px 20px;border-radius:10px;white-space:nowrap;transition:background .2s;}
-.nav-cta:hover{background:var(--accent-hover);}
-@media (max-width:820px){.nav-links{display:none;}}
-
-/* ===== ticker ===== */
-.ticker-band{background:var(--band-bg);overflow:hidden;}
-.ticker-track{display:flex;width:max-content;animation:tick 34s linear infinite;padding:9px 0;}
-.ticker-track span{font-family:'Inter',sans-serif;font-weight:500;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;padding:0 22px;white-space:nowrap;color:var(--band-fg-soft);display:flex;align-items:center;gap:10px;}
-.ticker-track span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--band-fg-soft);opacity:0.7;}
-.ticker-track span.hot{color:var(--band-fg);font-weight:700;}
-.ticker-track span.hot::before{background:var(--band-accent);}
-@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-
-/* ===== hero ===== */
-.hero{padding:78px 0 56px;border-bottom:1px solid var(--line);}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;}
-.hero-eyebrow::before{content:"";width:24px;height:1.5px;background:var(--accent);}
-h1.headline{color:var(--text);font-size:clamp(38px,6.4vw,76px);line-height:1.03;margin:0 0 22px;letter-spacing:-0.02em;}
-.hero-lead{max-width:54ch;color:var(--text-soft);font-size:18px;line-height:1.7;margin:0 0 32px;}
-.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;}
-.btn{font-family:'Inter',sans-serif;font-weight:600;font-size:13.5px;padding:14px 26px;border-radius:10px;display:inline-flex;align-items:center;gap:9px;transition:background .2s ease, border-color .2s ease, color .2s ease;}
-.btn-solid{background:var(--accent);color:var(--accent-contrast);border:1.5px solid var(--accent);}
-.btn-solid:hover{background:var(--accent-hover);border-color:var(--accent-hover);}
-.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--text);}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
-
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);max-width:640px;}
-.stat-row .cell{padding:22px 26px;border-left:1px solid var(--line);}
-.stat-row .cell:first-child{border-left:none;}
-.stat-row .n{font-family:'Poppins',sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,38px);color:var(--text);display:block;}
-.stat-row .l{font-family:'Inter',sans-serif;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-soft);margin-top:4px;display:block;}
-@media (max-width:700px){.stat-row{grid-template-columns:1fr;}.stat-row .cell{border-left:none;border-top:1px solid var(--line);}.stat-row .cell:first-child{border-top:none;}}
-
-/* ===== section shell ===== */
-section{padding:88px 0;}
-.section-head{margin-bottom:46px;max-width:60ch;}
-.kicker{font-family:'Inter',sans-serif;font-weight:600;font-size:12px;letter-spacing:2.1px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
-.kicker::before{content:"";width:22px;height:1.5px;background:currentColor;}
-h2.title{font-size:clamp(27px,3.5vw,40px);margin:0 0 14px;line-height:1.08;}
-@keyframes kickerPulse{0%{transform:scale(1);}35%{transform:scale(1.1);}100%{transform:scale(1);}}
-.section-flash .kicker{animation:kickerPulse .5s ease;}
-.section-head p{color:var(--text-soft);font-size:16.5px;line-height:1.7;}
-
-/* ===== timeline ===== */
-.entries{position:relative;padding-left:30px;}
-.entries::before{content:"";position:absolute;left:5px;top:6px;bottom:10px;width:2px;background:var(--line);border-radius:2px;}
-.entry{position:relative;padding-bottom:34px;}
-.entry::before{content:"";position:absolute;left:-30px;top:3px;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);}
-.entry:last-child{padding-bottom:0;}
-.entry .yr{font-family:'Inter',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.05em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px;}
-.entry h3{margin:0 0 8px;font-size:20px;}
-.entry p{margin:0;color:var(--text-soft);max-width:62ch;}
-
-/* ===== services ===== */
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-.svc-col{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 26px;box-shadow:var(--shadow-sm);transition:transform .2s ease, box-shadow .2s ease;}
-.svc-col:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
-.svc-icon{width:44px;height:44px;border-radius:12px;background:var(--accent-wash);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
-.svc-icon svg{width:22px;height:22px;}
-.svc-col h3{font-size:17px;margin:0 0 8px;}
-.svc-col .desc{color:var(--text-soft);font-size:14.5px;line-height:1.6;margin-bottom:18px;}
-.svc-col ul{list-style:none;margin:0;padding:0;}
-.svc-col li{padding:7px 0;font-size:14.5px;display:flex;align-items:center;gap:10px;color:var(--text);}
-.svc-col li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none;}
-@media (max-width:820px){.svc-grid{grid-template-columns:1fr;}}
-
-/* ===== global network band ===== */
-.globe-panel{position:relative;background:var(--band-bg);border-radius:26px;padding:48px 30px 36px;box-shadow:var(--shadow-lg);}
-.globe-wrap{max-width:400px;margin:0 auto 34px;text-align:center;}
-.globe-svg{width:100%;height:auto;overflow:visible;}
-.globe-ring{fill:none;stroke:rgba(255,255,255,0.16);stroke-width:1;}
-.globe-spokes line{stroke:var(--band-accent);stroke-width:1;opacity:0.4;}
-.globe-nodes .node{fill:var(--band-accent);stroke:var(--band-bg);stroke-width:1.5;}
-.globe-nodes .node-label{font-family:'Inter',sans-serif;font-weight:600;font-size:8.5px;letter-spacing:0.4px;fill:var(--band-fg-soft);}
-.hub{fill:#FFFFFF;}
-.hub-pulse{fill:none;stroke:var(--band-accent);stroke-width:2;transform-origin:170px 190px;animation:hubpulse 2.6s ease-out infinite;}
-@keyframes hubpulse{0%{r:6;opacity:0.6;}75%{r:28;opacity:0;}100%{r:28;opacity:0;}}
-.hub-caption{margin-top:14px;font-family:'Inter',sans-serif;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:1.1px;color:var(--band-fg-soft);display:inline-flex;align-items:center;gap:8px;}
-.hub-caption .dot{width:8px;height:8px;border-radius:50%;background:var(--band-accent);display:inline-block;}
-@media (prefers-reduced-motion: reduce){.hub-pulse{animation:none;opacity:0;}}
-.flags{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;}
-.flag{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:7px 15px;font-family:'Inter',sans-serif;font-weight:500;font-size:12.5px;display:flex;align-items:center;gap:6px;color:var(--band-fg-soft);}
-.flag b{color:var(--band-accent);font-weight:700;font-size:11px;letter-spacing:0.5px;}
-
-/* ===== team ===== */
-.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
-.team-row{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 16px;text-align:center;box-shadow:var(--shadow-sm);transition:transform .2s ease, box-shadow .2s ease;display:flex;flex-direction:column;align-items:center;}
-.team-row:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
-.team-row .avatar{width:72px;height:72px;border-radius:50%;background:var(--accent-wash);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:19px;color:var(--accent);overflow:hidden;margin-bottom:14px;}
-.team-row .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
-.team-row h3{margin:0;font-size:15.5px;}
-.team-row .role{font-family:'Inter',sans-serif;font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--text-soft);margin:5px 0 8px;}
-.team-row a{font-size:12.5px;color:var(--accent);text-decoration:none;word-break:break-word;}
-.team-row a:hover{text-decoration:underline;}
-@media (max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr);}}
-@media (max-width:480px){.team-grid{grid-template-columns:1fr;}}
-
-/* ===== contact ===== */
-.contact-panel{background:var(--band-bg);border-radius:26px;padding:48px;box-shadow:var(--shadow-lg);color:var(--band-fg);}
-.contact-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:start;}
-.contact-info .row{padding:17px 0;border-top:1px solid rgba(255,255,255,0.12);}
-.contact-info .row:first-child{border-top:none;padding-top:0;}
-.contact-info h4{font-family:'Inter',sans-serif;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:1.3px;color:var(--band-accent);margin:0 0 8px;}
-.contact-info p{margin:0;color:var(--band-fg-soft);line-height:1.7;}
-.map-embed{margin-top:22px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);border-radius:999px;transition:background .2s;}
-.map-embed:hover{background:rgba(255,255,255,0.12);}
-.cta-block{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:20px;padding:34px;}
-.cta-block .big{font-family:'Poppins',sans-serif;font-weight:800;font-size:clamp(23px,2.6vw,30px);line-height:1.18;margin:0 0 16px;}
-.cta-block p.sub{color:var(--band-fg-soft);margin:0 0 24px;}
-.cta-block .btn-solid{background:#FFFFFF;color:var(--band-bg);border-color:#FFFFFF;}
-.cta-block .btn-solid:hover{background:var(--band-fg-soft);border-color:var(--band-fg-soft);}
-
-/* ===== footer ===== */
-footer{padding:42px 0 30px;border-top:1px solid var(--line);}
-.foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-family:'Inter',sans-serif;font-weight:500;font-size:12px;color:var(--text-soft);letter-spacing:0.3px;}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-i="skip">Saltar para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="xm" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M8 6l24 28M7 34l9-12M24 15l7-9"/></g></symbol>
+ <symbol id="arl" viewBox="0 0 24 24"><path d="M20 12H4m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="pl" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
 
-<header>
-  <nav>
-    <img class="wordmark" src="logo-icon.png" alt="Noxx Accounting for Life">
-    <ul class="nav-links">
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#equipa">Equipa</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
-    <a class="nav-cta" href="mailto:noxx@noxx.pt?subject=Pedido%20de%20reuni%C3%A3o&body=Ol%C3%A1%2C%0A%0AGostaria%20de%20marcar%20uma%20reuni%C3%A3o%20com%20a%20equipa%20Noxx%20para%20falar%20sobre%3A%0A%0A">Marcar reunião</a>
+<div class="tb"><div class="wrap">
+ <a href="tel:+351213536538" class="hide">+351 213 536 538</a>
+ <a href="#carreiras" data-i="tb1">Carreiras</a>
+ <a href="mailto:noxx@noxx.pt" data-i="tb2">Enviar documentos</a>
+ <a href="#contactos" data-i="tb3">Contactos</a>
+ <span class="dot"></span>
+ <div class="lang" role="group" aria-label="Idioma / Language"><button id="l-pt" aria-pressed="true">PT</button><button id="l-en" aria-pressed="false">EN</button></div>
+</div></div>
+
+<header id="hdr">
+ <div class="wrap hb">
+  <a href="#main" class="logo" aria-label="NOXX Accounting for Life">
+   <svg class="full" viewBox="0 0 860 330"><g fill="none" stroke="currentColor" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"><path d="M60 245V80l120 165V80"/><circle cx="335" cy="162" r="82"/><path d="M482 80l106 165M478 245l40-62M556 118l22-38"/><path d="M632 80l106 165M628 245l40-62M706 118l22-38"/></g><circle cx="800" cy="82" r="13" fill="none" stroke="currentColor" stroke-width="3"/><text x="800" y="87" font-size="15" text-anchor="middle" fill="currentColor" font-family="Quicksand,sans-serif" font-weight="700">R</text><text x="430" y="318" text-anchor="middle" fill="currentColor" font-family="Quicksand,sans-serif" font-weight="700" font-size="44" letter-spacing="6">ACCOUNTING FOR LIFE</text></svg>
+   <svg class="mono" viewBox="0 0 60 60"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M10 8l30 44M8 52l11-17M31 21l9-13"/></g><circle cx="52" cy="48" r="5" fill="#9DB03F"/></svg>
+  </a>
+  <nav class="mn" id="nav" aria-label="Principal">
+   <a href="#servicos" data-i="n1">Serviços</a>
+   <a href="#internacional" data-i="n2">Internacional</a>
+   <a href="#agenda" data-i="n3">Agenda fiscal</a>
+   <a href="#sobre" data-i="n4">Sobre nós</a>
+   <a href="#atualidade" data-i="n6">Atualidade</a>
   </nav>
+  <a class="bt" href="#contactos"><span data-i="cta">Fale connosco</span><span class="ar"></span></a>
+  <button class="burg" id="burg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+ </div>
 </header>
-
-<div class="ticker-band" aria-hidden="true">
-  <div class="ticker-track">
-    <span>IVA — ENTREGA MENSAL / TRIMESTRAL</span>
-    <span>SEGURANÇA SOCIAL — DIA 10 A 20</span>
-    <span class="hot">MODELO 22 (IRC) — ATÉ 31 MAIO</span>
-    <span>IRS — ABRIL A JUNHO</span>
-    <span>PAGAMENTOS POR CONTA — JUL · SET · DEZ</span>
-    <span>DESDE 1972 — TRÊS GERAÇÕES</span>
-    <span>IVA — ENTREGA MENSAL / TRIMESTRAL</span>
-    <span>SEGURANÇA SOCIAL — DIA 10 A 20</span>
-    <span class="hot">MODELO 22 (IRC) — ATÉ 31 MAIO</span>
-    <span>IRS — ABRIL A JUNHO</span>
-    <span>PAGAMENTOS POR CONTA — JUL · SET · DEZ</span>
-    <span>DESDE 1972 — TRÊS GERAÇÕES</span>
-  </div>
+<div class="mob" id="mob" aria-hidden="true">
+ <a href="#servicos" data-i="n1">Serviços</a><a href="#internacional" data-i="n2">Internacional</a><a href="#agenda" data-i="n3">Agenda fiscal</a><a href="#sobre" data-i="n4">Sobre nós</a><a href="#atualidade" data-i="n6">Atualidade</a><a href="#faq" data-i="n5">Perguntas frequentes</a>
+ <a class="bt ol" href="#contactos"><span data-i="cta2">Pedir proposta</span><span class="ar"></span></a>
 </div>
 
-<section class="hero" id="inicio">
-  <div class="wrap">
-    <div class="hero-eyebrow">Contabilistas certificados · Lisboa</div>
-    <h1 class="headline">Accounting for life.</h1>
-    <p class="hero-lead">Desde 1972 a fechar contas com precisão e a abrir relações que duram. Contabilidade, fiscalidade e gestão para empresas, particulares e quem chega a Portugal.</p>
-    <div class="hero-cta-row">
-      <a class="btn btn-solid" href="mailto:noxx@noxx.pt?subject=Pedido%20de%20reuni%C3%A3o&body=Ol%C3%A1%2C%0A%0AGostaria%20de%20marcar%20uma%20reuni%C3%A3o%20com%20a%20equipa%20Noxx%20para%20falar%20sobre%3A%0A%0A">Pedir uma reunião →</a>
-      <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
-    </div>
-    <div class="stat-row">
-      <div class="cell"><span class="n tnum">500+</span><span class="l">Clientes ativos</span></div>
-      <div class="cell"><span class="n tnum">20+</span><span class="l">Nacionalidades</span></div>
-      <div class="cell"><span class="n tnum">50+</span><span class="l">Anos de história</span></div>
-    </div>
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="hero" aria-roledescription="carrossel" aria-label="Destaques">
+ <div class="bgs">
+  <div class="bg on"><div class="art"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g1" cx="75%" cy="30%" r="70%"><stop offset="0" stop-color="#4f7cae"/><stop offset=".55" stop-color="#28507e"/><stop offset="1" stop-color="#132f50"/></radialGradient><linearGradient id="g1b" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient></defs><rect width="1600" height="900" fill="url(#g1)"/><g fill="none" stroke-linecap="round"><path d="M930 90l520 720" stroke="url(#g1b)" stroke-width="120" opacity=".22"/><path d="M900 830l200-290" stroke="#9DB03F" stroke-width="120" opacity=".75"/><path d="M1250 360l180-260" stroke="#fff" stroke-width="120" opacity=".18"/></g><g fill="none" stroke="#fff" stroke-opacity=".07"><circle cx="1200" cy="450" r="380"/><circle cx="1200" cy="450" r="520"/><circle cx="1200" cy="450" r="660"/></g></svg></div></div>
+  <div class="bg"><div class="art"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g2" cx="70%" cy="55%" r="75%"><stop offset="0" stop-color="#5b88b8"/><stop offset=".5" stop-color="#2b5582"/><stop offset="1" stop-color="#112a48"/></radialGradient></defs><rect width="1600" height="900" fill="url(#g2)"/><g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"><circle cx="1150" cy="470" r="300"/><ellipse cx="1150" cy="470" rx="120" ry="300"/><ellipse cx="1150" cy="470" rx="220" ry="300"/><path d="M850 470h600M880 340h540M880 600h540M940 230h420M940 710h420"/></g><circle cx="1150" cy="470" r="300" fill="#fff" fill-opacity=".04"/><g fill="#9DB03F"><circle cx="1040" cy="380" r="9"/><circle cx="1290" cy="420" r="9"/><circle cx="1180" cy="620" r="9"/><circle cx="960" cy="540" r="9"/></g><g stroke="#9DB03F" stroke-width="2" stroke-dasharray="5 7" fill="none" opacity=".8"><path d="M1040 380Q1160 300 1290 420M1290 420Q1260 560 1180 620M1180 620Q1040 640 960 540"/></g></svg></div></div>
+  <div class="bg"><div class="art"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#132f50"/><stop offset=".6" stop-color="#2f5a88"/><stop offset="1" stop-color="#4e7aa8"/></linearGradient></defs><rect width="1600" height="900" fill="url(#g3)"/><g transform="translate(860 170)"><g fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".16"><rect x="0" y="0" width="120" height="120"/><rect x="140" y="0" width="120" height="120"/><rect x="280" y="0" width="120" height="120"/><rect x="420" y="0" width="120" height="120"/><rect x="0" y="140" width="120" height="120"/><rect x="140" y="140" width="120" height="120"/><rect x="420" y="140" width="120" height="120"/><rect x="0" y="280" width="120" height="120"/><rect x="140" y="280" width="120" height="120"/><rect x="280" y="280" width="120" height="120"/><rect x="420" y="280" width="120" height="120"/><rect x="0" y="420" width="120" height="120"/><rect x="140" y="420" width="120" height="120"/><rect x="280" y="420" width="120" height="120"/></g><rect x="280" y="140" width="120" height="120" fill="#9DB03F"/><g fill="none" stroke="#132f50" stroke-width="10" stroke-linecap="round"><path d="M312 172l56 56M312 228l20-20M350 190l18-18"/></g></g></svg></div></div>
+ </div>
+ <div class="wrap hc">
+  <span class="kk" data-i="h0">Contabilistas certificados · Lisboa · desde 1972</span>
+  <div class="slides" id="slides">
+   <div class="sl on" data-s="0">
+    <h1><svg class="mk"><use href="#xm"/></svg><span><span class="hl"><span data-i="s1a">Somos a NOXX.</span></span><span class="hl"><span data-i="s1b">Contabilidade</span></span><span class="hl"><span data-i="s1c">para a vida.</span></span></span></h1>
+    <a class="bt wh" href="#sobre"><span data-i="s1d">Conhecer a NOXX</span><span class="ar"></span></a>
+   </div>
+   <div class="sl" data-s="1" aria-hidden="true">
+    <h2><svg class="mk"><use href="#xm"/></svg><span><span class="hl"><span data-i="s2a">Desde 1972</span></span><span class="hl"><span data-i="s2b">ao lado de empresas</span></span><span class="hl"><span data-i="s2c">e famílias.</span></span></span></h2>
+    <a class="bt wh" href="#sobre"><span data-i="s2d">A nossa história</span><span class="ar"></span></a>
+   </div>
+   <div class="sl" data-s="2" aria-hidden="true">
+    <h2><svg class="mk"><use href="#xm"/></svg><span><span class="hl"><span data-i="s3a">+20 nacionalidades.</span></span><span class="hl"><span data-i="s3b">Uma só equipa,</span></span><span class="hl"><span data-i="s3c">em português e inglês.</span></span></span></h2>
+    <a class="bt wh" href="#contactos"><span data-i="s3d">Fale connosco</span><span class="ar"></span></a>
+   </div>
   </div>
+  <div class="hn">
+   <div class="bars" id="bars"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+   <div class="nx"><span style="margin:0;opacity:1" data-i="next">Próximo</span><span id="cnt">1/3</span></div>
+   <p class="nxt" id="nxt"></p>
+   <div class="arw"><button class="circ" id="pv" aria-label="Anterior"><svg><use href="#arl"/></svg></button><button class="circ" id="nv" aria-label="Seguinte"><svg><use href="#arr"/></svg></button></div>
+  </div>
+ </div>
+ <div class="scrl" aria-hidden="true"><span>Scroll</span><i></i></div>
 </section>
 
-<section id="sobre">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">A nossa herança</div>
-      <h2 class="title">Três gerações de experiência</h2>
-      <p>Fundada em Lisboa como Norconta, a empresa acompanha o tecido empresarial português há mais de cinco décadas — hoje já na terceira geração familiar, sob o nome Noxx.</p>
-    </div>
-    <div class="entries">
-      <div class="entry">
-        <span class="yr tnum">1972</span>
-        <h3>As origens</h3>
-        <p>Fundação em Lisboa como gabinete de contabilidade tradicional — o trabalho de registar, com rigor, os movimentos financeiros das empresas clientes.</p>
-      </div>
-      <div class="entry">
-        <span class="yr tnum">1986</span>
-        <h3>Portugal na CEE</h3>
-        <p>A entrada de Portugal na então CEE traz novas exigências fiscais e contabilísticas. O gabinete evolui de simples registo para contabilidade e gestão a sério.</p>
-      </div>
-      <div class="entry">
-        <span class="yr tnum">2ª geração</span>
-        <h3>Consolidação</h3>
-        <p>Sob a segunda geração familiar, a empresa consolida-se como parceira de confiança de PME portuguesas — que continuam a formar a maioria da carteira de clientes.</p>
-      </div>
-      <div class="entry">
-        <span class="yr tnum">2022</span>
-        <h3>Torna-se Noxx</h3>
-        <p>Já na terceira geração, a empresa celebra 50 anos com um rebranding: passa a chamar-se Noxx Accounting for Life, mantendo o "No" em homenagem às origens no Norte.</p>
-      </div>
-      <div class="entry">
-        <span class="yr tnum">Hoje</span>
-        <h3>+500 clientes</h3>
-        <p>Particulares, PME e grupos internacionais de mais de 20 nacionalidades — o mesmo compromisso de 1972, à escala de hoje.</p>
-      </div>
-    </div>
+<!-- EM FOCO -->
+<section class="pad" id="foco">
+ <div class="wrap">
+  <div class="fh">
+   <h2 class="sh rv"><svg class="mk"><use href="#xm"/></svg><span data-i="f0">Acessos oficiais</span></h2>
+   <div class="chips rv d1" id="chips" role="group" aria-label="Filtrar"></div>
   </div>
+  <div class="track rv d2" id="track"></div>
+  <div class="cnav"><div class="pl"><b id="plb"></b></div><div class="btns"><button class="circ" id="cp" aria-label="Anterior"><svg><use href="#arl"/></svg></button><button class="circ f" id="cn" aria-label="Seguinte"><svg><use href="#arr"/></svg></button></div></div>
+ </div>
 </section>
 
-<section id="servicos" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">O que fazemos</div>
-      <h2 class="title">Soluções para cada fase do negócio</h2>
-      <p>Empresas, particulares e quem chega a Portugal — cada cliente tratado com o mesmo rigor.</p>
-    </div>
-    <div class="svc-grid">
-      <div class="svc-col">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></div>
-        <h3>Empresas</h3>
-        <div class="desc">De start-ups a empresas consolidadas, em todos os setores.</div>
-        <ul>
-          <li>Contabilidade &amp; outsourcing</li>
-          <li>Fiscalidade e obrigações fiscais</li>
-          <li>Processamento salarial</li>
-          <li>Consultoria de negócios e gestão</li>
-          <li>Empresas familiares</li>
-          <li>Grupos internacionais e sucursais</li>
-        </ul>
-      </div>
-      <div class="svc-col">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg></div>
-        <h3>Individual</h3>
-        <div class="desc">Planeamento fiscal pessoal, sempre atualizado às regras do ano.</div>
-        <ul>
-          <li>IRS</li>
-          <li>Empresários em nome individual</li>
-          <li>Residentes não habituais</li>
-          <li>Mais-valias e património</li>
-          <li>Arrendamentos e heranças</li>
-          <li>Profissionais liberais</li>
-        </ul>
-      </div>
-      <div class="svc-col">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z"/></svg></div>
-        <h3>Internacional</h3>
-        <div class="desc">Para quem monta negócio ou se instala em Portugal.</div>
-        <ul>
-          <li>Implementação de empresas</li>
-          <li>Obrigações legais e fiscais</li>
-          <li>Contabilidade &amp; outsourcing</li>
-          <li>Consultoria de negócios</li>
-          <li>Sucursais em Portugal</li>
-          <li>Controlo de gestão</li>
-        </ul>
-      </div>
-    </div>
+<!-- NUMBERS -->
+<section class="nums pad" id="numeros">
+ <div class="bgx"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gn" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#4a76a6"/><stop offset="1" stop-color="#122c4b"/></radialGradient></defs><rect width="1600" height="1000" fill="url(#gn)"/><g fill="none" stroke-linecap="round" opacity=".14" stroke="#fff"><path d="M200 -50l900 1150" stroke-width="160"/><path d="M1100 300l300-420" stroke-width="160"/></g><path d="M240 1080l300-420" stroke="#9DB03F" stroke-width="160" stroke-linecap="round" opacity=".35"/></svg></div>
+ <div class="wrap">
+  <div class="ng">
+   <div class="it"><h2 class="sh lt rv"><svg class="mk"><use href="#xm"/></svg><span data-i="u0">Muitos números, uma só equipa</span></h2></div>
+   <div class="it rv"><span class="odo" data-v="+50"></span><span class="tx" data-i="u1">Anos de experiência</span></div>
+   <div class="it rv"><span class="odo" data-v="+500"></span><span class="tx" data-i="u2">Clientes</span></div>
+   <div class="it rv"><span class="odo" data-v="+20"></span><span class="tx" data-i="u3">Nacionalidades</span></div>
+   <div class="it rv"><span class="odo" data-v="4"></span><span class="tx" data-i="u4">Perfis de cliente</span></div>
+   <div class="it rv"><span class="odo" data-v="2"></span><span class="tx" data-i="u5">Línguas de trabalho</span></div>
   </div>
+  <div class="nb"></div>
+ </div>
 </section>
 
-<section id="global">
-  <div class="wrap">
-    <div class="section-head" style="margin:0 auto 40px;text-align:center;">
-      <div class="kicker" style="justify-content:center;">Num mundo global</div>
-      <h2 class="title">O seu negócio, onde ele crescer</h2>
-      <p style="margin:0 auto;">Clientes de mais de 20 nacionalidades, acompanhados a partir de Lisboa.</p>
-    </div>
-    <div class="globe-panel">
-      <div class="globe-wrap">
-        <svg class="globe-svg" viewBox="0 0 340 380" role="img" aria-label="Mapa de rede com Lisboa como sede, ligada a clientes em mais de 20 países">
-          <circle class="globe-ring" cx="170" cy="190" r="140"/>
-          <ellipse class="globe-ring" cx="170" cy="190" rx="140" ry="55"/>
-          <ellipse class="globe-ring" cx="170" cy="190" rx="140" ry="110"/>
-          <ellipse class="globe-ring" cx="170" cy="190" rx="55" ry="140"/>
-          <ellipse class="globe-ring" cx="170" cy="190" rx="110" ry="140"/>
-          <g class="globe-spokes">
-            <line x1="170" y1="190" x2="90" y2="120"/>
-            <line x1="170" y1="190" x2="150" y2="80"/>
-            <line x1="170" y1="190" x2="215" y2="95"/>
-            <line x1="170" y1="190" x2="255" y2="140"/>
-            <line x1="170" y1="190" x2="270" y2="195"/>
-            <line x1="170" y1="190" x2="235" y2="250"/>
-            <line x1="170" y1="190" x2="175" y2="275"/>
-            <line x1="170" y1="190" x2="110" y2="260"/>
-            <line x1="170" y1="190" x2="70" y2="215"/>
-            <line x1="170" y1="190" x2="55" y2="165"/>
-            <line x1="170" y1="190" x2="100" y2="85"/>
-            <line x1="170" y1="190" x2="230" y2="130"/>
-            <line x1="170" y1="190" x2="140" y2="255"/>
-            <line x1="170" y1="190" x2="230" y2="90"/>
-          </g>
-          <g class="globe-nodes">
-            <circle class="node" cx="90" cy="120" r="4"/><text class="node-label" x="90" y="110" text-anchor="middle">EUA</text>
-            <circle class="node" cx="150" cy="80" r="4"/><text class="node-label" x="150" y="70" text-anchor="middle">UK</text>
-            <circle class="node" cx="215" cy="95" r="4"/><text class="node-label" x="215" y="85" text-anchor="middle">ES</text>
-            <circle class="node" cx="255" cy="140" r="4"/><text class="node-label" x="270" y="140" text-anchor="start">FR</text>
-            <circle class="node" cx="270" cy="195" r="4"/><text class="node-label" x="285" y="199" text-anchor="start">IT</text>
-            <circle class="node" cx="235" cy="250" r="4"/><text class="node-label" x="250" y="254" text-anchor="start">BE</text>
-            <circle class="node" cx="175" cy="275" r="4"/><text class="node-label" x="175" y="292" text-anchor="middle">DE</text>
-            <circle class="node" cx="110" cy="260" r="4"/><text class="node-label" x="110" y="277" text-anchor="middle">BR</text>
-            <circle class="node" cx="70" cy="215" r="4"/><text class="node-label" x="55" y="219" text-anchor="end">AR</text>
-            <circle class="node" cx="55" cy="165" r="4"/><text class="node-label" x="40" y="169" text-anchor="end">CN</text>
-            <circle class="node" cx="100" cy="85" r="4"/><text class="node-label" x="100" y="75" text-anchor="middle">IL</text>
-            <circle class="node" cx="230" cy="130" r="4"/><text class="node-label" x="245" y="130" text-anchor="start">LB</text>
-            <circle class="node" cx="140" cy="255" r="4"/><text class="node-label" x="140" y="272" text-anchor="middle">MZ</text>
-            <circle class="node" cx="230" cy="90" r="4"/><text class="node-label" x="245" y="90" text-anchor="start">IN</text>
-          </g>
-          <circle class="hub-pulse" cx="170" cy="190" r="6"/>
-          <circle class="hub" cx="170" cy="190" r="6"/>
-        </svg>
-        <div class="hub-caption"><span class="dot"></span>Lisboa · Sede</div>
-      </div>
-      <div class="flags">
-        <span class="flag"><b>PT</b>Portugal</span>
-        <span class="flag"><b>US</b>EUA</span>
-        <span class="flag"><b>GB</b>Reino Unido</span>
-        <span class="flag"><b>ES</b>Espanha</span>
-        <span class="flag"><b>FR</b>França</span>
-        <span class="flag"><b>IT</b>Itália</span>
-        <span class="flag"><b>BE</b>Bélgica</span>
-        <span class="flag"><b>DE</b>Alemanha</span>
-        <span class="flag"><b>BR</b>Brasil</span>
-        <span class="flag"><b>AR</b>Argentina</span>
-        <span class="flag"><b>CN</b>China</span>
-        <span class="flag"><b>IL</b>Israel</span>
-        <span class="flag"><b>LB</b>Líbano</span>
-        <span class="flag"><b>MZ</b>Moçambique</span>
-        <span class="flag"><b>IN</b>Índia</span>
-      </div>
-    </div>
+<!-- SERVICES -->
+<section class="pad" id="servicos">
+ <div class="wrap">
+  <div class="ab">
+   <h2 class="sh rv"><svg class="mk"><use href="#xm"/></svg><span data-i="v0">Competências</span></h2>
+   <p class="rv d1" style="color:var(--soft);font-size:18px" data-i="v1">Uma equipa de contabilistas certificados que acompanha empresas, trabalhadores independentes, particulares e clientes internacionais em todas as obrigações, do dia a dia às decisões importantes.</p>
   </div>
+  <div class="svl" id="svl"></div>
+ </div>
 </section>
 
-<section id="equipa" style="background:var(--surface);border-top:1px solid var(--line);">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Equipa</div>
-      <h2 class="title">Quem trata das suas contas</h2>
-      <p>Experiência de três gerações e energia de especialistas em contabilidade, fiscalidade e gestão.</p>
-    </div>
-    <div class="team-grid">
-      <div class="team-row"><div class="avatar">ML</div><h3>Madalena Leite Ribeiro</h3><div class="role">CEO</div><a href="mailto:madalenacosta@noxx.pt">madalenacosta@noxx.pt</a></div>
-      <div class="team-row"><div class="avatar">BC</div><h3>Bruno Ribeiro de Cerqueira</h3><div class="role">COO</div><a href="mailto:brunocerqueira@noxx.pt">brunocerqueira@noxx.pt</a></div>
-      <div class="team-row"><div class="avatar">CR</div><h3>Célia Rodrigues</h3><div class="role">Team Leader</div><a href="mailto:celiarodrigues@noxx.pt">celiarodrigues@noxx.pt</a></div>
-      <div class="team-row"><div class="avatar">BS</div><h3>Beatriz Fernandes da Silva</h3><div class="role">Team Leader</div><a href="mailto:beatrizsilva@noxx.pt">beatrizsilva@noxx.pt</a></div>
-      <div class="team-row"><div class="avatar">SS</div><h3>Soraia Silva</h3><div class="role">Consultant</div><a href="mailto:soraiasilva@noxx.pt">soraiasilva@noxx.pt</a></div>
-      <div class="team-row"><div class="avatar">MR</div><h3>Margarida Franco Raposo</h3><div class="role">Consultant</div><a href="mailto:margaridaraposo@noxx.pt">margaridaraposo@noxx.pt</a></div>
-      <div class="team-row"><div class="avatar">CG</div><h3>Catarina Galado</h3><div class="role">Consultant</div><a href="mailto:catarinagalado@noxx.pt">catarinagalado@noxx.pt</a></div>
-      <div class="team-row"><div class="avatar">MG</div><h3>Martim Brito Gomes</h3><div class="role">Consultant</div><a href="mailto:martimgomes@noxx.pt">martimgomes@noxx.pt</a></div>
-    </div>
+
+<!-- NEWS -->
+<section class="pad" id="atualidade">
+ <div class="wrap">
+  <div class="nwh">
+   <h2 class="sh rv"><svg class="mk"><use href="#xm"/></svg><span data-i="w0">Atualidade fiscal</span></h2>
+   <div class="chips rv d1" id="nchips" role="group" aria-label="Filtrar notícias"></div>
   </div>
+  <div class="nwg rv d1" id="news"></div>
+  <p class="nwn" data-i="w1">Notícias selecionadas pela NOXX a partir da Ordem dos Contabilistas Certificados, do Orçamento do Estado e de imprensa especializada. Os resumos são nossos: leia sempre a fonte original e fale connosco antes de decidir.</p>
+ </div>
 </section>
 
-<section id="contacto">
-  <div class="wrap">
-    <div class="contact-panel">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <div class="kicker" style="color:var(--band-accent);">Contacto</div>
-          <h2 class="title" style="color:var(--band-fg);">Fale com a Noxx</h2>
-          <div class="row"><h4>Morada</h4><p>Edifício Espaço Castilho<br>Rua Castilho 13D, 3º B<br>1250-066 Lisboa · Portugal</p></div>
-          <div class="row"><h4>Contacto</h4><p>+351 213 536 538<br>noxx@noxx.pt</p></div>
-          <div class="row"><h4>Horário</h4><p>Segunda a sexta, 9h00 – 18h00</p></div>
-          <a class="map-embed" href="https://maps.google.com/?q=Rua+Castilho+13D,+1250-066+Lisboa" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;text-decoration:none;color:var(--band-fg-soft);">
-            <span style="font-family:'Inter',sans-serif;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:1.2px;">Ver no Google Maps</span>
-            <span style="font-family:'Poppins',sans-serif;font-weight:700;font-size:18px;color:var(--band-fg);">↗</span>
-          </a>
-        </div>
-        <div class="cta-block">
-          <p class="big">Vamos acertar as suas contas.</p>
-          <p class="sub">Escreva-nos e respondemos, em regra, no próprio dia útil.</p>
-          <a class="btn btn-solid" href="mailto:noxx@noxx.pt?subject=Contacto%20%E2%80%94%20site%20Noxx&body=Ol%C3%A1%2C%0A%0A">noxx@noxx.pt →</a>
-        </div>
-      </div>
-    </div>
-  </div>
+<!-- NEWSLETTER -->
+<section class="nl" id="newsletter">
+ <svg class="bk" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gnl" x1="0" x2="1"><stop offset="0" stop-color="#16385F"/><stop offset="1" stop-color="#2b5582"/></linearGradient></defs><rect width="1600" height="400" fill="url(#gnl)"/><g fill="none" stroke-linecap="round"><path d="M1150 -40l300 480" stroke="#fff" stroke-opacity=".07" stroke-width="110"/><path d="M1080 460l120-170" stroke="#9DB03F" stroke-opacity=".45" stroke-width="110"/></g></svg>
+ <div class="wrap">
+  <div class="rv"><span class="lbl" style="color:#cfe0a0">Newsletter</span><h2 style="margin-top:10px" data-i="l0">O essencial da fiscalidade, uma vez por mês</h2><p data-i="l1">Prazos do mês, alterações da lei e o que significam para si. Sem spam; pode cancelar quando quiser.</p></div>
+  <form class="nlf rv d1" id="nlf" novalidate>
+   <div class="nlr"><input id="nl-e" type="email" placeholder="O seu e-mail" data-ph="l2" autocomplete="email" aria-label="E-mail"><button type="submit"><span data-i="l3">Subscrever</span><span class="ar"></span></button></div>
+   <label><input type="checkbox" id="nl-ok"><span data-i="l4">Aceito receber a newsletter da NOXX e sei que posso cancelar a qualquer momento.</span></label>
+   <div class="nlm" id="nlm" role="status"></div>
+  </form>
+ </div>
 </section>
+
+<!-- AGENDA -->
+<section class="pad agd" id="agenda">
+ <div class="wrap">
+  <h2 class="sh rv"><svg class="mk"><use href="#xm"/></svg><span data-i="a0">Prazos que contam</span></h2>
+  <div class="ag">
+   <div class="nxc rv">
+    <svg class="bgk" viewBox="0 0 500 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16385F"/><stop offset="1" stop-color="#375F8D"/></linearGradient></defs><rect width="500" height="600" fill="url(#ga)"/><g fill="none" stroke-linecap="round"><path d="M260 -40l320 460" stroke="#fff" stroke-opacity=".08" stroke-width="90"/><path d="M300 640l140-200" stroke="#9DB03F" stroke-opacity=".5" stroke-width="90"/></g></svg>
+    <span class="lbl" style="color:#cfe0a0" data-i="a1">Próximo prazo</span>
+    <h3 id="nxT">—</h3>
+    <span class="dt" id="nxD"></span>
+    <div class="cd" aria-live="off"><div><b id="cdd">0</b><span data-i="a2">dias</span></div><div><b id="cdh">0</b><span data-i="a3">horas</span></div><div><b id="cdm">0</b><span data-i="a4">min</span></div><div><b id="cds">0</b><span data-i="a5">seg</span></div></div>
+    <a class="bt wh sm" href="#contactos"><span data-i="a6">Tratar com a NOXX</span><span class="ar"></span></a>
+   </div>
+   <div class="lst rv d1">
+    <div class="hd"><h3 data-i="a7">Agenda</h3><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></div>
+    <div id="evs"></div>
+    <div class="ft"><small data-i="a8">Datas gerais habituais. Podem mudar por lei ou prorrogação; confirmamos sempre o seu caso.</small><a class="bt sm" href="#contactos"><span data-i="a9">Receber lembretes</span><span class="ar"></span></a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq" aria-hidden="true"><div class="mqt" id="mqt"></div></div>
+
+<!-- ABOUT -->
+<section class="pad" id="sobre" style="padding-top:0">
+ <div class="wrap">
+  <div class="ab">
+   <h2 class="sh rv"><svg class="mk"><use href="#xm"/></svg><span><span data-i="b0">Mais do que números,</span><br><span data-i="b0b">uma relação de confiança</span></span></h2>
+   <div class="tx rv d1">
+    <p data-i="b1">Desde 1972 que a NOXX acompanha empresas e famílias em Lisboa. Hoje somos uma equipa multidisciplinar de contabilistas certificados, com clientes de mais de 20 nacionalidades.</p>
+    <p data-i="b2">Traduzimos a fiscalidade em decisões claras, antecipamos prazos e estamos presentes durante todo o ano, não só quando chega a altura de entregar declarações.</p>
+    <a class="bt ln" href="#contactos" style="margin-top:10px"><span data-i="b3">Vamos conversar</span><span class="ar"></span></a>
+   </div>
+  </div>
+  <div class="vals" id="vals"></div>
+  <div class="lead">
+   <div class="lh2"><h2 class="sh rv"><svg class="mk"><use href="#xm"/></svg><span><span data-i="p0">Quem lidera</span><br><span data-i="p0b">a NOXX</span></span></h2><p class="rv d1" data-i="p3">Uma direção próxima, que conhece os clientes pelo nome e acompanha cada processo com a equipa.</p></div>
+   <div class="lg">
+    <article class="pp rv"><div class="ph"><img src="img/bruno-cerqueira.jpg" alt="Bruno Ribeiro de Cerqueira, Chief Operating Officer da NOXX" width="638" height="742" loading="lazy"></div></article>
+    <div class="lt rv d1"><span class="lbl" data-i="p2">Chief Operating Officer (COO)</span><h3>Bruno Ribeiro de Cerqueira</h3><p data-i="p4">Responsável pela gestão e pelas operações da NOXX desde 2022. Antes, foi diretor administrativo durante sete anos (2015–2022). Executive Master in Management pela Universidade Católica Portuguesa.</p><div class="lb"><a class="bt" href="#contactos"><span data-i="p5">Falar com a NOXX</span><span class="ar"></span></a><a class="bt gh" href="https://www.linkedin.com/in/bruno-ribeiro-de-cerqueira-065829259/" target="_blank" rel="noopener">LinkedIn<span class="ar"></span></a></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- INTERNATIONAL -->
+<section class="intl pad" id="internacional">
+ <div class="bgx"><svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gi" cx="85%" cy="40%" r="80%"><stop offset="0" stop-color="#5a87b6"/><stop offset="1" stop-color="#1b3f68"/></radialGradient></defs><rect width="1600" height="800" fill="url(#gi)"/><g fill="none" stroke="#fff" stroke-opacity=".1"><circle cx="1350" cy="380" r="260"/><ellipse cx="1350" cy="380" rx="110" ry="260"/><ellipse cx="1350" cy="380" rx="200" ry="260"/><path d="M1090 380h520M1110 260h480M1110 500h480"/></g></svg></div>
+ <div class="wrap">
+  <div>
+   <h2 class="sh lt rv"><svg class="mk"><use href="#xm"/></svg><span><span data-i="i0">Chegou a Portugal?</span><br><span data-i="i0b">Falamos a sua língua.</span></span></h2>
+   <p class="rv d1" data-i="i1">Se chegou recentemente a Portugal ou quer abrir aqui o seu negócio, explicamos de forma simples o sistema fiscal português e tratamos das obrigações legais para começar com confiança.</p>
+   <div class="tags rv d2" id="itags"></div>
+   <a class="bt ol rv d3" href="#contactos" style="margin-top:34px"><span data-i="i2">Falar com a equipa internacional</span><span class="ar"></span></a>
+  </div>
+  <div class="lgs rv d2">
+   <div><b>+20</b><span data-i="i3">nacionalidades acompanhadas</span></div>
+   <div><b>PT · EN</b><span data-i="i4">atendimento</span></div>
+   <div><b>1</b><span data-i="i5">equipa, do início ao fim</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="pad" id="faq">
+ <div class="wrap fq">
+  <aside class="rv">
+   <h2 class="sh"><svg class="mk"><use href="#xm"/></svg><span data-i="q0">Perguntas frequentes</span></h2>
+   <p data-i="q1">Não encontra o que procura? Ligue-nos ou escreva-nos: respondemos em dias úteis.</p>
+   <a class="bt" href="tel:+351213536538"><span>+351 213 536 538</span><span class="ar"></span></a>
+  </aside>
+  <div id="qs" class="rv d1"></div>
+ </div>
+</section>
+
+<!-- CAREERS strip -->
+<section id="carreiras" style="border-top:1px solid var(--line)">
+ <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:46px;padding-bottom:46px">
+  <div class="rv"><span class="lbl" data-i="r0">Carreiras</span><h3 style="font-size:clamp(22px,2.4vw,30px);margin-top:8px" data-i="r1">Estamos a recrutar: Técnico/a de Contabilidade</h3></div>
+  <a class="bt ln rv d1" href="mailto:beatrizsilva@noxx.pt?subject=Candidatura%20T%C3%A9cnico%2Fa%20de%20Contabilidade"><span data-i="r2">Enviar CV</span><span class="ar"></span></a>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="pad ct" id="contactos">
+ <div class="wrap">
+  <h2 class="sh rv"><svg class="mk"><use href="#xm"/></svg><span data-i="c0">Fale connosco</span></h2>
+  <div class="cg">
+   <div class="ci rv">
+    <dl>
+     <div><dt data-i="c1">Telefone</dt><dd><a href="tel:+351213536538">+351 213 536 538</a></dd></div>
+     <div><dt>E-mail</dt><dd><a href="mailto:noxx@noxx.pt">noxx@noxx.pt</a></dd></div>
+     <div><dt data-i="c2">Morada</dt><dd>Edifício Espaço Castilho<br>Rua Castilho 13D, 3.º B<br>1250-066 Lisboa<br><a class="mp" href="https://www.google.com/maps/search/?api=1&query=Rua+Castilho+13D+1250-066+Lisboa" data-i="e17">Ver no Google Maps</a></dd></div>
+     <div><dt data-i="c3">Horário</dt><dd data-i="c4">Segunda a sexta<br>9h00–13h00 · 14h00–18h00</dd></div>
+    </dl>
+    <div class="gr"><span data-i="c5">Já é cliente da NOXX? A sua opinião ajuda outras pessoas a encontrar-nos.</span> <a href="https://www.google.com/maps/search/?api=1&query=NOXX+Accounting+for+Life+Rua+Castilho+13D+Lisboa" data-i="c6">Avaliar no Google</a></div>
+   </div>
+   <div class="fw rv d1">
+   <form id="fm" novalidate>
+    <div class="s3" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="pg on" data-pg="0"><h3 data-i="e1">Pedido de proposta</h3><p class="sub" data-i="e2">Passo 1 de 3 · O seu perfil</p>
+     <div class="chips" id="e-t" role="radiogroup" aria-label="Perfil"></div>
+     <div class="fl sel"><select id="e-s"></select><label for="e-s" data-i="e3">Serviço principal</label></div></div>
+    <div class="pg" data-pg="1"><h3 data-i="e4">Os seus contactos</h3><p class="sub" data-i="e5">Passo 2 de 3 · Para lhe respondermos</p>
+     <div class="fr">
+      <div class="fl full"><input id="f-n" placeholder=" " autocomplete="name"><label for="f-n" data-i="c9">Nome</label></div>
+      <div class="fl"><input id="f-e" type="email" placeholder=" " autocomplete="email"><label for="f-e">E-mail</label></div>
+      <div class="fl"><input id="f-t" type="tel" placeholder=" " autocomplete="tel"><label for="f-t" data-i="e7">Telefone ou telemóvel</label></div>
+      <div class="fl full"><input id="f-c" placeholder=" " autocomplete="organization"><label for="f-c" data-i="c10">Empresa (opcional)</label></div>
+     </div></div>
+    <div class="pg" data-pg="2"><h3 data-i="e9">Conte-nos o seu caso</h3><p class="sub" data-i="e10">Passo 3 de 3 · Quanto mais detalhe, melhor a proposta</p>
+     <div class="fl"><textarea id="f-m" placeholder=" "></textarea><label for="f-m" data-i="e11">Mensagem</label></div>
+     <label class="cb"><input type="checkbox" id="f-ok"><span data-i="e12">Li e aceito a política de privacidade e autorizo o tratamento dos meus dados para resposta a este pedido.</span></label></div>
+    <p class="fe" id="e-err" role="alert"></p>
+    <div class="nav3"><button type="button" class="bt gh" id="e-back" style="visibility:hidden"><span class="ar bk"></span><span data-i="e13">Voltar</span></button><button type="submit" class="bt" id="e-next"><span id="e-nl">Continuar</span><span class="ar"></span></button></div>
+   </form>
+   <div class="ok" id="done" role="status" tabindex="-1"><svg viewBox="0 0 40 40"><use href="#xm"/></svg><h3 data-i="e14">Pedido enviado</h3><div id="done-t"></div><button type="button" class="bt gh" id="e-new"><span data-i="e16">Novo pedido</span></button></div>
+   <p class="fnote" data-i="c15">Pré-visualização: no site final, o pedido segue para financeiro@noxx.pt.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
 
 <footer>
-  <div class="wrap foot-row">
-    <span>© 2026 NOXX ACCOUNTING FOR LIFE &amp; PARTNERS, LDA.</span>
-    <span>NIF 504118420</span>
-    <span>RUA CASTILHO 13D · LISBOA</span>
+ <div class="wrap">
+  <div class="fg">
+   <div><svg viewBox="0 0 860 330" width="160" height="62" style="color:#fff" aria-label="NOXX"><g fill="none" stroke="currentColor" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"><path d="M60 245V80l120 165V80"/><circle cx="335" cy="162" r="82"/><path d="M482 80l106 165M478 245l40-62M556 118l22-38"/><path d="M632 80l106 165M628 245l40-62M706 118l22-38"/></g><text x="430" y="318" text-anchor="middle" fill="currentColor" font-family="Quicksand,sans-serif" font-weight="700" font-size="44" letter-spacing="6">ACCOUNTING FOR LIFE</text></svg><p style="margin-top:18px">NOXX Accounting for Life &amp; Partners, Lda<br><span data-i="o1">Contabilistas certificados desde 1972</span><br>NIF 504118420</p></div>
+   <div><h4 data-i="n1">Serviços</h4><a href="#servicos" data-i="o2">Empresas</a><a href="#servicos" data-i="o3">Trabalhadores independentes</a><a href="#servicos" data-i="o4">Particulares</a><a href="#internacional" data-i="n2">Internacional</a></div>
+   <div><h4>NOXX</h4><a href="#sobre" data-i="n4">Sobre nós</a><a href="#agenda" data-i="n3">Agenda fiscal</a><a href="#atualidade" data-i="n6">Atualidade</a><a href="#faq" data-i="n5">Perguntas frequentes</a><a href="#carreiras" data-i="tb1">Carreiras</a><a href="#contactos" data-i="tb3">Contactos</a></div>
+   <div><h4 data-i="o5">Siga-nos</h4><a href="https://www.linkedin.com/company/noxx-accounting-for-life/">LinkedIn</a><a href="https://www.instagram.com/noxx_accounting_for_life/">Instagram</a><a href="https://www.livroreclamacoes.pt/" data-i="o6">Livro de Reclamações</a></div>
   </div>
+  <div class="big" aria-hidden="true">NOXX · accounting for life</div>
+  <div class="fl2"><span data-i="o7">© 2026 NOXX. Todos os direitos reservados.</span><span><a href="#main" data-i="o8">Política de privacidade</a> · <a href="#main" data-i="o9">Cookies</a></span></div>
+ </div>
 </footer>
+<div class="dock" id="dock"><a href="tel:+351213536538" data-i="k1">Ligar</a><a href="#contactos" data-i="cta2">Pedir proposta</a></div>
 
 <script>
-document.querySelectorAll('a[href^="#"]').forEach(function(link){
-  link.addEventListener('click', function(e){
-    var target = document.getElementById(link.getAttribute('href').slice(1));
-    if(!target) return;
-    e.preventDefault();
-    var headerH = document.querySelector('header').offsetHeight;
-    var y = target.getBoundingClientRect().top + window.pageYOffset - headerH - 12;
-    window.scrollTo({top:y, behavior:'smooth'});
-    target.classList.remove('section-flash');
-    void target.offsetWidth;
-    target.classList.add('section-flash');
-    setTimeout(function(){ target.classList.remove('section-flash'); }, 700);
-  });
-});
-</script>
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EN={e1:'Request a proposal',e2:'Step 1 of 3 · Your profile',e3:'Main service',e4:'Your contact details',e5:'Step 2 of 3 · So we can reply',e7:'Phone or mobile',e9:'Tell us about your case',e10:'Step 3 of 3 · The more detail, the better the proposal',e11:'Message',e12:'I have read and accept the privacy policy and authorise the processing of my data to answer this request.',e13:'Back',e14:'Request sent',e16:'New request',e17:'View on Google Maps',skip:'Skip to content',tb1:'Careers',tb2:'Send documents',tb3:'Contact',n1:'Services',n2:'International',n3:'Tax calendar',n4:'About us',n5:'FAQ',cta:'Contact us',cta2:'Request a proposal',
+s1a:'We are NOXX.',s1b:'Accounting',s1c:'for life.',s1d:'Meet NOXX',s2a:'Since 1972',s2b:'alongside companies',s2c:'and families.',s2d:'Our story',s3a:'20+ nationalities.',s3b:'One team,',s3c:'in Portuguese and English.',s3d:'Contact us',next:'Next',
+h0:'Certified accountants · Lisbon · since 1972',h1a:'We are NOXX.',h1b:'Accounting',h1c:'for life.',h2:'For more than 50 years we have supported companies, families and people moving to Portugal. A close team of certified accountants, in Portuguese and English, taking care of the numbers so you can focus on what matters.',h3:'Request a proposal',h4:'Meet NOXX',h5:'years',h6:'clients',h7:'nationalities',h8:'service',p0:'Who leads',p0b:'NOXX',p2:'Chief Operating Officer (COO)',p4:'Responsible for the management and operations of NOXX since 2022. Previously, administrative director for seven years (2015–2022). Executive Master in Management from Universidade Católica Portuguesa.',p5:'Talk to NOXX',p3:'A close leadership that knows clients by name and follows every case with the team.',f0:'Official services',u0:'Many numbers, one team',u1:'Years of experience',u2:'Clients',u3:'Nationalities',u4:'Client profiles',u5:'Working languages',
+v0:'Expertise',v1:'A team of certified accountants supporting companies, freelancers, individuals and international clients with every obligation, from day-to-day work to the big decisions.',
+a0:'Deadlines that matter',a1:'Next deadline',a2:'days',a3:'hours',a4:'min',a5:'sec',a6:'Let NOXX handle it',a7:'Calendar',a8:'Usual general dates. They can change by law or extension; we always confirm your case.',a9:'Get reminders',
+b0:'More than numbers,',b0b:'a relationship of trust',b1:'Since 1972 NOXX has supported companies and families in Lisbon. Today we are a multidisciplinary team of certified accountants, with clients from more than 20 nationalities.',b2:'We turn tax into clear decisions, anticipate deadlines and stay close all year round, not only when returns are due.',b3:"Let's talk",
+i0:'New to Portugal?',i0b:'We speak your language.',i1:'If you have recently arrived in Portugal or want to open a business here, we explain the Portuguese tax system simply and handle the legal obligations so you can start with confidence.',i2:'Talk to our international team',i3:'nationalities supported',i4:'service',i5:'team, from start to finish',
+n6:'News',w0:'Tax news',w1:'News selected by NOXX from the Order of Certified Accountants, the State Budget and specialist press. Summaries are ours: always read the original source and talk to us before deciding.',l0:'The essentials of tax, once a month',l1:'This month\'s deadlines, changes in the law and what they mean for you. No spam; unsubscribe anytime.',l2:'Your e-mail',l3:'Subscribe',l4:'I agree to receive the NOXX newsletter and know I can unsubscribe at any time.',q0:'Frequently asked questions',q1:"Can't find what you need? Call or write to us: we reply on business days.",r0:'Careers',r1:"We're hiring: Accounting Technician",r2:'Send CV',
+c0:'Contact us',c1:'Phone',c2:'Address',c3:'Hours',c4:'Monday to Friday<br>9:00–13:00 · 14:00–18:00',c5:'Already a NOXX client? Your review helps others find us.',c6:'Review us on Google',c7:'Request a proposal',c8:'General enquiry',c9:'Name',c10:'Company (optional)',c11:'Phone',c12:'Profile',c13:'How can we help?',c14:'I agree that NOXX may use this data to reply to my request.',c15:'Preview: on the live site, the request goes to financeiro@noxx.pt.',c16:'Send request',c17:'Thank you!',c18:'We received your request and will reply on business days. (Preview: nothing was sent.)',ce:'Required',ce2:'Invalid e-mail',
+o1:'Certified accountants since 1972',o2:'Companies',o3:'Freelancers',o4:'Individuals',o5:'Follow us',o6:'Complaints Book',o7:'© 2026 NOXX. All rights reserved.',o8:'Privacy policy',o9:'Cookies',k1:'Call'};
+const PT={};document.querySelectorAll('[data-i]').forEach(e=>{PT[e.dataset.i]??=e.innerHTML});
 
+const D={pt:{
+ slides:['Desde 1972 ao lado de empresas e famílias','+20 nacionalidades, uma só equipa','Somos a NOXX. Contabilidade para a vida.'],
+ cats:['Todos','Particulares','Empresas','Independentes','Internacional'],
+ cards:[[1,'Portal das Finanças','Entregar e consultar o IRS, pagar impostos e ver a sua situação fiscal','https://www.portaldasfinancas.gov.pt',3],[1,'e-Fatura','Confirmar as faturas que contam para as deduções do IRS','https://faturas.portaldasfinancas.gov.pt',4],[3,'Segurança Social Direta','Declaração trimestral, contribuições e situação contributiva','https://app.seg-social.pt',1],[2,'ePortugal','Criar uma empresa, alterar a atividade e outros serviços públicos online','https://eportugal.gov.pt',0],[4,'Portal das Finanças','Pedir o NIF e tratar da representação fiscal de não residentes','https://www.portaldasfinancas.gov.pt',2],[2,'Diário da República','Consultar a legislação fiscal e laboral publicada oficialmente','https://diariodarepublica.pt',5],[9,'Ordem dos Contabilistas','Notícias e informação técnica da Ordem dos Contabilistas Certificados','https://www.occ.pt',0]],
+ more:'Abrir site oficial',
+ sv:[['Contabilidade organizada','Registos, reconciliações e fecho de contas com rigor, para que a sua empresa esteja sempre em conformidade.',['Contabilidade organizada','Reconciliação bancária','Relatórios de gestão','Fecho de contas anual']],
+  ['Fiscalidade','Cumprimento de todas as obrigações fiscais e planeamento para pagar o imposto justo, sem surpresas.',['Declarações periódicas de IVA','IRC: Modelo 22','IES','Planeamento fiscal']],
+  ['IRS e particulares','Preparação e entrega do IRS com análise do regime mais favorável para o seu agregado.',['IRS de residentes e não residentes','Rendimentos prediais e de capitais','Validação de despesas','Apoio em notificações']],
+  ['Trabalhadores independentes','Acompanhamento de ENI e trabalhadores por conta própria, das faturas-recibo à Segurança Social.',['Início e alteração de atividade','Declaração trimestral à Segurança Social','IVA e retenções na fonte','Regime simplificado ou organizado']],
+  ['Processamento salarial','Salários processados a tempo e conforme a lei, com toda a comunicação obrigatória.',['Recibos de vencimento','DMR e Segurança Social','Fundos de compensação','Gestão administrativa de pessoal']],
+  ['Consultoria e constituição','Apoio na criação da empresa e nas decisões de gestão que fazem crescer o negócio.',['Constituição de sociedades','Escolha da forma jurídica','Análise financeira','Apoio à decisão']]],
+ ev:[['Segurança Social','Declaração trimestral (independentes)',[2027,0,31]],['IRS','Abre a entrega do IRS',[2027,3,1]],['IRC · IMI','Modelo 22 e 1.ª prestação do IMI',[2027,4,31]],['IRS','Fim da entrega do IRS',[2027,5,30]],['Empresas','IES',[2027,6,15]]],
+ M:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],
+ mq:['Contabilidade para a vida','Accounting for life'],
+ vals:[['Proximidade','Contacto próximo e contínuo durante todo o ano.'],['Rigor técnico','Equipa experiente, com visão estratégica.'],['Serviço à medida','Cada cliente é único; a proposta também.'],['Visão internacional','Clientes de mais de 20 nacionalidades.']],
+ itags:['Início de atividade','Constituição de sociedades','Sistema fiscal português','IRS de residentes e não residentes','Atendimento em inglês'],
+ qs:[['Quanto custa ter a NOXX como contabilista?','Cada proposta é feita à medida, conforme o perfil, o volume de documentos e os serviços de que precisa. Peça uma proposta sem compromisso.'],['Posso mudar de contabilista a meio do ano?','Sim. Explicamos os passos e acompanhamos a passagem de pasta e os prazos em curso, para que nada fique para trás.'],['Tratam do IRS de particulares?','Sim. Preparamos e entregamos o IRS e analisamos o regime mais favorável para o seu agregado.'],['Atendem em inglês?','Sim. Acompanhamos clientes de mais de 20 nacionalidades, em português e em inglês.'],['Como envio os meus documentos?','Pode enviar por e-mail para noxx@noxx.pt ou entregar no escritório, na Rua Castilho, em Lisboa.']],
+ ncats:['Todas','Ordem','OE 2027','Empresas','Particulares'],
+ read:'Ler na fonte',
+ news:[[1,'OCC · ECO','2026-12-05','IRS das rendas: contabilistas pedem esclarecimento à AT','Com a entrada em vigor do OE 2027, a Ordem entende que deixa de se aplicar a taxa de 10% sobre rendas até 2.300 € e pediu à Autoridade Tributária um esclarecimento público.','https://eco.sapo.pt/2026/12/05/contabilistas-pedem-que-autoridade-tributaria-esclareca-como-ficara-irs-das-rendas/',4,1],
+  [2,'OE 2027','2026-11-24','Limites dos escalões de IRS sobem 3,88%','As taxas mantêm-se, mas os nove escalões são atualizados e o mínimo de existência passa para 13.580 € por ano.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',4,0],
+  [1,'Ordem','2026-12-04','OE 2027: bastonária pede bom senso ao Governo','Em entrevista, a bastonária da Ordem alertou que o impasse político em torno do Orçamento prejudica a confiança no sistema fiscal.','https://www.occ.pt/pt-pt/noticias/oe-2027-espero-que-exista-bom-senso-do-governo',0,1],
+  [3,'OE 2027','2026-11-24','Recibos verdes: retenção de 23% passa a poder ser ajustada','Os trabalhadores independentes vão poder ajustar a retenção na fonte ao longo do ano, de acordo com os rendimentos efetivos.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',4,0],
+  [3,'Empresas','2026-11-24','Salário mínimo sobe para 970 € em janeiro','A atualização entra no processamento salarial de janeiro de 2027. Os prémios de produtividade ficam isentos de IRS e TSU até 6% do salário base anual, com condições.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',3,0],
+  [4,'OE 2027','2026-11-24','Dedução das rendas sobe para 1.000 €','O limite da dedução à coleta passa de 900 € para 1.000 €, e até 1.100 € para rendimentos mais baixos.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',4,0],
+  [4,'OE 2027','2026-11-24','IRS Jovem mantém-se em 2027','O regime continua a aplicar-se a jovens até aos 35 anos, nos primeiros dez anos de rendimentos do trabalho.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',4,0],
+  [1,'Ordem','2026-12-04','PPR: vantagens fiscais à entrada e à saída','Artigo técnico da Ordem sobre como os PPR podem servir também de alternativa de investimento, tendo em conta as regras de resgate.','https://www.occ.pt/pt-pt/noticias/ppr-beneficios-fiscais-entrada-e-tributacao-favoravel-saida',4,1]],
+ nlok:'Obrigado! (Pré-visualização: a subscrição não foi registada.)',nlbad:'Indique um e-mail válido e aceite a subscrição.',
+ pf:['Empresa','Independente / ENI','Particular','Internacional'],
+ f3:{next:'Continuar',send:'Enviar pedido',other:'Ainda não sei / outro assunto',err0:'Escolha o seu perfil para continuar.',err1:'Indique o seu nome e um e-mail válido.',err2:'Para enviar, aceite o tratamento dos dados.',thanks:'Obrigado, {n}. Recebemos o seu pedido e respondemos em dias úteis. (Pré-visualização: nada foi enviado.)',l1:'Perfil',l2:'Serviço'}
+},en:{
+ slides:['Since 1972 alongside companies and families','20+ nationalities, one team','We are NOXX. Accounting for life.'],
+ cats:['All','Individuals','Companies','Freelancers','International'],
+ cards:[[1,'Tax Portal','File and check your IRS, pay taxes and see your tax status','https://www.portaldasfinancas.gov.pt',3],[1,'e-Fatura','Confirm the invoices that count for IRS deductions','https://faturas.portaldasfinancas.gov.pt',4],[3,'Social Security Online','Quarterly return, contributions and contribution status','https://app.seg-social.pt',1],[2,'ePortugal','Set up a company, change your activity and other public services online','https://eportugal.gov.pt',0],[4,'Tax Portal','Get a NIF and arrange tax representation for non-residents','https://www.portaldasfinancas.gov.pt',2],[2,'Official Gazette','Read tax and labour law as officially published','https://diariodarepublica.pt',5],[9,'Order of Accountants','News and technical information from the Order of Certified Accountants','https://www.occ.pt',0]],
+ more:'Open official site',
+ sv:[['Accounting','Records, reconciliations and year-end closing done rigorously, so your company is always compliant.',['Full accounting','Bank reconciliation','Management reports','Year-end closing']],
+  ['Tax','Every tax obligation met, plus planning so you pay the right tax, with no surprises.',['Periodic VAT returns','Corporate tax: Modelo 22','IES','Tax planning']],
+  ['Personal income tax','IRS prepared and filed, with analysis of the most favourable option for your household.',['IRS for residents and non-residents','Rental and capital income','Expense validation','Help with tax notices']],
+  ['Freelancers','Support for sole traders and the self-employed, from invoices to Social Security.',['Opening or changing activity','Quarterly Social Security return','VAT and withholding tax','Simplified or full regime']],
+  ['Payroll','Salaries processed on time and by the book, with all mandatory reporting.',['Payslips','DMR and Social Security','Compensation funds','HR administration']],
+  ['Consulting and incorporation','Help setting up your company and with the decisions that grow it.',['Company incorporation','Choosing the legal form','Financial analysis','Decision support']]],
+ ev:[['Social Security','Quarterly return (freelancers)',[2027,0,31]],['IRS','IRS filing opens',[2027,3,1]],['Corporate tax · IMI','Modelo 22 and 1st IMI instalment',[2027,4,31]],['IRS','IRS filing closes',[2027,5,30]],['Companies','IES',[2027,6,15]]],
+ M:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+ mq:['Accounting for life','Contabilidade para a vida'],
+ vals:[['Closeness','Close, continuous contact all year round.'],['Technical rigour','An experienced team with strategic vision.'],['Tailored service','Every client is unique; so is the proposal.'],['International view','Clients from more than 20 nationalities.']],
+ itags:['Opening your activity','Company incorporation','Portuguese tax system','IRS for residents and non-residents','Service in English'],
+ qs:[['How much does NOXX cost?','Every proposal is tailored to your profile, document volume and the services you need. Request a proposal with no obligation.'],['Can I switch accountants mid-year?','Yes. We explain the steps and handle the handover and ongoing deadlines so nothing is missed.'],['Do you handle personal tax returns?','Yes. We prepare and file IRS and look for the most favourable option for your household.'],['Do you work in English?','Yes. We support clients from more than 20 nationalities, in Portuguese and English.'],['How do I send my documents?','By e-mail to noxx@noxx.pt or in person at our office on Rua Castilho, Lisbon.']],
+ ncats:['All','Order','Budget 2027','Companies','Individuals'],
+ read:'Read the source',
+ news:[[1,'OCC · ECO','2026-12-05','Rental income tax: accountants ask the Tax Authority to clarify','With the 2027 Budget in force, the Order believes the 10% rate on rents up to €2,300 no longer applies and has asked the Tax Authority for a public clarification.','https://eco.sapo.pt/2026/12/05/contabilistas-pedem-que-autoridade-tributaria-esclareca-como-ficara-irs-das-rendas/',4,1],
+  [2,'Budget 2027','2026-11-24','IRS bracket limits rise 3.88%','Rates stay the same, but all nine brackets are updated and the minimum subsistence amount rises to €13,580 a year.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',4,0],
+  [1,'Order','2026-12-04','Budget 2027: Order’s president calls for common sense','In an interview, the Order’s president warned that the political deadlock over the Budget harms confidence in the tax system.','https://www.occ.pt/pt-pt/noticias/oe-2027-espero-que-exista-bom-senso-do-governo',0,1],
+  [3,'Budget 2027','2026-11-24','Freelancers: the 23% withholding can now be adjusted','Self-employed workers will be able to adjust withholding tax during the year according to their actual income.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',4,0],
+  [3,'Companies','2026-11-24','Minimum wage rises to €970 in January','The update applies from January 2027 payroll. Productivity bonuses are exempt from IRS and social security up to 6% of annual base salary, under conditions.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',3,0],
+  [4,'Budget 2027','2026-11-24','Rent deduction rises to €1,000','The tax credit limit rises from €900 to €1,000, and up to €1,100 for lower incomes.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',4,0],
+  [4,'Budget 2027','2026-11-24','IRS Jovem continues in 2027','The regime still applies to young people up to age 35, for their first ten years of work income.','https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b',4,0],
+  [1,'Order','2026-12-04','PPR retirement plans: tax advantages in and out','A technical article from the Order on how PPR plans can also work as an investment option, considering the withdrawal rules.','https://www.occ.pt/pt-pt/noticias/ppr-beneficios-fiscais-entrada-e-tributacao-favoravel-saida',4,1]],
+ nlok:'Thank you! (Preview: the subscription was not saved.)',nlbad:'Enter a valid e-mail and accept the subscription.',
+ pf:['Company','Freelancer / sole trader','Individual','International'],
+ f3:{next:'Continue',send:'Send request',other:'Not sure yet / other matter',err0:'Choose your profile to continue.',err1:'Please enter your name and a valid e-mail.',err2:'To send, please accept the data processing.',thanks:'Thank you, {n}. We received your request and will reply on business days. (Preview: nothing was sent.)',l1:'Profile',l2:'Service'}
+}};
+let L='pt';
+
+/* card art: abstract compositions in the NOXX palette */
+const ART=[
+ '<rect width="300" height="350" fill="#16385F"/><g fill="none" stroke-linecap="round"><path d="M40 40l220 270" stroke="#fff" stroke-opacity=".9" stroke-width="34"/><path d="M40 310l80-100" stroke="#9DB03F" stroke-width="34"/><path d="M180 140l80-100" stroke="#fff" stroke-opacity=".35" stroke-width="34"/></g>',
+ '<rect width="300" height="350" fill="#375F8D"/><g fill="none" stroke="#fff" stroke-opacity=".35"><circle cx="150" cy="175" r="40"/><circle cx="150" cy="175" r="75"/><circle cx="150" cy="175" r="110"/><circle cx="150" cy="175" r="145"/></g><circle cx="150" cy="175" r="22" fill="#9DB03F"/>',
+ '<rect width="300" height="350" fill="#20466f"/><g fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"><circle cx="150" cy="175" r="105"/><ellipse cx="150" cy="175" rx="45" ry="105"/><ellipse cx="150" cy="175" rx="80" ry="105"/><path d="M45 175h210M60 120h180M60 230h180"/></g><circle cx="110" cy="140" r="7" fill="#9DB03F"/><circle cx="200" cy="205" r="7" fill="#9DB03F"/>',
+ '<rect width="300" height="350" fill="#e9eef4"/><g fill="#16385F"><rect x="50" y="210" width="34" height="90"/><rect x="100" y="170" width="34" height="130"/><rect x="150" y="120" width="34" height="180"/></g><rect x="200" y="70" width="34" height="230" fill="#9DB03F"/><path d="M40 300h220" stroke="#16385F" stroke-width="2"/>',
+ '<rect width="300" height="350" fill="#869E4F"/><g fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".8"><rect x="70" y="70" width="160" height="210" rx="4"/><path d="M95 115h110M95 145h110M95 175h70"/></g><path d="M160 230l22 22 42-48" fill="none" stroke="#16385F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
+ '<rect width="300" height="350" fill="#16385F"/><g fill="#fff" fill-opacity=".1"><circle cx="90" cy="120" r="34"/><circle cx="210" cy="120" r="34"/><circle cx="150" cy="200" r="40"/></g><path d="M60 300c10-50 50-70 90-70s80 20 90 70" fill="#9DB03F"/><circle cx="150" cy="190" r="30" fill="#fff" fill-opacity=".9"/>'
+];
+let cat=0;
+function renderFoco(){const d=D[L];
+ $('chips').innerHTML=d.cats.map((c,i)=>`<button type="button" aria-pressed="${i===cat}" data-c="${i}">${c}</button>`).join('');
+ $('track').innerHTML=d.cards.map(c=>`<article class="card${cat&&c[0]!==cat?' hide':''}"><a class="im" href="${c[3]}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 300 350" preserveAspectRatio="xMidYMid slice">${ART[c[4]]}</svg></a><span class="lbl">${c[1]}</span><h3>${c[2]}</h3><a class="bt sm" href="${c[3]}" target="_blank" rel="noopener"><span>${d.more}</span><span class="ar"></span></a></article>`).join('');
+ $('track').scrollLeft=0;updPl();}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=+b.dataset.c;renderFoco()});
+function step(){const c=$('track').querySelector('.card:not(.hide)');return c?c.getBoundingClientRect().width+26:300}
+$('cp').onclick=()=>$('track').scrollBy({left:-step(),behavior:RM?'auto':'smooth'});
+$('cn').onclick=()=>$('track').scrollBy({left:step(),behavior:RM?'auto':'smooth'});
+function updPl(){const t=$('track'),max=t.scrollWidth-t.clientWidth,w=t.clientWidth/t.scrollWidth*100;const b=$('plb');b.style.width=Math.min(100,w)+'%';b.style.left=(max>0?t.scrollLeft/max*(100-w):0)+'%';$('cp').disabled=t.scrollLeft<4;$('cn').disabled=t.scrollLeft>max-4;$('cp').classList.toggle('f',!$('cp').disabled);$('cn').classList.toggle('f',!$('cn').disabled)}
+$('track').addEventListener('scroll',updPl,{passive:true});addEventListener('resize',updPl);
+
+/* hero slider */
+let cur=0,timer=null;const DUR=7000;const sls=[...document.querySelectorAll('.sl')],bgs=[...document.querySelectorAll('.bg')],bars=[...$('bars').children];
+function go(n){cur=(n+3)%3;sls.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.setAttribute('aria-hidden',i!==cur)});bgs.forEach((b,i)=>b.classList.toggle('on',i===cur));
+ bars.forEach((b,i)=>{b.className=i<cur?'done':'';if(i===cur){void b.offsetWidth;b.className=RM?'done':'run'}});
+ $('cnt').textContent=(cur+1)+'/3';const nx=$('nxt');nx.style.opacity=0;setTimeout(()=>{nx.textContent=D[L].slides[cur];nx.style.opacity=1},200);
+ clearTimeout(timer);if(!RM)timer=setTimeout(()=>{if(!$('hero').classList.contains('paused'))go(cur+1);else waitResume()},DUR)}
+function waitResume(){const h=$('hero');const f=()=>{h.removeEventListener('mouseleave',f);go(cur+1)};h.addEventListener('mouseleave',f)}
+$('hero').style.setProperty('--dur',DUR+'ms');
+$('pv').onclick=()=>go(cur-1);$('nv').onclick=()=>go(cur+1);
+$('hero').addEventListener('mouseenter',()=>$('hero').classList.add('paused'));
+$('hero').addEventListener('mouseleave',()=>$('hero').classList.remove('paused'));
+let tx0=null;$('hero').addEventListener('touchstart',e=>tx0=e.touches[0].clientX,{passive:true});$('hero').addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx0=null});
+
+/* odometers */
+function buildOdo(el){const v=el.dataset.v;el.innerHTML='';el.setAttribute('aria-label',v);[...v].forEach(ch=>{if(/\d/.test(ch)){const c=document.createElement('span');c.className='c';c.innerHTML='<span>'+[0,1,2,3,4,5,6,7,8,9].map(n=>`<span>${n}</span>`).join('')+'</span>';c.dataset.d=ch;el.appendChild(c)}else{const s=document.createElement('span');s.className='s';s.textContent=ch;el.appendChild(s)}})}
+function runOdo(el){[...el.querySelectorAll('.c')].forEach((c,i)=>{const col=c.firstChild;col.style.transitionDelay=(i*.15)+'s';col.style.transform=`translateY(-${c.dataset.d}em)`})}
+document.querySelectorAll('.odo').forEach(buildOdo);
+
+/* services */
+let open=0;
+function renderSv(){$('svl').innerHTML=D[L].sv.map((s,i)=>`<div class="sv${i===open?' op':''}"><button type="button" aria-expanded="${i===open}" data-k="${i}"><span class="no">0${i+1}</span><h3>${s[0]}</h3><span class="pm"><svg width="18" height="18"><use href="#pl"/></svg></span></button><div class="bd"><div><div class="in2"><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div></div>`).join('')}
+$('svl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;open=open===k?-1:k;document.querySelectorAll('.sv').forEach((s,i)=>{s.classList.toggle('op',i===open);s.firstChild.setAttribute('aria-expanded',i===open)})});
+
+/* agenda */
+function dt(a){return new Date(a[0],a[1],a[2],23,59,59)}
+function fmt(a){const d=D[L];return L==='pt'?`${a[2]} ${d.M[a[1]]} ${a[0]}`:`${a[2]} ${d.M[a[1]]} ${a[0]}`}
+function renderEv(){const now=new Date();$('evs').innerHTML=D[L].ev.map(e=>`<div class="ev${dt(e[2])<now?' pa':''}"><span class="lbl">${e[0]}</span><h4>${e[1]}</h4><time>${fmt(e[2])}</time></div>`).join('')}
+function tick(){const now=new Date(),n=D[L].ev.find(e=>dt(e[2])>now);if(!n)return;$('nxT').textContent=n[1];$('nxD').textContent=fmt(n[2]);let s=Math.max(0,(dt(n[2])-now)/1000|0);$('cdd').textContent=s/86400|0;s%=86400;$('cdh').textContent=String(s/3600|0).padStart(2,'0');s%=3600;$('cdm').textContent=String(s/60|0).padStart(2,'0');$('cds').textContent=String(s%60).padStart(2,'0')}
+setInterval(tick,1000);
+
+/* marquee (scroll-linked + slow drift) */
+function renderMq(){const d=D[L].mq;const one=`<span>${d[0]}<svg><use href="#xm"/></svg>${d[1]}<svg><use href="#xm"/></svg></span>`;$('mqt').innerHTML=one.repeat(4)}
+let drift=0;function mqLoop(){if(RM)return;drift+=.35;const r=$('mqt').getBoundingClientRect();const sc=(innerHeight-r.top)*.45;const half=$('mqt').scrollWidth/2;$('mqt').style.transform=`translateX(${-((sc+drift)%half)}px)`;requestAnimationFrame(mqLoop)}
+
+function renderRest(){const d=D[L];
+ $('vals').innerHTML=d.vals.map((v,i)=>`<div class="vl rv${i?' d'+Math.min(i,3):''} in"><span class="n">0${i+1}</span><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join('');
+ $('itags').innerHTML=d.itags.map(t=>`<span>${t}</span>`).join('');
+ $('qs').innerHTML=d.qs.map((q,i)=>`<div class="q${i===0?' op':''}"><button type="button" aria-expanded="${i===0}">${q[0]}<i></i></button><div class="bd"><div><p>${q[1]}</p></div></div></div>`).join('');
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.parentElement;const o=!q.classList.contains('op');q.classList.toggle('op',o);b.setAttribute('aria-expanded',o)});
+
+/* form 3 passos */
+let fpg=0,fprof=-1;
+function renderForm(){const d=D[L];
+ $('e-t').innerHTML=d.pf.map((p,i)=>`<label><input type="radio" name="perfil" value="${i}"${i===fprof?' checked':''}><span>${p}</span></label>`).join('');
+ const sel=$('e-s'),v=sel.selectedIndex;sel.innerHTML=d.sv.map(x=>`<option>${x[0]}</option>`).join('')+`<option>${d.f3.other}</option>`;sel.selectedIndex=Math.max(0,v);
+ $('e-nl').textContent=fpg<2?d.f3.next:d.f3.send;$('e-err').textContent=''}
+$('e-t').addEventListener('change',e=>{fprof=+e.target.value;$('e-err').textContent=''});
+function showPg(n,back){fpg=n;document.querySelectorAll('#fm .pg').forEach(p=>{const on=+p.dataset.pg===n;p.classList.toggle('on',on);p.classList.toggle('bkw',on&&!!back)});
+ document.querySelectorAll('.s3 i').forEach((i,k)=>i.classList.toggle('on',k<=n));
+ $('e-back').style.visibility=n?'visible':'hidden';$('e-nl').textContent=n<2?D[L].f3.next:D[L].f3.send;$('e-err').textContent='';
+ const f=document.querySelector(`#fm .pg[data-pg="${n}"] input:not([type=radio]),#fm .pg[data-pg="${n}"] textarea`);if(f&&n)setTimeout(()=>f.focus({preventScroll:true}),60)}
+$('e-back').addEventListener('click',()=>showPg(fpg-1,true));
+$('fm').addEventListener('submit',e=>{e.preventDefault();const t=D[L].f3,er=$('e-err');
+ if(fpg===0){if(fprof<0){er.textContent=t.err0;return}return showPg(1)}
+ if(fpg===1){const n=$('f-n'),m=$('f-e');const okn=!!n.value.trim(),oke=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());
+  n.parentElement.classList.toggle('err',!okn);m.parentElement.classList.toggle('err',!oke);
+  if(!okn||!oke){er.textContent=t.err1;(okn?m:n).focus();return}return showPg(2)}
+ const c=$('f-ok');c.parentElement.classList.toggle('err',!c.checked);if(!c.checked){er.textContent=t.err2;return}
+ const nm=$('f-n').value.trim().split(/\s+/)[0];
+ $('done-t').innerHTML=`<p>${t.thanks.replace('{n}',nm.replace(/[<>&]/g,''))}</p><dl><dt>${t.l1}</dt><dd>${D[L].pf[fprof]}</dd><dt>${t.l2}</dt><dd>${$('e-s').value}</dd><dt>E-mail</dt><dd>${$('f-e').value.trim().replace(/[<>&]/g,'')}</dd></dl>`;
+ const w=document.querySelector('.fw');w.classList.add('sent');$('done').focus({preventScroll:true})});
+$('e-new').addEventListener('click',()=>{$('fm').reset();fprof=-1;renderForm();showPg(0);document.querySelector('.fw').classList.remove('sent')});
+['f-n','f-e'].forEach(id=>$(id).addEventListener('input',e=>{e.target.parentElement.classList.remove('err');$('e-err').textContent=''}));
+$('f-ok').addEventListener('change',e=>{e.target.parentElement.classList.remove('err');$('e-err').textContent=''});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pre]');if(!a)return;fprof=+a.dataset.pre;renderForm();showPg(0)});
+
+
+/* news */
+let ncat=0;
+const EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+function nd(iso){const [y,m,d]=iso.split('-').map(Number);return `${d} ${D[L].M[m-1]} ${y}`}
+function renderNews(){const d=D[L];
+ $('nchips').innerHTML=d.ncats.map((c,i)=>`<button type="button" aria-pressed="${i===ncat}" data-c="${i}">${c}</button>`).join('');
+ // n[0]: category index; n[6]: 4 = particulares/geral, 3 = empresas, 0 = ordem; ordem flag n[7]
+ const match=n=>!ncat||(ncat===1&&n[7])||(ncat===2&&/OE|Budget/.test(n[1]))||(ncat===3&&n[6]===3)||(ncat===4&&n[6]===4&&!n[7]);
+ let first=true;
+ $('news').innerHTML=d.news.map(n=>{const ok=match(n);const ft=ok&&first;if(ok)first=false;return `<article class="nw${ft?' ft':''}${ok?'':' hide'}"><div class="mt"><span class="src${n[7]?' occ':''}">${n[1]}</span><time datetime="${n[2]}">${nd(n[2])}</time></div><h3>${n[3]}</h3><p>${n[4]}</p><a class="go" href="${n[5]}" target="_blank" rel="noopener">${d.read} ${EXT}</a></article>`}).join('')}
+$('nchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ncat=+b.dataset.c;renderNews()});
+$('nlf').addEventListener('submit',e=>{e.preventDefault();const v=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('nl-e').value.trim())&&$('nl-ok').checked;const m=$('nlm');m.className='nlm'+(v?'':' bad');m.textContent=v?D[L].nlok:D[L].nlbad;if(v){$('nl-e').value='';$('nl-ok').checked=false}});
+
+/* i18n */
+function apply(){const T=L==='en'?EN:PT;document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;if(T[k]!=null)e.innerHTML=T[k]});
+ document.documentElement.lang=L==='en'?'en':'pt-PT';$('l-pt').setAttribute('aria-pressed',L==='pt');$('l-en').setAttribute('aria-pressed',L==='en');
+ renderFoco();renderNews();$('nl-e').placeholder=L==='en'?EN.l2:'O seu e-mail';$('nlm').textContent='';renderSv();renderEv();tick();renderMq();renderRest();renderForm()}
+$('l-pt').onclick=()=>{L='pt';apply()};$('l-en').onclick=()=>{L='en';apply()};
+
+/* header, menu, spy, reveal */
+const hdr=$('hdr');
+function onS(){const y=scrollY;hdr.classList.toggle('sc',y>40);$('dock').classList.toggle('on',y>innerHeight*.6);
+ const secs=['servicos','atualidade','internacional','agenda','sobre'];
+ let best='',bt=-1e9;secs.forEach(id=>{const t=$(id).getBoundingClientRect().top;if(t<innerHeight*.35&&t>bt){bt=t;best=id}});
+ if($('contactos').getBoundingClientRect().top<innerHeight*.35)best='';
+ document.querySelectorAll('nav.mn a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+best))}
+addEventListener('scroll',onS,{passive:true});
+$('burg').onclick=()=>{const o=!document.body.classList.contains('mo');document.body.classList.toggle('mo',o);$('burg').setAttribute('aria-expanded',o);$('mob').setAttribute('aria-hidden',!o)};
+$('mob').addEventListener('click',e=>{if(e.target.closest('a')){document.body.classList.remove('mo');$('burg').setAttribute('aria-expanded',false);$('mob').setAttribute('aria-hidden',true)}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const o=e.target.querySelector('.odo');if(o)runOdo(o);io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+
+apply();
+document.querySelectorAll('.rv').forEach(el=>RM?(el.classList.add('in'),el.querySelector('.odo')&&runOdo(el.querySelector('.odo'))):io.observe(el));
+go(0);onS();mqLoop();
+</script>
 </body>
 </html>
