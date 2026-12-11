@@ -7,7 +7,7 @@
 <meta name="description" content="NOXX Accounting for Life & Partners: contabilistas certificados em Lisboa desde 1972. Contabilidade, fiscalidade, IRS, processamento salarial e consultoria para empresas, trabalhadores independentes, particulares e clientes internacionais.">
 <link rel="canonical" href="https://noxx.pt/">
 <meta property="og:title" content="NOXX Accounting for Life · Contabilistas certificados em Lisboa">
-<meta property="og:description" content="Contabilidade, fiscalidade e gestão desde 1972. Mais de 500 clientes de mais de 20 nacionalidades.">
+<meta property="og:description" content="Contabilidade, fiscalidade e gestão desde 1972. Mais de 300 clientes de mais de 20 nacionalidades.">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AccountingService","name":"NOXX Accounting for Life & Partners","legalName":"NOXX Accounting for Life & Partners, Lda","alternateName":"NOXX","url":"https://noxx.pt/","telephone":"+351213536538","email":"noxx@noxx.pt","vatID":"PT504118420","foundingDate":"1972","address":{"@type":"PostalAddress","streetAddress":"Edifício Espaço Castilho, Rua Castilho 13D 3º B","postalCode":"1250-066","addressLocality":"Lisboa","addressCountry":"PT"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"14:00","closes":"18:00"}],"areaServed":"PT","knowsLanguage":["pt","en"],"sameAs":["https://www.linkedin.com/company/noxx-accounting-for-life/","https://www.instagram.com/noxx_accounting_for_life/"]}
@@ -213,22 +213,23 @@ section{position:relative}
 .nums .bgx svg{position:absolute;inset:0;width:100%;height:100%}
 .nums::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,40,70,.55),rgba(15,40,70,.25));z-index:1}
 .nums .wrap{position:relative;z-index:2}
-.ng{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,6vw,90px)}
-.ng .it{border-top:1px solid rgba(255,255,255,.28);padding:34px 0 60px;display:flex;align-items:center;gap:28px}
-.ng .it:nth-child(even){transform:translateY(50%)}
-.ng .it:nth-child(1){border-top:0;padding-top:0;align-items:flex-start}
-.odo{display:inline-flex;font:300 clamp(70px,9vw,128px)/1 Quicksand,sans-serif;letter-spacing:-.02em}
+.ng{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(30px,5vw,70px)}
+.ng .it{border-top:1px solid rgba(255,255,255,.28);padding:30px 0 44px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+
+.ng .it:nth-child(1){grid-column:1/-1;border-top:0;padding:0 0 40px}
+.odo{display:inline-flex;font:300 clamp(56px,6vw,96px)/1 Quicksand,sans-serif;letter-spacing:-.02em}
 .odo .c{display:inline-block;height:1em;overflow:hidden}
 .odo .c>span{display:flex;flex-direction:column;transition:transform 2.2s cubic-bezier(.16,.84,.24,1)}
 .odo .c>span>span{height:1em}
 .odo .s{font-weight:400}
 .ng .tx{font:700 22px/1.2 Quicksand,sans-serif;max-width:10ch}
 .ng .it:nth-child(1) h2{font-size:clamp(34px,4vw,50px)}
-.nb{height:140px}
+.nb{height:0}
 
 /* services list */
 .svl{border-top:1px solid var(--line);margin-top:50px}
-.sv{border-bottom:1px solid var(--line)}
+.sv{border-bottom:1px solid var(--line);transition:background .45s}
+.sv.op{background:var(--grey)}
 .sv>button{width:100%;display:grid;grid-template-columns:70px 1fr auto;gap:20px;align-items:center;text-align:left;background:none;border:0;padding:28px 0;position:relative;overflow:hidden}
 .sv>button::before{content:"";position:absolute;inset:0;background:var(--grey);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}
 .sv>button:hover::before,.sv.op>button::before{transform:none}
@@ -240,7 +241,7 @@ section{position:relative}
 .sv .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
 .sv.op .bd{grid-template-rows:1fr}
 .sv .bd>div{overflow:hidden}
-.sv .in2{display:grid;grid-template-columns:70px 1fr 1fr;gap:20px;padding:0 0 34px}
+.sv .in2{display:grid;grid-template-columns:70px 1fr 1fr;gap:20px 40px;padding:0 70px 36px 0}
 .sv .in2 p{color:var(--soft);grid-column:2}
 .sv .in2 .bt{grid-column:2;justify-self:start;white-space:nowrap}
 .sv ul{margin:0;padding:0;list-style:none;grid-column:3;display:grid;gap:6px}
@@ -434,7 +435,7 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
  .tb .hide{display:none}
  .hero{min-height:620px;height:92vh}
  .scrl{display:none}
- .ng{grid-template-columns:1fr}.ng .it:nth-child(even){transform:none}.nb{height:0}
+ .ng{grid-template-columns:1fr 1fr}.nb{height:0}
  .ag,.ab,.intl .wrap,.fq,.cg{grid-template-columns:1fr;gap:34px}
  .sv>button{grid-template-columns:44px 1fr auto}.sv .no{padding-left:4px}
  .sv .in2{grid-template-columns:1fr}.sv .in2 p,.sv ul,.sv .in2 .bt{grid-column:1}
@@ -536,7 +537,7 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
   <div class="ng">
    <div class="it"><h2 class="sh lt rv"><svg class="mk"><use href="#xm"/></svg><span data-i="u0">Muitos números, uma só equipa</span></h2></div>
    <div class="it rv"><span class="odo" data-v="+50"></span><span class="tx" data-i="u1">Anos de experiência</span></div>
-   <div class="it rv"><span class="odo" data-v="+500"></span><span class="tx" data-i="u2">Clientes</span></div>
+   <div class="it rv"><span class="odo" data-v="+300"></span><span class="tx" data-i="u2">Clientes</span></div>
    <div class="it rv"><span class="odo" data-v="+20"></span><span class="tx" data-i="u3">Nacionalidades</span></div>
    <div class="it rv"><span class="odo" data-v="4"></span><span class="tx" data-i="u4">Perfis de cliente</span></div>
    <div class="it rv"><span class="odo" data-v="2"></span><span class="tx" data-i="u5">Línguas de trabalho</span></div>
@@ -562,7 +563,7 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
  <div class="wrap">
   <div class="nwh">
    <h2 class="sh rv"><svg class="mk"><use href="#xm"/></svg><span data-i="w0">Atualidade fiscal</span></h2>
-   <div class="chips rv d1" id="nchips" role="group" aria-label="Filtrar notícias"></div>
+   <div class="fchips rv d1" id="nchips" role="group" aria-label="Filtrar notícias"></div>
   </div>
   <div class="nwg rv d1" id="news"></div>
   <p class="nwn" data-i="w1">Notícias selecionadas pela NOXX a partir da Ordem dos Contabilistas Certificados, do Orçamento do Estado e de imprensa especializada. Os resumos são nossos: leia sempre a fonte original e fale connosco antes de decidir.</p>
