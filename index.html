@@ -886,7 +886,10 @@ let fpg=0,fprof=-1,sending=false;
 const FORM_TO='financeiro@noxx.pt';
 const W3KEY=''; // chave Web3Forms (web3forms.com) ligada a financeiro@noxx.pt; vazia = FormSubmit
 async function sendForm(data){if($('f-hp')&&$('f-hp').value)return true;
- try{let url='https://formsubmit.co/ajax/'+FORM_TO,body=Object.assign({_template:'box',_captcha:'false'},data);
+ try{const r=await fetch('/api/enviar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const j=await r.json().catch(()=>({}));if(r.ok&&j.success)return true;
+  if(r.status===400){window.lastFormMsg=j.message||'';return false}console.warn('api/enviar:',r.status,j)}catch(e){console.warn('api/enviar:',e)}
+ try{data=Object.assign({},data);delete data.tipo;let url='https://formsubmit.co/ajax/'+FORM_TO,body=Object.assign({_template:'box',_captcha:'false'},data);
   if(W3KEY){body={access_key:W3KEY,from_name:'Site NOXX'};for(const k in data){if(k==='_subject')body.subject=data[k];else if(k==='_replyto')body.replyto=data[k];else body[k]=data[k]}url='https://api.web3forms.com/submit'}
   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));const ok=r.ok&&(j.success===true||j.success==='true');
@@ -933,7 +936,7 @@ function renderNews(){const d=D[L];
  $('news').innerHTML=d.news.map(n=>{const ok=match(n);const ft=ok&&first;if(ok)first=false;return `<article class="nw${ft?' ft':''}${ok?'':' hide'}"><div class="mt"><span class="src${n[7]?' occ':''}">${n[1]}</span><time datetime="${n[2]}">${nd(n[2])}</time></div><h3>${n[3]}</h3><p>${n[4]}</p><a class="go" href="${n[5]}" target="_blank" rel="noopener">${d.read} ${EXT}</a></article>`}).join('')}
 $('nchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ncat=+b.dataset.c;renderNews()});
 $('nlf').addEventListener('submit',async e=>{e.preventDefault();const em=$('nl-e').value.trim(),v=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)&&$('nl-ok').checked;const m=$('nlm');if(!v){m.className='nlm bad';m.textContent=D[L].nlbad;return}
- m.className='nlm';m.textContent=D[L].f3.sending;const ok=await sendForm({_subject:'Nova subscrição da newsletter · '+em,'E-mail':em,'Consentimento':'Sim (caixa assinalada no site)','Recebido em':new Date().toLocaleString('pt-PT',{timeZone:'Europe/Lisbon'}),'Idioma do site':L==='pt'?'Português':'Inglês'});
+ m.className='nlm';m.textContent=D[L].f3.sending;const ok=await sendForm({tipo:'newsletter',_subject:'Nova subscrição da newsletter · '+em,'E-mail':em,'Consentimento':'Sim (caixa assinalada no site)','Recebido em':new Date().toLocaleString('pt-PT',{timeZone:'Europe/Lisbon'}),'Idioma do site':L==='pt'?'Português':'Inglês'});
  m.className='nlm'+(ok?'':' bad');m.textContent=ok?D[L].nlok:D[L].nlfail;if(ok){$('nl-e').value='';$('nl-ok').checked=false}});
 
 /* i18n */
