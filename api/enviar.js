@@ -57,27 +57,27 @@ module.exports = async (req, res) => {
     // e-mail "normal", escrito como se fosse o cliente (remetente com o nome dele, Responder vai para ele)
     const g = k => clip(d[k], 4000);
     const has = k => g(k) && !/^\(.*\)$/.test(g(k)) && g(k) !== 'Prefiro não indicar' && g(k) !== 'Indiferente';
-    const linhas = [];
-    linhas.push('Bom dia,', '');
-    linhas.push(`Chamo-me ${nome}${has('Empresa') ? ', da ' + g('Empresa') : ''}${has('NIF / NIPC') ? ' (NIF ' + g('NIF / NIPC') + ')' : ''}, e gostaria de pedir uma proposta para: ${servico || 'serviços de contabilidade'}.`);
-    if (has('Perfil')) linhas.push(`Perfil: ${g('Perfil')}.`);
-    if (has('Mensagem')) linhas.push('', g('Mensagem'));
-    const extra = [];
-    if (has('N.º de trabalhadores')) extra.push(`N.º de trabalhadores: ${g('N.º de trabalhadores')}`);
-    if (has('Documentos por mês')) extra.push(`Faturas/documentos por mês: ${g('Documentos por mês')}`);
-    if (extra.length) linhas.push('', ...extra);
-    linhas.push('');
-    const pref = [has('Contacto preferido') ? g('Contacto preferido').toLowerCase() : '', has('Melhor horário') ? g('Melhor horário').toLowerCase() : ''].filter(Boolean).join(', ');
-    if (pref) linhas.push(`Prefiro ser contactado/a ${pref}.`);
-    linhas.push(`E-mail: ${email}${has('Telefone') ? ' · Telefone: ' + g('Telefone') : ''}`);
-    linhas.push('', 'Obrigado,', nome);
-    const corpo = linhas.join('\n');
-    const meta = `Enviado pelo formulário do site · Ref. ${g('Referência')} · ${g('Recebido em')} · ${g('Dispositivo')} · clicou em: ${g('Clicou em')} · veio de: ${g('Chegou ao site por')} · consentimento RGPD: sim`;
+    const P = [];
+    const hora = +new Intl.DateTimeFormat('pt-PT', { hour: 'numeric', hour12: false, timeZone: 'Europe/Lisbon' }).format(new Date());
+    P.push(hora < 13 ? 'Bom dia,' : hora < 20 ? 'Boa tarde,' : 'Boa noite,');
+    P.push(`O meu nome é ${esc(nome)}${has('Empresa') ? ', da ' + esc(g('Empresa')) : ''}, e gostaria de pedir uma proposta para <b>${esc(servico || 'serviços de contabilidade')}</b>.`);
+    if (has('Mensagem')) P.push(esc(g('Mensagem')).replace(/\n/g, '<br>'));
+    P.push('Fico a aguardar o vosso contacto.');
+    P.push(`Com os melhores cumprimentos,<br>${esc(nome)}`);
+    const dados = [['Telefone', 'Telefone'], ['Empresa', 'Empresa'], ['NIF / NIPC', 'NIF / NIPC'], ['Perfil', 'Perfil'], ['Trabalhadores', 'N.º de trabalhadores'], ['Documentos/mês', 'Documentos por mês']]
+      .filter(([, k]) => has(k)).map(([l, k]) => [l, g(k)]);
+    dados.splice(has('Telefone') ? 1 : 0, 0, ['E-mail', email]);
+    const meta = `Pedido enviado pelo site · Ref. ${g('Referência')} · ${g('Recebido em')}`;
+    const html = `<div style="font:15px/1.6 Arial,sans-serif;color:#202124;max-width:620px">
+${P.map(t => `<p style="margin:0 0 14px">${t}</p>`).join('\n')}
+<table cellpadding="0" cellspacing="0" style="margin:22px 0 0;border-left:3px solid #869E4F;font:14px/1.5 Arial,sans-serif">${dados.map(([k, v]) => `<tr><td style="padding:3px 14px 3px 12px;color:#6b7785;white-space:nowrap">${esc(k)}</td><td style="padding:3px 0;color:#202124">${esc(v)}</td></tr>`).join('')}</table>
+<p style="margin:26px 0 0;font:12px Arial,sans-serif;color:#9aa0a6">${esc(meta)}</p></div>`;
+    const text = P.map(t => t.replace(/<br>/g, '\n').replace(/<\/?b>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")).join('\n\n')
+      + '\n\n' + dados.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\n' + meta;
     const pInterno = tx.sendMail({
       from: { name: nome, address: user }, sender: user, to, replyTo: { name: nome, address: email },
       subject: `Pedido de proposta · ${servico || 'Contabilidade'}${has('Empresa') ? ' · ' + g('Empresa') : ''}`,
-      text: corpo + '\n\n--\n' + meta,
-      html: `<div style="font:15px/1.6 Arial,sans-serif;color:#202124;white-space:pre-wrap">${esc(corpo)}</div><p style="margin-top:28px;padding-top:10px;border-top:1px solid #e0e0e0;font:12px/1.5 Arial,sans-serif;color:#8a8f98">${esc(meta)}</p>`
+      text, html
     });
     // confirmação para o cliente (se falhar, o pedido já foi entregue)
     const en = d['Idioma do site'] === 'Inglês';
