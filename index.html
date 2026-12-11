@@ -881,7 +881,8 @@ let fpg=0,fprof=-1,sending=false;
 const FORM_TO='financeiro@noxx.pt';
 async function sendForm(data){if($('f-hp')&&$('f-hp').value)return true;
  try{const r=await fetch('https://formsubmit.co/ajax/'+FORM_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({_template:'table',_captcha:'false'},data))});
-  const j=await r.json().catch(()=>({}));return r.ok&&(j.success===true||j.success==='true')}catch(e){return false}}
+  const j=await r.json().catch(()=>({}));const ok=r.ok&&(j.success===true||j.success==='true');
+  if(!ok){window.lastFormMsg=(j&&j.message)||('HTTP '+r.status);console.warn('FormSubmit:',r.status,j)}return ok}catch(e){window.lastFormMsg=String(e);console.warn('FormSubmit:',e);return false}}
 function renderForm(){const d=D[L];
  $('e-t').innerHTML=d.pf.map((p,i)=>`<label><input type="radio" name="perfil" value="${i}"${i===fprof?' checked':''}><span>${p}</span></label>`).join('');
  const sel=$('e-s'),v=sel.selectedIndex;sel.innerHTML=d.sv.map(x=>`<option>${x[0]}</option>`).join('')+`<option>${d.f3.other}</option>`;sel.selectedIndex=Math.max(0,v);
@@ -899,7 +900,7 @@ $('fm').addEventListener('submit',e=>{e.preventDefault();const t=D[L].f3,er=$('e
   if(!okn||!oke){er.textContent=t.err1;(okn?m:n).focus();return}return showPg(2)}
  const c=$('f-ok');c.parentElement.classList.toggle('err',!c.checked);if(!c.checked){er.textContent=t.err2;return}
  if(sending)return;sending=true;const nb=$('e-next');nb.disabled=true;$('e-nl').textContent=t.sending;
- sendForm({_subject:'Pedido de proposta pelo site · '+D[L].pf[fprof]+' · '+$('f-n').value.trim(),Perfil:D[L].pf[fprof],'Serviço':$('e-s').value,Nome:$('f-n').value.trim(),'E-mail':$('f-e').value.trim(),Telefone:$('f-t').value.trim()||'-',Empresa:$('f-c').value.trim()||'-',Mensagem:$('f-m').value.trim()||'-',Idioma:L.toUpperCase(),_replyto:$('f-e').value.trim()}).then(ok=>{sending=false;nb.disabled=false;$('e-nl').textContent=t.send;if(!ok){er.innerHTML=t.fail;return}
+ sendForm({_subject:'Pedido de proposta pelo site · '+D[L].pf[fprof]+' · '+$('f-n').value.trim(),Perfil:D[L].pf[fprof],'Serviço':$('e-s').value,Nome:$('f-n').value.trim(),'E-mail':$('f-e').value.trim(),Telefone:$('f-t').value.trim()||'-',Empresa:$('f-c').value.trim()||'-',Mensagem:$('f-m').value.trim()||'-',Idioma:L.toUpperCase(),_replyto:$('f-e').value.trim()}).then(ok=>{sending=false;nb.disabled=false;$('e-nl').textContent=t.send;if(!ok){er.innerHTML=t.fail+(/activ/i.test(window.lastFormMsg||'')?' <br><small>(O formulário ainda aguarda ativação: falta clicar em “Activate Form” no e-mail enviado para financeiro@noxx.pt.)</small>':(window.lastFormMsg?' <br><small>('+String(window.lastFormMsg).replace(/[<>&]/g,'')+')</small>':''));return}
  const nm=$('f-n').value.trim().split(/\s+/)[0];
  $('done-t').innerHTML=`<p>${t.thanks.replace('{n}',nm.replace(/[<>&]/g,''))}</p><dl><dt>${t.l1}</dt><dd>${D[L].pf[fprof]}</dd><dt>${t.l2}</dt><dd>${$('e-s').value}</dd><dt>E-mail</dt><dd>${$('f-e').value.trim().replace(/[<>&]/g,'')}</dd></dl>`;
  const w=document.querySelector('.fw');w.classList.add('sent');$('done').focus({preventScroll:true})})});
