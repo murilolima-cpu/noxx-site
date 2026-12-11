@@ -692,9 +692,12 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
       <div class="fl full"><input id="f-n" placeholder=" " autocomplete="name"><label for="f-n" data-i="c9">Nome</label></div>
       <div class="fl"><input id="f-e" type="email" placeholder=" " autocomplete="email"><label for="f-e">E-mail</label></div>
       <div class="fl"><input id="f-t" type="tel" placeholder=" " autocomplete="tel"><label for="f-t" data-i="e7">Telefone ou telemóvel</label></div>
-      <div class="fl full"><input id="f-c" placeholder=" " autocomplete="organization"><label for="f-c" data-i="c10">Empresa (opcional)</label></div>
+      <div class="fl"><input id="f-c" placeholder=" " autocomplete="organization"><label for="f-c" data-i="c10">Empresa (opcional)</label></div>
+      <div class="fl"><input id="f-nif" placeholder=" " inputmode="numeric" maxlength="12"><label for="f-nif" data-i="x1">NIF / NIPC (opcional)</label></div>
      </div></div>
     <div class="pg" data-pg="2"><h3 data-i="e9">Conte-nos o seu caso</h3><p class="sub" data-i="e10">Passo 3 de 3 · Quanto mais detalhe, melhor a proposta</p>
+     <div class="fr"><div class="fl sel"><select id="x-w"></select><label for="x-w" data-i="x2">N.º de trabalhadores</label></div><div class="fl sel"><select id="x-d"></select><label for="x-d" data-i="x3">Faturas/documentos por mês</label></div>
+     <div class="fl sel"><select id="x-c"></select><label for="x-c" data-i="x4">Como prefere ser contactado</label></div><div class="fl sel"><select id="x-h"></select><label for="x-h" data-i="x5">Melhor horário</label></div></div>
      <div class="fl"><textarea id="f-m" placeholder=" "></textarea><label for="f-m" data-i="e11">Mensagem</label></div>
      <input type="text" id="f-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
      <label class="cb"><input type="checkbox" id="f-ok"><span data-i="e12">Li e aceito a <a href="privacidade.html" target="_blank">política de privacidade</a> e autorizo o tratamento dos meus dados para resposta a este pedido.</span></label></div>
@@ -739,7 +742,7 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
 <script>
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const EN={e1:'Request a proposal',e2:'Step 1 of 3 · Your profile',e3:'Main service',e4:'Your contact details',e5:'Step 2 of 3 · So we can reply',e7:'Phone or mobile',e9:'Tell us about your case',e10:'Step 3 of 3 · The more detail, the better the proposal',e11:'Message',e12:'I have read and accept the <a href="privacidade.html" target="_blank">privacy policy</a> and authorise the processing of my data to answer this request.',e13:'Back',e14:'Request sent',e16:'New request',e17:'View on Google Maps',skip:'Skip to content',tb1:'Careers',tb2:'Send documents',tb3:'Contact',n1:'Services',n2:'International',n3:'Tax calendar',n4:'About us',n5:'FAQ',cta:'Contact us',cta2:'Request a proposal',
+const EN={x1:'VAT / company no. (optional)',x2:'Number of employees',x3:'Invoices/documents per month',x4:'Preferred contact',x5:'Best time',e1:'Request a proposal',e2:'Step 1 of 3 · Your profile',e3:'Main service',e4:'Your contact details',e5:'Step 2 of 3 · So we can reply',e7:'Phone or mobile',e9:'Tell us about your case',e10:'Step 3 of 3 · The more detail, the better the proposal',e11:'Message',e12:'I have read and accept the <a href="privacidade.html" target="_blank">privacy policy</a> and authorise the processing of my data to answer this request.',e13:'Back',e14:'Request sent',e16:'New request',e17:'View on Google Maps',skip:'Skip to content',tb1:'Careers',tb2:'Send documents',tb3:'Contact',n1:'Services',n2:'International',n3:'Tax calendar',n4:'About us',n5:'FAQ',cta:'Contact us',cta2:'Request a proposal',
 s1a:'We are NOXX.',s1b:'Accounting',s1c:'for life.',s1d:'Meet NOXX',s2a:'Since 1972',s2b:'alongside companies',s2c:'and families.',s2d:'Our story',s3a:'20+ nationalities.',s3b:'One team,',s3c:'in Portuguese and English.',s3d:'Contact us',next:'Next',
 h0:'Certified accountants · Lisbon · since 1972',h1a:'We are NOXX.',h1b:'Accounting',h1c:'for life.',h2:'For more than 50 years we have supported companies, families and people moving to Portugal. A close team of certified accountants, in Portuguese and English, taking care of the numbers so you can focus on what matters.',h3:'Request a proposal',h4:'Meet NOXX',h5:'years',h6:'clients',h7:'nationalities',h8:'service',p0:'Who leads',p0b:'NOXX',p2:'Chief Operating Officer (COO)',p4:'Responsible for the management and operations of NOXX since 2022. Previously, administrative director for seven years (2015–2022). Executive Master in Management from Universidade Católica Portuguesa.',p5:'Talk to NOXX',p3:'A close leadership that knows clients by name and follows every case with the team.',f0:'Official services',f1:'The government portals you will use most, in one place.',u0:'Many numbers, one team',u1:'Years of experience',u2:'Clients',u3:'Nationalities',u4:'Client profiles',u5:'Working languages',
 v0:'Expertise',v1:'A team of certified accountants supporting companies, freelancers, individuals and international clients with every obligation, from day-to-day work to the big decisions.',
@@ -780,7 +783,8 @@ const D={pt:{
   [1,'Ordem','2026-12-04','PPR: vantagens fiscais à entrada e à saída','Artigo técnico da Ordem sobre como os PPR podem servir também de alternativa de investimento, tendo em conta as regras de resgate.','https://www.occ.pt/pt-pt/noticias/ppr-beneficios-fiscais-entrada-e-tributacao-favoravel-saida',4,1]],
  nlok:'Obrigado! A sua subscrição foi registada.',nlfail:'Não foi possível registar agora. Tente novamente mais tarde.',nlbad:'Indique um e-mail válido e aceite a subscrição.',
  pf:['Empresa','Independente / ENI','Particular','Internacional'],
- svcta:'Pedir proposta para este serviço',f3:{next:'Continuar',send:'Enviar pedido',other:'Ainda não sei / outro assunto',err0:'Escolha o seu perfil para continuar.',err1:'Indique o seu nome e um e-mail válido.',err2:'Para enviar, aceite o tratamento dos dados.',thanks:'Obrigado, {n}. Recebemos o seu pedido e respondemos em dias úteis.',sending:'A enviar…',fail:'Não foi possível enviar agora. Tente novamente ou escreva para <a href="mailto:financeiro@noxx.pt">financeiro@noxx.pt</a>.',l1:'Perfil',l2:'Serviço'}
+ svcta:'Pedir proposta para este serviço',f3:{next:'Continuar',send:'Enviar pedido',other:'Ainda não sei / outro assunto',err0:'Escolha o seu perfil para continuar.',err1:'Indique o seu nome e um e-mail válido.',err2:'Para enviar, aceite o tratamento dos dados.',thanks:'Obrigado, {n}. Recebemos o seu pedido e respondemos em dias úteis.',sending:'A enviar…',fail:'Não foi possível enviar agora. Tente novamente ou escreva para <a href="mailto:financeiro@noxx.pt">financeiro@noxx.pt</a>.',l1:'Perfil',l2:'Serviço'},
+ fx:{w:['Prefiro não indicar','Sem trabalhadores','1 a 5','6 a 20','21 a 50','Mais de 50'],d:['Prefiro não indicar','Até 50','51 a 200','201 a 500','Mais de 500'],c:['Indiferente','Por e-mail','Por telefone'],h:['Indiferente','De manhã (9h–13h)','À tarde (14h–18h)']}
 },en:{
  slides:['Since 1972 alongside companies and families','20+ nationalities, one team','We are NOXX. Accounting for life.'],
  cats:['All','Individuals','Companies','Freelancers','International'],
@@ -810,7 +814,8 @@ const D={pt:{
   [1,'Order','2026-12-04','PPR retirement plans: tax advantages in and out','A technical article from the Order on how PPR plans can also work as an investment option, considering the withdrawal rules.','https://www.occ.pt/pt-pt/noticias/ppr-beneficios-fiscais-entrada-e-tributacao-favoravel-saida',4,1]],
  nlok:'Thank you! Your subscription has been saved.',nlfail:'We could not save it right now. Please try again later.',nlbad:'Enter a valid e-mail and accept the subscription.',
  pf:['Company','Freelancer / sole trader','Individual','International'],
- svcta:'Request a proposal for this service',f3:{next:'Continue',send:'Send request',other:'Not sure yet / other matter',err0:'Choose your profile to continue.',err1:'Please enter your name and a valid e-mail.',err2:'To send, please accept the data processing.',thanks:'Thank you, {n}. We received your request and will reply on business days.',sending:'Sending…',fail:'We could not send it right now. Please try again or write to <a href="mailto:financeiro@noxx.pt">financeiro@noxx.pt</a>.',l1:'Profile',l2:'Service'}
+ svcta:'Request a proposal for this service',f3:{next:'Continue',send:'Send request',other:'Not sure yet / other matter',err0:'Choose your profile to continue.',err1:'Please enter your name and a valid e-mail.',err2:'To send, please accept the data processing.',thanks:'Thank you, {n}. We received your request and will reply on business days.',sending:'Sending…',fail:'We could not send it right now. Please try again or write to <a href="mailto:financeiro@noxx.pt">financeiro@noxx.pt</a>.',l1:'Profile',l2:'Service'},
+ fx:{w:['Prefer not to say','No employees','1 to 5','6 to 20','21 to 50','More than 50'],d:['Prefer not to say','Up to 50','51 to 200','201 to 500','More than 500'],c:['No preference','By e-mail','By phone'],h:['No preference','Morning (9:00–13:00)','Afternoon (14:00–18:00)']}
 }};
 let L='pt';
 
@@ -881,7 +886,7 @@ let fpg=0,fprof=-1,sending=false;
 const FORM_TO='financeiro@noxx.pt';
 const W3KEY=''; // chave Web3Forms (web3forms.com) ligada a financeiro@noxx.pt; vazia = FormSubmit
 async function sendForm(data){if($('f-hp')&&$('f-hp').value)return true;
- try{let url='https://formsubmit.co/ajax/'+FORM_TO,body=Object.assign({_template:'table',_captcha:'false'},data);
+ try{let url='https://formsubmit.co/ajax/'+FORM_TO,body=Object.assign({_template:'box',_captcha:'false'},data);
   if(W3KEY){body={access_key:W3KEY,from_name:'Site NOXX'};for(const k in data){if(k==='_subject')body.subject=data[k];else if(k==='_replyto')body.replyto=data[k];else body[k]=data[k]}url='https://api.web3forms.com/submit'}
   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));const ok=r.ok&&(j.success===true||j.success==='true');
@@ -889,6 +894,7 @@ async function sendForm(data){if($('f-hp')&&$('f-hp').value)return true;
 function renderForm(){const d=D[L];
  $('e-t').innerHTML=d.pf.map((p,i)=>`<label><input type="radio" name="perfil" value="${i}"${i===fprof?' checked':''}><span>${p}</span></label>`).join('');
  const sel=$('e-s'),v=sel.selectedIndex;sel.innerHTML=d.sv.map(x=>`<option>${x[0]}</option>`).join('')+`<option>${d.f3.other}</option>`;sel.selectedIndex=Math.max(0,v);
+ ['w','d','c','h'].forEach(k=>{const e=$('x-'+k),v=e.selectedIndex;e.innerHTML=d.fx[k].map(o=>`<option>${o}</option>`).join('');e.selectedIndex=Math.max(0,v)});
  $('e-nl').textContent=fpg<2?d.f3.next:d.f3.send;$('e-err').textContent=''}
 $('e-t').addEventListener('change',e=>{fprof=+e.target.value;$('e-err').textContent=''});
 function showPg(n,back){fpg=n;document.querySelectorAll('#fm .pg').forEach(p=>{const on=+p.dataset.pg===n;p.classList.toggle('on',on);p.classList.toggle('bkw',on&&!!back)});
@@ -903,13 +909,14 @@ $('fm').addEventListener('submit',e=>{e.preventDefault();const t=D[L].f3,er=$('e
   if(!okn||!oke){er.textContent=t.err1;(okn?m:n).focus();return}return showPg(2)}
  const c=$('f-ok');c.parentElement.classList.toggle('err',!c.checked);if(!c.checked){er.textContent=t.err2;return}
  if(sending)return;sending=true;const nb=$('e-next');nb.disabled=true;$('e-nl').textContent=t.sending;
- sendForm({_subject:'Pedido de proposta pelo site · '+D[L].pf[fprof]+' · '+$('f-n').value.trim(),Perfil:D[L].pf[fprof],'Serviço':$('e-s').value,Nome:$('f-n').value.trim(),'E-mail':$('f-e').value.trim(),Telefone:$('f-t').value.trim()||'-',Empresa:$('f-c').value.trim()||'-',Mensagem:$('f-m').value.trim()||'-',Idioma:L.toUpperCase(),_replyto:$('f-e').value.trim()}).then(ok=>{sending=false;nb.disabled=false;$('e-nl').textContent=t.send;if(!ok){er.innerHTML=t.fail+(/activ/i.test(window.lastFormMsg||'')?' <br><small>(O formulário ainda aguarda ativação: falta clicar em “Activate Form” no e-mail enviado para financeiro@noxx.pt.)</small>':(window.lastFormMsg?' <br><small>('+String(window.lastFormMsg).replace(/[<>&]/g,'')+')</small>':''));return}
+ sendForm({_subject:'Novo pedido de proposta · '+$('e-s').value+' · '+$('f-n').value.trim(),'Nome':$('f-n').value.trim(),'E-mail':$('f-e').value.trim(),'Telefone':$('f-t').value.trim()||'(não indicado)','Empresa':$('f-c').value.trim()||'(não indicado)','NIF / NIPC':$('f-nif').value.trim()||'(não indicado)','Perfil':D[L].pf[fprof],'Serviço pretendido':$('e-s').value,'N.º de trabalhadores':D.pt.fx.w[$('x-w').selectedIndex],'Documentos por mês':D.pt.fx.d[$('x-d').selectedIndex],'Contacto preferido':D.pt.fx.c[$('x-c').selectedIndex],'Melhor horário':D.pt.fx.h[$('x-h').selectedIndex],'Mensagem':$('f-m').value.trim()||'(sem mensagem)','Referência':'NX-'+new Date().toISOString().slice(2,16).replace(/[-:T]/g,''),'Recebido em':new Date().toLocaleString('pt-PT',{timeZone:'Europe/Lisbon'}),'Idioma do site':L==='pt'?'Português':'Inglês','Clicou em':fOrig||'(formulário diretamente)','Chegou ao site por':document.referrer||'acesso direto','Dispositivo':matchMedia('(max-width:760px)').matches?'Telemóvel':'Computador','Consentimento RGPD':'Sim, aceitou a política de privacidade','Como responder':'Responda a este e-mail: a resposta vai diretamente para o cliente.',_replyto:$('f-e').value.trim()}).then(ok=>{sending=false;nb.disabled=false;$('e-nl').textContent=t.send;if(!ok){er.innerHTML=t.fail+(/activ/i.test(window.lastFormMsg||'')?' <br><small>(O formulário ainda aguarda ativação: falta clicar em “Activate Form” no e-mail enviado para financeiro@noxx.pt.)</small>':(window.lastFormMsg?' <br><small>('+String(window.lastFormMsg).replace(/[<>&]/g,'')+')</small>':''));return}
  const nm=$('f-n').value.trim().split(/\s+/)[0];
  $('done-t').innerHTML=`<p>${t.thanks.replace('{n}',nm.replace(/[<>&]/g,''))}</p><dl><dt>${t.l1}</dt><dd>${D[L].pf[fprof]}</dd><dt>${t.l2}</dt><dd>${$('e-s').value}</dd><dt>E-mail</dt><dd>${$('f-e').value.trim().replace(/[<>&]/g,'')}</dd></dl>`;
  const w=document.querySelector('.fw');w.classList.add('sent');$('done').focus({preventScroll:true})})});
 $('e-new').addEventListener('click',()=>{$('fm').reset();fprof=-1;renderForm();showPg(0);document.querySelector('.fw').classList.remove('sent')});
 ['f-n','f-e'].forEach(id=>$(id).addEventListener('input',e=>{e.target.parentElement.classList.remove('err');$('e-err').textContent=''}));
 $('f-ok').addEventListener('change',e=>{e.target.parentElement.classList.remove('err');$('e-err').textContent=''});
+let fOrig='';document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contactos"],[data-sv],[data-pre]');if(a)fOrig=(a.closest('section')&&a.closest('section').id||'topo')+' · '+(a.textContent||'').trim().slice(0,40)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b){$('e-s').selectedIndex=+b.dataset.sv;showPg(0)}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pre]');if(!a)return;fprof=+a.dataset.pre;renderForm();showPg(0)});
 
@@ -926,7 +933,7 @@ function renderNews(){const d=D[L];
  $('news').innerHTML=d.news.map(n=>{const ok=match(n);const ft=ok&&first;if(ok)first=false;return `<article class="nw${ft?' ft':''}${ok?'':' hide'}"><div class="mt"><span class="src${n[7]?' occ':''}">${n[1]}</span><time datetime="${n[2]}">${nd(n[2])}</time></div><h3>${n[3]}</h3><p>${n[4]}</p><a class="go" href="${n[5]}" target="_blank" rel="noopener">${d.read} ${EXT}</a></article>`}).join('')}
 $('nchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ncat=+b.dataset.c;renderNews()});
 $('nlf').addEventListener('submit',async e=>{e.preventDefault();const em=$('nl-e').value.trim(),v=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)&&$('nl-ok').checked;const m=$('nlm');if(!v){m.className='nlm bad';m.textContent=D[L].nlbad;return}
- m.className='nlm';m.textContent=D[L].f3.sending;const ok=await sendForm({_subject:'Nova subscrição da newsletter (site)','E-mail':em,Idioma:L.toUpperCase(),Consentimento:'Sim, '+new Date().toISOString()});
+ m.className='nlm';m.textContent=D[L].f3.sending;const ok=await sendForm({_subject:'Nova subscrição da newsletter · '+em,'E-mail':em,'Consentimento':'Sim (caixa assinalada no site)','Recebido em':new Date().toLocaleString('pt-PT',{timeZone:'Europe/Lisbon'}),'Idioma do site':L==='pt'?'Português':'Inglês'});
  m.className='nlm'+(ok?'':' bad');m.textContent=ok?D[L].nlok:D[L].nlfail;if(ok){$('nl-e').value='';$('nl-ok').checked=false}});
 
 /* i18n */
