@@ -21,7 +21,7 @@ function shell(title, intro, rows, foot) {
 <tr><td style="padding:30px 32px 8px"><h1 style="margin:0 0 10px;font:700 22px Arial,sans-serif;color:${NAVY}">${esc(title)}</h1><p style="margin:0;font:15px/1.55 Arial,sans-serif;color:#4a5866">${intro}</p></td></tr>
 <tr><td style="padding:18px 32px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #dde3ea">${tr}</table></td></tr>
 <tr><td style="padding:18px 32px 30px;font:13px/1.5 Arial,sans-serif;color:#6b7785">${foot}</td></tr>
-<tr><td style="background:${NAVY};padding:18px 32px;font:12px/1.6 Arial,sans-serif;color:#c9d4e1">NOXX Accounting for Life &amp; Partners, Lda · Rua Castilho 13D, 3.º B, 1250-066 Lisboa<br>+351 213 536 538 · noxx@noxx.pt</td></tr>
+<tr><td style="background:${NAVY};padding:18px 32px;font:12px/1.6 Arial,sans-serif;color:#c9d4e1">NOXX Accounting for Life &amp; Partners, Lda · Rua Castilho 13D, 3.º B, 1250-066 Lisboa<br>+351 213 536 538 · oficial@noxx.pt</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
