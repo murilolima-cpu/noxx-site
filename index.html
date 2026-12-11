@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* top bar + header */
 .tb{background:var(--navy);color:#dfe8f2;font-size:13.5px;font-weight:400}
 .tb .wrap{display:flex;justify-content:flex-end;align-items:center;gap:22px;height:38px}
-.tb a:hover{color:#fff}.tb .dot{width:4px;height:4px;border-radius:50%;background:var(--ol)}
+.tb a{white-space:nowrap}.tb a:hover{color:#fff}.tb .dot{width:4px;height:4px;border-radius:50%;background:var(--ol)}
 .lang{display:flex;gap:2px}.lang button{background:none;border:0;padding:2px 5px;font-weight:700;font-size:13px;color:#9fb3c9}.lang button[aria-pressed=true]{color:#fff}
 header{position:sticky;top:0;z-index:50;background:#fff;transition:box-shadow .3s}
 header.sc{box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(22,56,95,.35)}
@@ -417,7 +417,7 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
 .nlr button .ar::after{content:"";position:absolute;right:1px;top:50%;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateY(-50%) rotate(45deg)}
 .nlr button:hover .ar{width:38px}
 .nlf label{display:flex;gap:10px;font-size:13.5px;color:#b9cadb;align-items:flex-start}
-.nlf label input{accent-color:var(--ol);margin-top:3px}
+.nlf label input{accent-color:var(--ol);margin-top:1px;width:18px;height:18px;flex:none}
 .nlm{font:600 15px Quicksand,sans-serif;color:var(--ol);min-height:22px}
 .nlm.bad{color:#ffb4ab}
 @media (max-width:1060px){.nwg{grid-template-columns:1fr 1fr}.nw.ft{grid-column:1/-1;grid-row:auto}}
@@ -433,6 +433,7 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
 @media (max-width:820px){
  body{font-size:16px}
  .tb .hide{display:none}
+ .tb .wrap{gap:14px;font-size:12.5px}
  .hero{min-height:620px;height:92vh}
  .scrl{display:none}
  .ng{grid-template-columns:1fr 1fr}.nb{height:0}
@@ -527,7 +528,7 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
    <div class="arw"><button class="circ" id="pv" aria-label="Anterior"><svg><use href="#arl"/></svg></button><button class="circ" id="nv" aria-label="Seguinte"><svg><use href="#arr"/></svg></button></div>
   </div>
  </div>
- <div class="scrl" aria-hidden="true"><span>Scroll</span><i></i></div>
+ <div class="scrl" aria-hidden="true"><span>Deslize</span><i></i></div>
 </section>
 
 <!-- NUMBERS -->
@@ -623,7 +624,7 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
    <div class="lh2"><h2 class="sh rv"><svg class="mk"><use href="#xm"/></svg><span><span data-i="p0">Quem lidera</span><br><span data-i="p0b">a NOXX</span></span></h2><p class="rv d1" data-i="p3">Uma direção próxima, que conhece os clientes pelo nome e acompanha cada processo com a equipa.</p></div>
    <div class="lg">
     <article class="pp rv"><div class="ph"><img src="img/bruno-cerqueira.jpg" alt="Bruno Ribeiro de Cerqueira, Chief Operating Officer da NOXX" width="638" height="742" loading="lazy"></div></article>
-    <div class="lt rv d1"><span class="lbl" data-i="p2">Chief Operating Officer (COO)</span><h3>Bruno Ribeiro de Cerqueira</h3><p data-i="p4">Responsável pela gestão e pelas operações da NOXX desde 2022. Antes, foi diretor administrativo durante sete anos (2015–2022). Executive Master in Management pela Universidade Católica Portuguesa.</p><div class="lb"><a class="bt" href="#contactos"><span data-i="p5">Falar com a NOXX</span><span class="ar"></span></a><a class="bt gh" href="https://www.linkedin.com/in/bruno-ribeiro-de-cerqueira-065829259/" target="_blank" rel="noopener">LinkedIn<span class="ar"></span></a></div></div>
+    <div class="lt rv d1"><span class="lbl" data-i="p2">Diretor de Operações (COO)</span><h3>Bruno Ribeiro de Cerqueira</h3><p data-i="p4">Responsável pela gestão e pelas operações da NOXX desde 2022. Antes, foi diretor administrativo durante sete anos (2015–2022). Executive Master in Management pela Universidade Católica Portuguesa.</p><div class="lb"><a class="bt" href="#contactos"><span data-i="p5">Falar com a NOXX</span><span class="ar"></span></a><a class="bt gh" href="https://www.linkedin.com/in/bruno-ribeiro-de-cerqueira-065829259/" target="_blank" rel="noopener">LinkedIn<span class="ar"></span></a></div></div>
    </div>
   </div>
  </div>
@@ -727,7 +728,7 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
 <footer>
  <div class="wrap">
   <div class="fg">
-   <div><svg viewBox="0 0 860 330" width="160" height="62" style="color:#fff" aria-label="NOXX"><g fill="none" stroke="currentColor" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"><path d="M60 245V80l120 165V80"/><circle cx="335" cy="162" r="82"/><path d="M482 80l106 165M478 245l40-62M556 118l22-38"/><path d="M632 80l106 165M628 245l40-62M706 118l22-38"/></g><text x="430" y="318" text-anchor="middle" fill="currentColor" font-family="Quicksand,sans-serif" font-weight="700" font-size="44" letter-spacing="6">ACCOUNTING FOR LIFE</text></svg><p style="margin-top:18px">NOXX Accounting for Life &amp; Partners, Lda<br><span data-i="o1">Contabilistas certificados desde 1972</span><br>NIF 504118420 · <span data-i="o12">Contabilistas certificados inscritos na OCC</span></p></div>
+   <div><svg viewBox="0 0 860 330" width="160" height="62" style="color:#fff" aria-label="NOXX"><g fill="none" stroke="currentColor" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"><path d="M60 245V80l120 165V80"/><circle cx="335" cy="162" r="82"/><path d="M482 80l106 165M478 245l40-62M556 118l22-38"/><path d="M632 80l106 165M628 245l40-62M706 118l22-38"/></g><text x="430" y="318" text-anchor="middle" fill="currentColor" font-family="Quicksand,sans-serif" font-weight="700" font-size="44" letter-spacing="6">ACCOUNTING FOR LIFE</text></svg><p style="margin-top:18px">NOXX Accounting for Life &amp; Partners, Lda<br><span data-i="o1">Contabilistas certificados desde 1972</span><br>NIF 504118420 · <span data-i="o12">Equipa de contabilistas certificados inscritos na OCC</span></p></div>
    <div><h4 data-i="n1">Serviços</h4><a href="#servicos" data-i="o2">Empresas</a><a href="#servicos" data-i="o3">Trabalhadores independentes</a><a href="#servicos" data-i="o4">Particulares</a><a href="#internacional" data-i="n2">Internacional</a></div>
    <div><h4>NOXX</h4><a href="#sobre" data-i="n4">Sobre nós</a><a href="#agenda" data-i="n3">Agenda fiscal</a><a href="#atualidade" data-i="n6">Atualidade</a><a href="#faq" data-i="n5">Perguntas frequentes</a><a href="#carreiras" data-i="tb1">Carreiras</a><a href="#contactos" data-i="tb3">Contactos</a></div>
    <div><h4 data-i="o5">Siga-nos</h4><a href="https://www.linkedin.com/company/noxx-accounting-for-life/">LinkedIn</a><a href="https://www.instagram.com/noxx_accounting_for_life/">Instagram</a><a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener" data-i="o6">Livro de Reclamações</a><a href="informacao-legal.html#ral" data-i="o10">Resolução de litígios</a></div>
@@ -760,9 +761,9 @@ const D={pt:{
  more:'Abrir site oficial',
  sv:[['Contabilidade organizada','Registos, reconciliações e fecho de contas com rigor, para que a sua empresa esteja sempre em conformidade.',['Contabilidade organizada','Reconciliação bancária','Relatórios de gestão','Fecho de contas anual']],
   ['Fiscalidade','Cumprimento de todas as obrigações fiscais e planeamento para pagar o imposto justo, sem surpresas.',['Declarações periódicas de IVA','IRC: Modelo 22','IES','Planeamento fiscal']],
-  ['IRS e particulares','Preparação e entrega do IRS com análise do regime mais favorável para o seu agregado.',['IRS de residentes e não residentes','Rendimentos prediais e de capitais','Validação de despesas','Apoio em notificações']],
+  ['IRS e particulares','Preparação e entrega do IRS com análise do regime mais favorável para o seu agregado.',['IRS de residentes e não residentes','Rendimentos prediais e de capitais','Validação de faturas no e-Fatura','Resposta a notificações da AT']],
   ['Trabalhadores independentes','Acompanhamento de ENI e trabalhadores por conta própria, das faturas-recibo à Segurança Social.',['Início e alteração de atividade','Declaração trimestral à Segurança Social','IVA e retenções na fonte','Regime simplificado ou organizado']],
-  ['Processamento salarial','Salários processados a tempo e conforme a lei, com toda a comunicação obrigatória.',['Recibos de vencimento','DMR e Segurança Social','Fundos de compensação','Gestão administrativa de pessoal']],
+  ['Processamento salarial','Salários processados a tempo e conforme a lei, com toda a comunicação obrigatória.',['Recibos de vencimento','DMR e Segurança Social','Relatório Único','Gestão administrativa de pessoal']],
   ['Consultoria e constituição','Apoio na criação da empresa e nas decisões de gestão que fazem crescer o negócio.',['Constituição de sociedades','Escolha da forma jurídica','Análise financeira','Apoio à decisão']]],
  ev:[['Segurança Social','Declaração trimestral (independentes)',[2027,0,31]],['IRS','Abre a entrega do IRS',[2027,3,1]],['IRC · IMI','Modelo 22 e 1.ª prestação do IMI',[2027,4,31]],['IRS','Fim da entrega do IRS',[2027,5,30]],['Empresas','IES',[2027,6,15]]],
  M:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],
@@ -791,9 +792,9 @@ const D={pt:{
  more:'Open official site',
  sv:[['Accounting','Records, reconciliations and year-end closing done rigorously, so your company is always compliant.',['Full accounting','Bank reconciliation','Management reports','Year-end closing']],
   ['Tax','Every tax obligation met, plus planning so you pay the right tax, with no surprises.',['Periodic VAT returns','Corporate tax: Modelo 22','IES','Tax planning']],
-  ['Personal income tax','IRS prepared and filed, with analysis of the most favourable option for your household.',['IRS for residents and non-residents','Rental and capital income','Expense validation','Help with tax notices']],
+  ['Personal income tax','IRS prepared and filed, with analysis of the most favourable option for your household.',['IRS for residents and non-residents','Rental and capital income','Checking invoices on e-Fatura','Replies to tax authority notices']],
   ['Freelancers','Support for sole traders and the self-employed, from invoices to Social Security.',['Opening or changing activity','Quarterly Social Security return','VAT and withholding tax','Simplified or full regime']],
-  ['Payroll','Salaries processed on time and by the book, with all mandatory reporting.',['Payslips','DMR and Social Security','Compensation funds','HR administration']],
+  ['Payroll','Salaries processed on time and by the book, with all mandatory reporting.',['Payslips','DMR and Social Security','Single Report (Relatório Único)','HR administration']],
   ['Consulting and incorporation','Help setting up your company and with the decisions that grow it.',['Company incorporation','Choosing the legal form','Financial analysis','Decision support']]],
  ev:[['Social Security','Quarterly return (freelancers)',[2027,0,31]],['IRS','IRS filing opens',[2027,3,1]],['Corporate tax · IMI','Modelo 22 and 1st IMI instalment',[2027,4,31]],['IRS','IRS filing closes',[2027,5,30]],['Companies','IES',[2027,6,15]]],
  M:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
