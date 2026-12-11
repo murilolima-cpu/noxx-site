@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOXX · Proposta C</title>
+<title>NOXX Accounting for Life · Contabilistas certificados em Lisboa</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#16385F">
 <meta name="description" content="NOXX Accounting for Life & Partners: contabilistas certificados em Lisboa desde 1972. Contabilidade, fiscalidade, IRS, processamento salarial e consultoria para empresas, trabalhadores independentes, particulares e clientes internacionais.">
 <link rel="canonical" href="https://noxx.pt/">
 <meta property="og:title" content="NOXX Accounting for Life · Contabilistas certificados em Lisboa">
@@ -940,7 +944,7 @@ $('nlf').addEventListener('submit',async e=>{e.preventDefault();const em=$('nl-e
  m.className='nlm'+(ok?'':' bad');m.textContent=ok?D[L].nlok:D[L].nlfail;if(ok){$('nl-e').value='';$('nl-ok').checked=false}});
 
 /* i18n */
-function apply(){const T=L==='en'?EN:PT;document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;if(T[k]!=null)e.innerHTML=T[k]});
+function apply(){const T=L==='en'?EN:PT;document.title=L==='en'?'NOXX Accounting for Life · Chartered accountants in Lisbon':'NOXX Accounting for Life · Contabilistas certificados em Lisboa';document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;if(T[k]!=null)e.innerHTML=T[k]});
  document.documentElement.lang=L==='en'?'en':'pt-PT';$('l-pt').setAttribute('aria-pressed',L==='pt');$('l-en').setAttribute('aria-pressed',L==='en');
  renderFoco();renderNews();$('nl-e').placeholder=L==='en'?EN.l2:'O seu e-mail';$('nlm').textContent='';renderSv();renderEv();tick();renderMq();renderRest();renderForm()}
 $('l-pt').onclick=()=>{L='pt';apply()};$('l-en').onclick=()=>{L='en';apply()};
