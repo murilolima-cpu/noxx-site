@@ -183,19 +183,26 @@ section{position:relative}
 
 /* em foco carousel */
 .fh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:44px;flex-wrap:wrap}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips button{border:1px solid var(--line);background:#fff;padding:8px 14px;font:600 14px Quicksand,sans-serif;transition:background .25s,color .25s,border-color .25s}
-.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*26px)/4);gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.fsub{color:var(--soft);margin:14px 0 0;max-width:46ch}
+.fchips{display:flex;gap:8px;flex-wrap:wrap}
+.fchips button{border:1px solid var(--line);background:#fff;padding:8px 14px;font:600 14px Quicksand,sans-serif;transition:background .25s,color .25s,border-color .25s}
+.fchips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*26px)/4);gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 2px 14px}
 .track::-webkit-scrollbar{display:none}
-.card{scroll-snap-align:start;display:flex;flex-direction:column;transition:opacity .4s}
+.card{scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);padding:26px 24px 24px;position:relative;transition:border-color .3s,box-shadow .3s,transform .3s}
+.card:hover{border-color:var(--navy);box-shadow:0 14px 30px -18px rgba(22,56,95,.35);transform:translateY(-3px)}
 .card.hide{display:none}
-.card .im{display:block;aspect-ratio:3/3.5;position:relative;overflow:hidden;background:var(--navy)}
+.card .im{display:block;width:64px;height:64px;flex:none;position:relative;overflow:hidden;background:var(--navy)}
 .card .im svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .card:hover .im svg{transform:scale(1.07)}
-.card .lbl{margin:18px 0 8px}
-.card h3{font-size:19px;line-height:1.3;flex:1}
-.card .bt{margin-top:20px;align-self:flex-start}
+.card .lbl{margin:20px 0 8px}
+.card h3{font-size:17px;line-height:1.35;flex:1}
+.card .go{margin-top:18px;display:inline-flex;align-items:center;gap:12px;font:700 14px Quicksand,sans-serif;color:var(--navy)}
+.card .go::after{content:"";position:absolute;inset:0}
+.card .go .ar{display:inline-block;width:22px;height:10px;position:relative;transition:width .35s}
+.card .go .ar::before{content:"";position:absolute;left:0;right:2px;top:50%;height:1.5px;background:currentColor}
+.card .go .ar::after{content:"";position:absolute;right:1px;top:50%;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.card:hover .go .ar{width:34px}
 .cnav{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:40px}
 .pl{flex:0 1 360px;height:2px;background:var(--line);position:relative}
 .pl b{position:absolute;left:0;top:0;bottom:0;background:var(--navy);width:30%;transition:left .3s,width .3s}
@@ -522,18 +529,6 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
  <div class="scrl" aria-hidden="true"><span>Scroll</span><i></i></div>
 </section>
 
-<!-- EM FOCO -->
-<section class="pad" id="foco">
- <div class="wrap">
-  <div class="fh">
-   <h2 class="sh rv"><svg class="mk"><use href="#xm"/></svg><span data-i="f0">Acessos oficiais</span></h2>
-   <div class="chips rv d1" id="chips" role="group" aria-label="Filtrar"></div>
-  </div>
-  <div class="track rv d2" id="track"></div>
-  <div class="cnav"><div class="pl"><b id="plb"></b></div><div class="btns"><button class="circ" id="cp" aria-label="Anterior"><svg><use href="#arl"/></svg></button><button class="circ f" id="cn" aria-label="Seguinte"><svg><use href="#arr"/></svg></button></div></div>
- </div>
-</section>
-
 <!-- NUMBERS -->
 <section class="nums pad" id="numeros">
  <div class="bgx"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gn" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#4a76a6"/><stop offset="1" stop-color="#122c4b"/></radialGradient></defs><rect width="1600" height="1000" fill="url(#gn)"/><g fill="none" stroke-linecap="round" opacity=".14" stroke="#fff"><path d="M200 -50l900 1150" stroke-width="160"/><path d="M1100 300l300-420" stroke-width="160"/></g><path d="M240 1080l300-420" stroke="#9DB03F" stroke-width="160" stroke-linecap="round" opacity=".35"/></svg></div>
@@ -606,6 +601,18 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
     <div class="ft"><small data-i="a8">Datas gerais habituais. Podem mudar por lei ou prorrogação; confirmamos sempre o seu caso.</small><a class="bt sm" href="#contactos"><span data-i="a9">Receber lembretes</span><span class="ar"></span></a></div>
    </div>
   </div>
+ </div>
+</section>
+
+<!-- EM FOCO -->
+<section class="pad" id="foco">
+ <div class="wrap">
+  <div class="fh">
+   <div><h2 class="sh rv"><svg class="mk"><use href="#xm"/></svg><span data-i="f0">Acessos oficiais</span></h2><p class="fsub rv d1" data-i="f1">Os portais do Estado que mais vai usar, num só sítio.</p></div>
+   <div class="fchips rv d1" id="chips" role="group" aria-label="Filtrar"></div>
+  </div>
+  <div class="track rv d2" id="track"></div>
+  <div class="cnav"><div class="pl"><b id="plb"></b></div><div class="btns"><button class="circ" id="cp" aria-label="Anterior"><svg><use href="#arl"/></svg></button><button class="circ f" id="cn" aria-label="Seguinte"><svg><use href="#arr"/></svg></button></div></div>
  </div>
 </section>
 
@@ -732,7 +739,7 @@ const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EN={e1:'Request a proposal',e2:'Step 1 of 3 · Your profile',e3:'Main service',e4:'Your contact details',e5:'Step 2 of 3 · So we can reply',e7:'Phone or mobile',e9:'Tell us about your case',e10:'Step 3 of 3 · The more detail, the better the proposal',e11:'Message',e12:'I have read and accept the privacy policy and authorise the processing of my data to answer this request.',e13:'Back',e14:'Request sent',e16:'New request',e17:'View on Google Maps',skip:'Skip to content',tb1:'Careers',tb2:'Send documents',tb3:'Contact',n1:'Services',n2:'International',n3:'Tax calendar',n4:'About us',n5:'FAQ',cta:'Contact us',cta2:'Request a proposal',
 s1a:'We are NOXX.',s1b:'Accounting',s1c:'for life.',s1d:'Meet NOXX',s2a:'Since 1972',s2b:'alongside companies',s2c:'and families.',s2d:'Our story',s3a:'20+ nationalities.',s3b:'One team,',s3c:'in Portuguese and English.',s3d:'Contact us',next:'Next',
-h0:'Certified accountants · Lisbon · since 1972',h1a:'We are NOXX.',h1b:'Accounting',h1c:'for life.',h2:'For more than 50 years we have supported companies, families and people moving to Portugal. A close team of certified accountants, in Portuguese and English, taking care of the numbers so you can focus on what matters.',h3:'Request a proposal',h4:'Meet NOXX',h5:'years',h6:'clients',h7:'nationalities',h8:'service',p0:'Who leads',p0b:'NOXX',p2:'Chief Operating Officer (COO)',p4:'Responsible for the management and operations of NOXX since 2022. Previously, administrative director for seven years (2015–2022). Executive Master in Management from Universidade Católica Portuguesa.',p5:'Talk to NOXX',p3:'A close leadership that knows clients by name and follows every case with the team.',f0:'Official services',u0:'Many numbers, one team',u1:'Years of experience',u2:'Clients',u3:'Nationalities',u4:'Client profiles',u5:'Working languages',
+h0:'Certified accountants · Lisbon · since 1972',h1a:'We are NOXX.',h1b:'Accounting',h1c:'for life.',h2:'For more than 50 years we have supported companies, families and people moving to Portugal. A close team of certified accountants, in Portuguese and English, taking care of the numbers so you can focus on what matters.',h3:'Request a proposal',h4:'Meet NOXX',h5:'years',h6:'clients',h7:'nationalities',h8:'service',p0:'Who leads',p0b:'NOXX',p2:'Chief Operating Officer (COO)',p4:'Responsible for the management and operations of NOXX since 2022. Previously, administrative director for seven years (2015–2022). Executive Master in Management from Universidade Católica Portuguesa.',p5:'Talk to NOXX',p3:'A close leadership that knows clients by name and follows every case with the team.',f0:'Official services',f1:'The government portals you will use most, in one place.',u0:'Many numbers, one team',u1:'Years of experience',u2:'Clients',u3:'Nationalities',u4:'Client profiles',u5:'Working languages',
 v0:'Expertise',v1:'A team of certified accountants supporting companies, freelancers, individuals and international clients with every obligation, from day-to-day work to the big decisions.',
 a0:'Deadlines that matter',a1:'Next deadline',a2:'days',a3:'hours',a4:'min',a5:'sec',a6:'Let NOXX handle it',a7:'Calendar',a8:'Usual general dates. They can change by law or extension; we always confirm your case.',a9:'Get reminders',
 b0:'More than numbers,',b0b:'a relationship of trust',b1:'Since 1972 NOXX has supported companies and families in Lisbon. Today we are a multidisciplinary team of certified accountants, with clients from more than 20 nationalities.',b2:'We turn tax into clear decisions, anticipate deadlines and stay close all year round, not only when returns are due.',b3:"Let's talk",
@@ -817,7 +824,7 @@ const ART=[
 let cat=0;
 function renderFoco(){const d=D[L];
  $('chips').innerHTML=d.cats.map((c,i)=>`<button type="button" aria-pressed="${i===cat}" data-c="${i}">${c}</button>`).join('');
- $('track').innerHTML=d.cards.map(c=>`<article class="card${cat&&c[0]!==cat?' hide':''}"><a class="im" href="${c[3]}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 300 350" preserveAspectRatio="xMidYMid slice">${ART[c[4]]}</svg></a><span class="lbl">${c[1]}</span><h3>${c[2]}</h3><a class="bt sm" href="${c[3]}" target="_blank" rel="noopener"><span>${d.more}</span><span class="ar"></span></a></article>`).join('');
+ $('track').innerHTML=d.cards.map(c=>`<article class="card${cat&&c[0]!==cat?' hide':''}"><a class="im" href="${c[3]}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 300 350" preserveAspectRatio="xMidYMid slice">${ART[c[4]]}</svg></a><span class="lbl">${c[1]}</span><h3>${c[2]}</h3><a class="go" href="${c[3]}" target="_blank" rel="noopener"><span>${d.more}</span><span class="ar"></span></a></article>`).join('');
  $('track').scrollLeft=0;updPl();}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=+b.dataset.c;renderFoco()});
 function step(){const c=$('track').querySelector('.card:not(.hide)');return c?c.getBoundingClientRect().width+26:300}
