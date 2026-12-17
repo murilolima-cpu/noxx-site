@@ -13,7 +13,7 @@ const okEmail = e => /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(e);
 
 function shell(title, intro, rows, foot) {
   const tr = rows.map(([k, v], i) => `<tr><td style="padding:12px 16px;width:38%;font:600 13px Arial,sans-serif;color:${BLUE};vertical-align:top;background:${i % 2 ? '#fff' : GREY}">${esc(k)}</td><td style="padding:12px 16px;font:15px Arial,sans-serif;color:#1d2733;vertical-align:top;background:${i % 2 ? '#fff' : GREY};white-space:pre-wrap">${esc(v)}</td></tr>`).join('');
-  return `<!doctype html><html lang="pt"><body style="margin:0;background:#e9edf2;padding:24px 0">
+  return `<!doctype html><html lang="pt-PT"><body style="margin:0;background:#e9edf2;padding:24px 0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff">
 <tr><td style="background:${NAVY};padding:26px 32px"><img src="${SITE}/img/email-logo.png" width="120" alt="NOXX · Accounting for Life" style="display:block;border:0"></td></tr>
