@@ -25,6 +25,61 @@ function shell(title, intro, rows, foot) {
 </table></td></tr></table></body></html>`;
 }
 
+// Candidaturas: o CV segue em anexo para quem recruta (CV_TO, por omissão beatrizsilva@noxx.pt).
+// Limite do Vercel: pedido até 4,5 MB, por isso o site só aceita CVs até 3 MB (≈4 MB em base64).
+const CV_MAX = 3 * 1024 * 1024;
+const CV_TIPOS = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+async function enviarCV(d, user, pass, res) {
+  const email = clip(d['E-mail'], 200), nome = clip(d.Nome, 120);
+  if (!nome || !okEmail(email)) return res.status(400).json({ success: false, message: 'Nome ou e-mail inválido' });
+  const cv = d.cv || {};
+  const fname = clip(cv.name, 150).replace(/[\\/\r\n"]/g, '_');
+  const ext = (fname.match(/\.([a-z]+)$/i) || [])[1];
+  const tipo = ext && CV_TIPOS[ext.toLowerCase()];
+  if (!tipo || typeof cv.data !== 'string') return res.status(400).json({ success: false, message: 'Anexe o CV em PDF ou Word' });
+  const buf = Buffer.from(cv.data, 'base64');
+  if (!buf.length || buf.length > CV_MAX) return res.status(400).json({ success: false, message: 'O CV tem de ter até 3 MB' });
+  const g = k => clip(d[k], 4000);
+  const funcao = g('Função') || 'Técnico/a de Contabilidade';
+  const to = process.env.CV_TO || 'beatrizsilva@noxx.pt';
+  const tx = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass }, connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 20000 });
+  const P = ['Olá,', `O meu nome é ${esc(nome)} e gostaria de me candidatar à vaga de <b>${esc(funcao)}</b>. Envio o meu CV em anexo.`];
+  if (g('Mensagem')) P.push(esc(g('Mensagem')).replace(/\n/g, '<br>'));
+  P.push(`Com os melhores cumprimentos,<br>${esc(nome)}`);
+  const dados = [['E-mail', email]]; if (g('Telefone')) dados.push(['Telefone', g('Telefone')]); dados.push(['CV', fname]);
+  const meta = `Candidatura enviada pelo site · ${g('Recebido em')} · consentimento RGPD aceite`;
+  const html = `<div style="font:15px/1.6 Arial,sans-serif;color:#202124;max-width:620px">
+${P.map(t => `<p style="margin:0 0 14px">${t}</p>`).join('\n')}
+<table cellpadding="0" cellspacing="0" style="margin:22px 0 0;border-left:3px solid #869E4F;font:14px/1.5 Arial,sans-serif">${dados.map(([k, v]) => `<tr><td style="padding:3px 14px 3px 12px;color:#6b7785;white-space:nowrap">${esc(k)}</td><td style="padding:3px 0;color:#202124">${esc(v)}</td></tr>`).join('')}</table>
+<p style="margin:26px 0 0;font:12px Arial,sans-serif;color:#9aa0a6">${esc(meta)}</p></div>`;
+  const text = P.map(t => t.replace(/<br>/g, '\n').replace(/<\/?b>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")).join('\n\n')
+    + '\n\n' + dados.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\n' + meta;
+  try {
+    const pInterno = tx.sendMail({
+      from: { name: nome, address: user }, sender: user, to, replyTo: { name: nome, address: email },
+      subject: `Candidatura · ${funcao} · ${nome}`, text, html,
+      attachments: [{ filename: fname, content: buf, contentType: tipo }]
+    });
+    const en = d['Idioma do site'] === 'Inglês', primeiro = nome.split(/\s+/)[0];
+    const pConf = tx.sendMail({
+      from: { name: 'NOXX Accounting for Life', address: user }, to: { name: nome, address: email }, replyTo: to,
+      subject: en ? 'We received your application · NOXX' : 'Recebemos a sua candidatura · NOXX',
+      html: shell(en ? `Thank you, ${primeiro}` : `Obrigado, ${primeiro}`,
+        en ? 'We received your application and CV. Our team will review it and get in touch if your profile matches what we are looking for.'
+           : 'Recebemos a sua candidatura e o seu CV. A nossa equipa vai analisá-los e entrará em contacto se o seu perfil corresponder ao que procuramos.',
+        [[en ? 'Position' : 'Função', funcao], [en ? 'Name' : 'Nome', nome], ['E-mail', email], ['CV', fname]],
+        en ? 'Your data is used only for this recruitment process and deleted when it ends (12 months at most).' : 'Os seus dados são usados apenas neste processo de recrutamento e apagados quando este termina (no máximo 12 meses).')
+    });
+    const [ri, rc] = await Promise.allSettled([pInterno, pConf]);
+    if (rc.status === 'rejected') console.warn('confirmação CV falhou', rc.reason && rc.reason.message);
+    if (ri.status === 'rejected') throw ri.reason;
+    return res.status(200).json({ success: true });
+  } catch (e) {
+    console.error('envio CV falhou', e.message);
+    return res.status(502).json({ success: false, message: 'Falha no envio' });
+  }
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ success: false, message: 'Método não permitido' });
@@ -34,6 +89,7 @@ module.exports = async (req, res) => {
   if (typeof d === 'string') { try { d = JSON.parse(d); } catch { d = {}; } }
   d = d || {};
   if (d._honey) return res.status(200).json({ success: true }); // robô
+  if (d.tipo === 'cv') return enviarCV(d, user, pass, res);
   const tipo = d.tipo === 'newsletter' ? 'newsletter' : 'proposta';
   const email = clip(d['E-mail'], 200);
   if (!okEmail(email)) return res.status(400).json({ success: false, message: 'E-mail inválido' });

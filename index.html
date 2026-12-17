@@ -365,6 +365,22 @@ section{position:relative}
 .bt.gh:hover{background:var(--navy);color:#fff}
 .ar.bk{transform:scaleX(-1)}
 .fnote{margin:18px 0 0;font-size:12.5px;color:var(--soft)}
+.cvbox{background:var(--grey);border-top:1px solid var(--line)}
+.cvbox:not([hidden]){animation:pgin .45s cubic-bezier(.2,.7,.2,1)}
+.cvin{max-width:760px;padding:44px 0 48px}
+.cvin h3{font-size:28px;margin-bottom:6px}
+.cvin .sub{font:700 12.5px Quicksand,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 18px}
+.cvfile{position:relative;display:flex;align-items:center;gap:16px;border:1.5px dashed #b9c5d2;background:#fff;padding:18px 20px;margin:6px 0 18px;cursor:pointer;transition:border-color .3s,background .3s}
+.cvfile:hover,.cvfile.drag{border-color:var(--navy)}
+.cvfile:focus-within{outline:2px solid var(--ol);outline-offset:2px}
+.cvfile.has{border-style:solid;border-color:var(--ol2)}
+.cvfile.err{border-color:#b3261e}
+.cvfile input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.cvfile svg{width:30px;height:30px;flex:none;color:var(--blue)}
+.cvfile b{display:block;font:700 16px Quicksand,sans-serif;color:var(--navy);word-break:break-all}
+.cvfile small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+#cv-box.sent form{display:none}#cv-box.sent .ok{display:block;animation:pgin .5s}
+@media(max-width:760px){.cvin .fr{grid-template-columns:1fr}}
 .ok{display:none}
 .fw.sent form{display:none}.fw.sent .ok{display:block;animation:pgin .5s}
 .ok svg{width:56px;height:56px;color:var(--ol)}
@@ -668,7 +684,28 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
 <section id="carreiras" style="border-top:1px solid var(--line)">
  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:46px;padding-bottom:46px">
   <div class="rv"><span class="lbl" data-i="r0">Carreiras</span><h3 style="font-size:clamp(22px,2.4vw,30px);margin-top:8px" data-i="r1">Estamos a recrutar: Técnico/a de Contabilidade</h3></div>
-  <a class="bt ln rv d1" href="mailto:beatrizsilva@noxx.pt?subject=Candidatura%20T%C3%A9cnico%2Fa%20de%20Contabilidade"><span data-i="r2">Enviar CV</span><span class="ar"></span></a>
+  <button type="button" class="bt ln rv d1" id="cv-open" aria-expanded="false" aria-controls="cv-box"><span data-i="r2">Enviar CV</span><span class="ar"></span></button>
+ </div>
+ <div class="cvbox" id="cv-box" hidden>
+  <div class="wrap">
+   <div class="cvin">
+   <form id="cvf" novalidate>
+    <h3 data-i="r3">Envie-nos a sua candidatura</h3><p class="sub" data-i="r4">Técnico/a de Contabilidade · Lisboa</p>
+    <div class="fr">
+     <div class="fl full"><input id="cv-n" placeholder=" " autocomplete="name"><label for="cv-n" data-i="c9">Nome</label></div>
+     <div class="fl"><input id="cv-e" type="email" placeholder=" " autocomplete="email"><label for="cv-e">E-mail</label></div>
+     <div class="fl"><input id="cv-t" type="tel" placeholder=" " autocomplete="tel"><label for="cv-t" data-i="e7">Telefone ou telemóvel</label></div>
+    </div>
+    <label class="cvfile" id="cv-drop"><input type="file" id="cv-f" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg><span><b id="cv-fn">Escolher o CV</b><small id="cv-fs">PDF ou Word, até 3 MB</small></span></label>
+    <div class="fl"><textarea id="cv-m" placeholder=" " style="min-height:90px"></textarea><label for="cv-m" data-i="r7">Mensagem (opcional)</label></div>
+    <input type="text" id="cv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <label class="cb"><input type="checkbox" id="cv-ok"><span data-i="r8">Li e aceito a <a href="privacidade.html" target="_blank">política de privacidade</a> e autorizo o tratamento dos meus dados para este processo de recrutamento.</span></label>
+    <p class="fe" id="cv-err" role="alert"></p>
+    <div class="nav3"><button type="button" class="bt gh" id="cv-close"><span data-i="r9">Fechar</span></button><button type="submit" class="bt" id="cv-send"><span id="cv-sl" data-i="r10">Enviar candidatura</span><span class="ar"></span></button></div>
+   </form>
+   <div class="ok" id="cv-done" role="status" tabindex="-1"><svg viewBox="0 0 40 40"><use href="#xm"/></svg><h3 data-i="r11">Candidatura enviada</h3><p id="cv-dt"></p></div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -753,7 +790,7 @@ v0:'Expertise',v1:'A team of certified accountants supporting companies, freelan
 a0:'Deadlines that matter',a1:'Next deadline',a2:'days',a3:'hours',a4:'min',a5:'sec',a6:'Let NOXX handle it',a7:'Calendar',a8:'Usual general dates. They can change by law or extension; we always confirm your case.',a9:'Get reminders',
 b0:'More than numbers,',b0b:'a relationship of trust',b1:'Since 1972 NOXX has supported companies and families in Lisbon. Today we are a multidisciplinary team of certified accountants, with clients from more than 20 nationalities.',b2:'We turn tax into clear decisions, anticipate deadlines and stay close all year round, not only when returns are due.',b3:"Let's talk",
 i0:'New to Portugal?',i0b:'We speak your language.',i1:'If you have recently arrived in Portugal or want to open a business here, we explain the Portuguese tax system simply and handle the legal obligations so you can start with confidence.',i2:'Talk to our international team',i3:'nationalities supported',i4:'service',i5:'team, from start to finish',
-n6:'News',w0:'Tax news',w1:'News selected by NOXX from the Order of Certified Accountants, the State Budget and specialist press. Summaries are ours: always read the original source and talk to us before deciding.',l0:'The essentials of tax, once a month',l1:'This month\'s deadlines, changes in the law and what they mean for you. No spam; unsubscribe anytime.',l2:'Your e-mail',l3:'Subscribe',l4:'I agree to receive the NOXX newsletter and know I can unsubscribe at any time. <a href="privacidade.html" target="_blank">Privacy</a>',q0:'Frequently asked questions',q1:"Can't find what you need? Call or write to us: we reply on business days.",r0:'Careers',r1:"We're hiring: Accounting Technician",r2:'Send CV',
+n6:'News',w0:'Tax news',w1:'News selected by NOXX from the Order of Certified Accountants, the State Budget and specialist press. Summaries are ours: always read the original source and talk to us before deciding.',l0:'The essentials of tax, once a month',l1:'This month\'s deadlines, changes in the law and what they mean for you. No spam; unsubscribe anytime.',l2:'Your e-mail',l3:'Subscribe',l4:'I agree to receive the NOXX newsletter and know I can unsubscribe at any time. <a href="privacidade.html" target="_blank">Privacy</a>',q0:'Frequently asked questions',q1:"Can't find what you need? Call or write to us: we reply on business days.",r0:'Careers',r1:"We're hiring: Accounting Technician",r2:'Send CV',r3:'Send us your application',r4:'Accounting Technician · Lisbon',r7:'Message (optional)',r8:'I have read and accept the <a href="privacidade.html" target="_blank">privacy policy</a> and authorise the processing of my data for this recruitment process.',r9:'Close',r10:'Send application',r11:'Application sent',
 c0:'Contact us',c1:'Phone',c2:'Address',c3:'Hours',c4:'Monday to Friday<br>9:00–13:00 · 14:00–18:00',c5:'Already a NOXX client? Your review helps others find us.',c6:'Review us on Google',c7:'Request a proposal',c8:'General enquiry',c9:'Name',c10:'Company (optional)',c11:'Phone',c12:'Profile',c13:'How can we help?',c14:'I agree that NOXX may use this data to reply to my request.',c15:'Your request goes to our team and we reply on business days.',c16:'Send request',c17:'Thank you!',c18:'We received your request and will reply on business days. (Preview: nothing was sent.)',ce:'Required',ce2:'Invalid e-mail',
 o1:'Certified accountants since 1972',o2:'Companies',o3:'Freelancers',o4:'Individuals',o5:'Follow us',o6:'Complaints Book',o7:'© 2026 NOXX. All rights reserved.',o8:'Privacy policy',o9:'Cookies',o10:'Dispute resolution',o11:'Legal information',o12:'Certified accountants registered with the OCC',k1:'Call'};
 const PT={};document.querySelectorAll('[data-i]').forEach(e=>{PT[e.dataset.i]??=e.innerHTML});
@@ -928,6 +965,42 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pre]');if(!a)return;fprof=+a.dataset.pre;renderForm();showPg(0)});
 
 
+/* candidaturas (CV) */
+const CVT={pt:{pick:'Escolher o CV',hint:'PDF ou Word, até 3 MB',err1:'Indique o seu nome e um e-mail válido.',errf:'Anexe o seu CV (PDF ou Word).',errt:'O CV tem de ser PDF ou Word (.pdf, .doc, .docx).',errs:'O ficheiro tem mais de 3 MB. Guarde-o como um PDF mais leve e tente de novo.',errc:'Para enviar, aceite o tratamento dos dados.',sending:'A enviar…',send:'Enviar candidatura',fail:'Não foi possível enviar agora. Tente novamente ou envie o CV para <a href="mailto:beatrizsilva@noxx.pt">beatrizsilva@noxx.pt</a>.',thanks:'Obrigado, {n}. Recebemos a sua candidatura e enviámos uma confirmação para {e}. Entraremos em contacto se o seu perfil corresponder ao que procuramos.'},
+ en:{pick:'Choose your CV',hint:'PDF or Word, up to 3 MB',err1:'Please enter your name and a valid e-mail.',errf:'Please attach your CV (PDF or Word).',errt:'Your CV must be a PDF or Word file (.pdf, .doc, .docx).',errs:'The file is larger than 3 MB. Please save a lighter PDF and try again.',errc:'To send, please accept the data processing.',sending:'Sending…',send:'Send application',fail:'We could not send it right now. Please try again or e-mail your CV to <a href="mailto:beatrizsilva@noxx.pt">beatrizsilva@noxx.pt</a>.',thanks:'Thank you, {n}. We received your application and sent a confirmation to {e}. We will get in touch if your profile matches what we are looking for.'}};
+const CVMAX=3*1024*1024,cvEsc=v=>String(v).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+function cvToggle(o){const b=$('cv-box');b.hidden=!o;$('cv-open').setAttribute('aria-expanded',o);if(o){b.classList.remove('sent');setTimeout(()=>{b.scrollIntoView({behavior:'smooth',block:'start'});$('cv-n').focus({preventScroll:true})},60)}}
+$('cv-open').addEventListener('click',()=>cvToggle($('cv-box').hidden));
+$('cv-close').addEventListener('click',()=>{cvToggle(false);$('carreiras').scrollIntoView({behavior:'smooth',block:'start'})});
+function cvCheck(f){if(!f)return 'errf';if(!/\.(pdf|docx?)$/i.test(f.name))return 'errt';if(f.size>CVMAX)return 'errs';return ''}
+function cvShow(){const f=$('cv-f').files[0],d=$('cv-drop'),t=CVT[L];d.classList.remove('err');$('cv-err').textContent='';
+ if(!f){d.classList.remove('has');$('cv-fn').textContent=t.pick;$('cv-fs').textContent=t.hint;return}
+ const bad=cvCheck(f);d.classList.toggle('has',!bad);$('cv-fn').textContent=f.name;$('cv-fs').textContent=(f.size/1048576).toFixed(f.size<1048576?2:1)+' MB';
+ if(bad){d.classList.add('err');$('cv-err').textContent=t[bad]}}
+$('cv-f').addEventListener('change',cvShow);
+['dragenter','dragover'].forEach(ev=>$('cv-drop').addEventListener(ev,()=>$('cv-drop').classList.add('drag')));
+['dragleave','drop'].forEach(ev=>$('cv-drop').addEventListener(ev,()=>$('cv-drop').classList.remove('drag')));
+['cv-n','cv-e'].forEach(id=>$(id).addEventListener('input',e=>{e.target.parentElement.classList.remove('err');$('cv-err').textContent=''}));
+$('cv-ok').addEventListener('change',e=>{e.target.parentElement.classList.remove('err');$('cv-err').textContent=''});
+const cvB64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ko(r.error);r.readAsDataURL(f)});
+let cvSending=false;
+$('cvf').addEventListener('submit',async e=>{e.preventDefault();const t=CVT[L],er=$('cv-err');
+ if($('cv-hp').value){$('cv-box').classList.add('sent');return}
+ const n=$('cv-n'),m=$('cv-e');const okn=!!n.value.trim(),oke=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());
+ n.parentElement.classList.toggle('err',!okn);m.parentElement.classList.toggle('err',!oke);
+ if(!okn||!oke){er.textContent=t.err1;(okn?m:n).focus();return}
+ const f=$('cv-f').files[0],bad=cvCheck(f);if(bad){$('cv-drop').classList.add('err');er.textContent=t[bad];return}
+ const c=$('cv-ok');c.parentElement.classList.toggle('err',!c.checked);if(!c.checked){er.textContent=t.errc;return}
+ if(cvSending)return;cvSending=true;const sb=$('cv-send');sb.disabled=true;$('cv-sl').textContent=t.sending;er.textContent='';
+ let ok=false;
+ try{const data=await cvB64(f);
+  const r=await fetch('/api/enviar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:'cv','Nome':n.value.trim(),'E-mail':m.value.trim(),'Telefone':$('cv-t').value.trim(),'Mensagem':$('cv-m').value.trim(),'Função':'Técnico/a de Contabilidade','Idioma do site':L==='pt'?'Português':'Inglês','Recebido em':new Date().toLocaleString('pt-PT',{timeZone:'Europe/Lisbon'}),cv:{name:f.name,type:f.type,data}})});
+  const j=await r.json().catch(()=>({}));ok=r.ok&&j.success;if(!ok)console.warn('api/enviar (cv):',r.status,j)}catch(x){console.warn('api/enviar (cv):',x)}
+ cvSending=false;sb.disabled=false;$('cv-sl').textContent=t.send;
+ if(!ok){er.innerHTML=t.fail;return}
+ $('cv-dt').innerHTML=t.thanks.replace('{n}',cvEsc(n.value.trim().split(/\s+/)[0])).replace('{e}',cvEsc(m.value.trim()));
+ $('cvf').reset();cvShow();$('cv-box').classList.add('sent');$('cv-done').focus({preventScroll:true})});
+
 /* news */
 let ncat=0;
 const EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
@@ -946,7 +1019,7 @@ $('nlf').addEventListener('submit',async e=>{e.preventDefault();const em=$('nl-e
 /* i18n */
 function apply(){const T=L==='en'?EN:PT;document.title=L==='en'?'NOXX Accounting for Life · Chartered accountants in Lisbon':'NOXX Accounting for Life · Contabilistas certificados em Lisboa';document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;if(T[k]!=null)e.innerHTML=T[k]});
  document.documentElement.lang=L==='en'?'en':'pt-PT';$('l-pt').setAttribute('aria-pressed',L==='pt');$('l-en').setAttribute('aria-pressed',L==='en');
- renderFoco();renderNews();$('nl-e').placeholder=L==='en'?EN.l2:'O seu e-mail';$('nlm').textContent='';renderSv();renderEv();tick();renderMq();renderRest();renderForm()}
+ renderFoco();renderNews();$('nl-e').placeholder=L==='en'?EN.l2:'O seu e-mail';$('nlm').textContent='';renderSv();renderEv();tick();renderMq();renderRest();renderForm();cvShow()}
 $('l-pt').onclick=()=>{L='pt';apply()};$('l-en').onclick=()=>{L='en';apply()};
 
 /* header, menu, spy, reveal */
