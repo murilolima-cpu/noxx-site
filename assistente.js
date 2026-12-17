@@ -64,8 +64,8 @@ const KB=[
      '<ul><li><b>Bank account:</b> must be opened within 5 days of incorporation, with a bank registered with Banco de Portugal (Portuguese taxes cannot be paid from a foreign account). Take the RCBE and the permanent certificate to the bank.</li><li><b>Declaration of start of activity:</b> within 15 days of incorporation.</li></ul>'],
   k:'conta bancaria banco inicio atividade abrir prazo dias constituicao estrangeira bank account start activity days incorporation foreign'},
  {t:'arranque',s:'m',q:['Mensal ou trimestral: qual é o meu regime de IVA?','Monthly or quarterly: which VAT regime applies?'],
-  a:['<p>Segundo o Manual: <b>mensal</b> se o volume de negócios esperado for igual ou superior a 650.000,00 €, ou por opção; <b>trimestral</b> se for inferior a 650.000,00 €.</p><p>Para saber o que se aplica ao seu caso, fale com a equipa.</p>',
-     '<p>According to the Handbook: <b>monthly</b> if expected turnover is €650,000.00 or more, or by choice; <b>quarterly</b> if it is below €650,000.00.</p><p>To find out what applies to you, talk to the team.</p>'],
+  a:['<p><b>Mensal</b> se o volume de negócios esperado for igual ou superior a 650.000,00 €, ou por opção; <b>trimestral</b> se for inferior a 650.000,00 €.</p><p>Para saber o que se aplica ao seu caso, fale com a equipa.</p>',
+     '<p><b>Monthly</b> if expected turnover is €650,000.00 or more, or by choice; <b>quarterly</b> if it is below €650,000.00.</p><p>To find out what applies to you, talk to the team.</p>'],
   k:'regime iva mensal trimestral volume negocios 650 vat regime monthly quarterly turnover'},
  {t:'arranque',s:'m',q:['O que faço às senhas das Finanças e da Segurança Social?','What do I do with the tax and Social Security passwords?'],
   a:['<p>A senha da Autoridade Tributária e o código da Segurança Social chegam por carta à sede da empresa. Assim que chegarem, envie-os à equipa responsável na NOXX. Sempre que mudarem, avise-nos.</p>',
@@ -76,8 +76,8 @@ const KB=[
      '<p>Your invoicing software must be certified by the Tax Authority, and the invoice series must be created and reported before you start invoicing. NOXX can help with this.</p>'],
   k:'programa faturacao software certificado series faturar invoicing software certified series'},
  {t:'arranque',s:'m',q:['O que preciso para abrir um estabelecimento?','What do I need to open premises?'],
-  a:['<p>Checklist do Manual:</p><ul><li>CAE e objeto social adequados</li><li>Utilização autorizada do imóvel</li><li>Licenciamento ou comunicação prévia (confirme na câmara municipal e nas entidades do setor)</li><li>Livro de Reclamações físico e eletrónico</li><li>Horário de funcionamento</li><li>Programa de faturação certificado</li><li>Mapa de horário de trabalho e mapa de férias</li><li>Higiene e segurança no trabalho, seguros e o Centro de Arbitragem de Consumo (RAL) da sua atividade</li></ul><p>Comunique à NOXX a data de abertura, o contrato de arrendamento, o programa de faturação e as contratações.</p>',
-     '<p>Handbook checklist:</p><ul><li>Suitable CAE code and corporate purpose</li><li>Authorised use of the property</li><li>Licence or prior notice (check with the town council and sector bodies)</li><li>Paper and electronic Complaints Book</li><li>Opening hours</li><li>Certified invoicing software</li><li>Working hours schedule and holiday schedule</li><li>Health and safety at work, insurance and the consumer arbitration centre (RAL) for your activity</li></ul><p>Tell NOXX the opening date, lease agreement, invoicing software and any hiring.</p>'],
+  a:['<p>Checklist de abertura:</p><ul><li>CAE e objeto social adequados</li><li>Utilização autorizada do imóvel</li><li>Licenciamento ou comunicação prévia (confirme na câmara municipal e nas entidades do setor)</li><li>Livro de Reclamações físico e eletrónico</li><li>Horário de funcionamento</li><li>Programa de faturação certificado</li><li>Mapa de horário de trabalho e mapa de férias</li><li>Higiene e segurança no trabalho, seguros e o Centro de Arbitragem de Consumo (RAL) da sua atividade</li></ul><p>Comunique à NOXX a data de abertura, o contrato de arrendamento, o programa de faturação e as contratações.</p>',
+     '<p>Opening checklist:</p><ul><li>Suitable CAE code and corporate purpose</li><li>Authorised use of the property</li><li>Licence or prior notice (check with the town council and sector bodies)</li><li>Paper and electronic Complaints Book</li><li>Opening hours</li><li>Certified invoicing software</li><li>Working hours schedule and holiday schedule</li><li>Health and safety at work, insurance and the consumer arbitration centre (RAL) for your activity</li></ul><p>Tell NOXX the opening date, lease agreement, invoicing software and any hiring.</p>'],
   k:'estabelecimento loja abrir espaco licenca licenciamento livro reclamacoes cae horario premises shop open licence complaints book'},
 
  /* despesas */
@@ -195,7 +195,7 @@ const T={pt:{
  hello:'Olá! Em que posso ajudar? Escolha um tema ou escreva a sua pergunta.',thanks:'De nada! Se precisar de mais alguma coisa, estou por aqui.',
  team:'Falar com a equipa',teamIntro:'Fale com a nossa equipa:',openNow:'Estamos disponíveis agora (até às {h}).',closedNow:'Neste momento estamos fora do horário (segunda a sexta, 9h–13h e 14h–18h). Escreva-nos e respondemos no próximo dia útil.',
  live:'Conversar agora',msg:'Escrever à equipa',call:'Ligar +351 213 536 538',
- next:'Próximos prazos fiscais (Manual do Empresário 2027):',all:'Todos',cats:{v:'IVA',i:'IRS / IRC',s:'Seg. Social e pessoal',o:'Outros'},agenda:'Ver agenda fiscal no site',noMore:'Não há mais prazos de 2027 no Manual.',showMore:'Mostrar mais',
+ next:'Próximos prazos fiscais:',all:'Todos',cats:{v:'IVA',i:'IRS / IRC',s:'Seg. Social e pessoal',o:'Outros'},agenda:'Ver agenda fiscal no site',noMore:'Não há mais prazos para 2027.',showMore:'Mostrar mais',
  fName:'Nome',fMail:'E-mail',fMsg:'A sua pergunta',fOk:'Aceito que a NOXX use estes dados para responder à minha pergunta (<a href="/privacidade.html" target="_blank">política de privacidade</a>).',fSend:'Enviar mensagem',fSending:'A enviar…',
  fErr1:'Indique o seu nome e um e-mail válido.',fErr2:'Escreva a sua pergunta.',fErr3:'Para enviar, aceite o tratamento dos dados.',
  fDone:'Obrigado, {n}. A sua mensagem foi enviada à equipa e respondemos para {e} em dias úteis.',fFail:'Não foi possível enviar agora. Tente novamente ou ligue <a href="tel:+351213536538">+351 213 536 538</a>.',
@@ -215,7 +215,7 @@ const T={pt:{
  hello:'Hello! How can I help? Pick a topic or type your question.',thanks:'You\'re welcome! If you need anything else, I\'m here.',
  team:'Talk to the team',teamIntro:'Talk to our team:',openNow:'We\'re available now (until {h}).',closedNow:'We\'re currently closed (Monday to Friday, 9:00–13:00 and 14:00–18:00). Write to us and we\'ll reply on the next business day.',
  live:'Chat now',msg:'Write to the team',call:'Call +351 213 536 538',
- next:'Upcoming tax deadlines (Business Owner\'s Handbook 2027):',all:'All',cats:{v:'VAT',i:'IRS / IRC',s:'Social Security & staff',o:'Other'},agenda:'See the tax calendar on the site',noMore:'There are no more 2027 deadlines in the Handbook.',showMore:'Show more',
+ next:'Upcoming tax deadlines:',all:'All',cats:{v:'VAT',i:'IRS / IRC',s:'Social Security & staff',o:'Other'},agenda:'See the tax calendar on the site',noMore:'There are no more deadlines for 2027.',showMore:'Show more',
  fName:'Name',fMail:'E-mail',fMsg:'Your question',fOk:'I agree that NOXX may use this data to answer my question (<a href="/privacidade.html" target="_blank">privacy policy</a>).',fSend:'Send message',fSending:'Sending…',
  fErr1:'Please enter your name and a valid e-mail.',fErr2:'Please type your question.',fErr3:'To send, please accept the data processing.',
  fDone:'Thank you, {n}. Your message was sent to the team and we\'ll reply to {e} on business days.',fFail:'We couldn\'t send it right now. Please try again or call <a href="tel:+351213536538">+351 213 536 538</a>.',
@@ -358,7 +358,7 @@ function answer(e,silent){if(!silent)me(e.q[li()]);
  (silent?f=>f():typing)(()=>{
   if(e.fn==='next')return deadlines();
   if(e.fn==='agenda'){bot(`<p>${esc(e.q[li()])}</p><div class="nxa-go"><a href="#agenda">${esc(t.agenda)}</a></div>`).querySelector('a').onclick=closeSoon;return deadlines()}
-  let h=e.a[li()];if(e.s)h+=`<span class="nxa-src">${esc(t.src[e.s])}</span>`;
+  let h=e.a[li()];
   if(e.go)h+=`<div class="nxa-go">${e.go.map(g=>`<a href="${g[2]}"${/^http/.test(g[2])?' target="_blank" rel="noopener"':''}>${esc(g[li()])}</a>`).join('')}</div>`;
   const m=bot(h);m.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',closeSoon));
   if(e.handoff)return teamOptions();
@@ -374,7 +374,7 @@ function renderDL(m){
  const show=list.slice(0,dn);
  const per=p=>p?(L==='en'?p.replace(' e ',' and '):p):'';
  m.innerHTML=`<p>${esc(t.next)}</p>`+(show.length?`<ul class="nxa-dl">${show.map(x=>`<li><span class="nxa-d">${x.d.getDate()}<small>${t.M[x.d.getMonth()]}</small></span><span class="nxa-n">${esc(x.l[li()])}${x.p?`<small>${L==='en'?'Period':'Período'}: ${esc(per(x.p))}</small>`:''}</span></li>`).join('')}</ul>`:`<p>${esc(t.noMore)}</p>`)+
-  `<span class="nxa-src">${esc(t.src.m)}</span><div class="nxa-go"><a href="#agenda">${esc(t.agenda)}</a></div>`;
+  `<div class="nxa-go"><a href="#agenda">${esc(t.agenda)}</a></div>`;
  m.querySelector('.nxa-go a').onclick=closeSoon;
  const c=chips([[t.all,()=>{dcat='';dn=6;again(m,c)},dcat?'':'nxa-pri'],...Object.keys(t.cats).map(k=>[t.cats[k],()=>{dcat=k;dn=6;again(m,c)},dcat===k?'nxa-pri':'']),...(list.length>dn?[[t.showMore,()=>{dn+=8;again(m,c)}]]:[]),[t.back,()=>{me(t.topics);typing(topicChips)}]]);
  c.querySelectorAll('button').forEach(b=>b.disabled=false);
