@@ -3,6 +3,7 @@
 //   SMTP_USER  conta Google que envia (ex.: financeiro@noxx.pt)
 //   SMTP_PASS  palavra-passe de app dessa conta (16 letras, sem espaços)
 //   MAIL_TO    destino dos pedidos (por omissão = SMTP_USER)
+//   DUVIDAS_TO destino das perguntas do assistente (por omissão = oficial@noxx.pt)
 const nodemailer = require('nodemailer');
 
 const SITE = 'https://noxx-site.vercel.app';
@@ -80,6 +81,42 @@ ${P.map(t => `<p style="margin:0 0 14px">${t}</p>`).join('\n')}
   }
 }
 
+// Perguntas deixadas no assistente do site: seguem para o contacto geral (DUVIDAS_TO, por omissão oficial@noxx.pt).
+async function enviarDuvida(d, user, pass, res) {
+  const email = clip(d['E-mail'], 200), nome = clip(d.Nome, 120), msg = clip(d.Mensagem, 3000);
+  if (!nome || !okEmail(email) || !msg) return res.status(400).json({ success: false, message: 'Dados em falta' });
+  const to = process.env.DUVIDAS_TO || 'oficial@noxx.pt';
+  const en = d['Idioma do site'] === 'Inglês', primeiro = nome.split(/\s+/)[0];
+  const tx = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass }, connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 12000 });
+  const hora = +new Intl.DateTimeFormat('pt-PT', { hour: 'numeric', hour12: false, timeZone: 'Europe/Lisbon' }).format(new Date());
+  const P = [hora < 13 ? 'Bom dia,' : hora < 20 ? 'Boa tarde,' : 'Boa noite,', esc(msg).replace(/\n/g, '<br>'), `Com os melhores cumprimentos,<br>${esc(nome)}`];
+  const meta = `Pergunta deixada no assistente do site · ${clip(d['Recebido em'], 40)} · ${en ? 'site em inglês' : 'site em português'} · consentimento RGPD aceite`;
+  const html = `<div style="font:15px/1.6 Arial,sans-serif;color:#202124;max-width:620px">
+${P.map(t => `<p style="margin:0 0 14px">${t}</p>`).join('\n')}
+<table cellpadding="0" cellspacing="0" style="margin:22px 0 0;border-left:3px solid #869E4F;font:14px/1.5 Arial,sans-serif"><tr><td style="padding:3px 14px 3px 12px;color:#6b7785">E-mail</td><td style="padding:3px 0;color:#202124">${esc(email)}</td></tr></table>
+<p style="margin:26px 0 0;font:12px Arial,sans-serif;color:#9aa0a6">${esc(meta)}</p></div>`;
+  const text = `${P.map(t => t.replace(/<br>/g, '\n').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")).join('\n\n')}\n\nE-mail: ${email}\n\n${meta}`;
+  const assunto = msg.replace(/\s+/g, ' ').slice(0, 60) + (msg.length > 60 ? '…' : '');
+  try {
+    const pInterno = tx.sendMail({ from: { name: nome, address: user }, sender: user, to, replyTo: { name: nome, address: email }, subject: `Pergunta do site · ${assunto}`, text, html });
+    const pConf = tx.sendMail({
+      from: { name: 'NOXX Accounting for Life', address: user }, to: { name: nome, address: email }, replyTo: to,
+      subject: en ? 'We received your question · NOXX' : 'Recebemos a sua pergunta · NOXX',
+      html: shell(en ? `Thank you, ${primeiro}` : `Obrigado, ${primeiro}`,
+        en ? 'We received your question and our team will reply on business days (Mon–Fri, 9:00–18:00).' : 'Recebemos a sua pergunta e a nossa equipa responde em dias úteis (segunda a sexta, 9h–18h).',
+        [[en ? 'Your question' : 'A sua pergunta', msg]],
+        en ? 'If you need to add anything, simply reply to this e-mail.' : 'Se precisar de acrescentar alguma coisa, basta responder a este e-mail.')
+    });
+    const [ri, rc] = await Promise.allSettled([pInterno, pConf]);
+    if (rc.status === 'rejected') console.warn('confirmação da pergunta falhou', rc.reason && rc.reason.message);
+    if (ri.status === 'rejected') throw ri.reason;
+    return res.status(200).json({ success: true });
+  } catch (e) {
+    console.error('envio da pergunta falhou', e.message);
+    return res.status(502).json({ success: false, message: 'Falha no envio' });
+  }
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ success: false, message: 'Método não permitido' });
@@ -90,6 +127,7 @@ module.exports = async (req, res) => {
   d = d || {};
   if (d._honey) return res.status(200).json({ success: true }); // robô
   if (d.tipo === 'cv') return enviarCV(d, user, pass, res);
+  if (d.tipo === 'duvida') return enviarDuvida(d, user, pass, res);
   const tipo = d.tipo === 'newsletter' ? 'newsletter' : 'proposta';
   const email = clip(d['E-mail'], 200);
   if (!okEmail(email)) return res.status(400).json({ success: false, message: 'E-mail inválido' });
