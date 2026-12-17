@@ -193,12 +193,12 @@ const T={pt:{
  caseq:'Situações como essa dependem do seu caso e devem ser vistas pela nossa equipa, que lhe responde com segurança.',
  advice:'Essa pergunta depende do seu caso concreto, e este assistente não dá aconselhamento fiscal. A nossa equipa analisa a sua situação.',
  hello:'Olá! Em que posso ajudar? Escolha um tema ou escreva a sua pergunta.',thanks:'De nada! Se precisar de mais alguma coisa, estou por aqui.',
- team:'Falar com a equipa',teamIntro:'Fale com a nossa equipa:',openNow:'Estamos disponíveis agora (até às {h}).',closedNow:'Neste momento estamos fora do horário (segunda a sexta, 9h–13h e 14h–18h). Deixe mensagem e respondemos no próximo dia útil.',
- live:'Conversar agora',msg:'Deixar mensagem',call:'Ligar +351 213 536 538',mail:'Escrever para oficial@noxx.pt',
+ team:'Falar com a equipa',teamIntro:'Fale com a nossa equipa:',openNow:'Estamos disponíveis agora (até às {h}).',closedNow:'Neste momento estamos fora do horário (segunda a sexta, 9h–13h e 14h–18h). Escreva-nos e respondemos no próximo dia útil.',
+ live:'Conversar agora',msg:'Escrever à equipa',call:'Ligar +351 213 536 538',
  next:'Próximos prazos fiscais (Manual do Empresário 2027):',all:'Todos',cats:{v:'IVA',i:'IRS / IRC',s:'Seg. Social e pessoal',o:'Outros'},agenda:'Ver agenda fiscal no site',noMore:'Não há mais prazos de 2027 no Manual.',showMore:'Mostrar mais',
  fName:'Nome',fMail:'E-mail',fMsg:'A sua pergunta',fOk:'Aceito que a NOXX use estes dados para responder à minha pergunta (<a href="/privacidade.html" target="_blank">política de privacidade</a>).',fSend:'Enviar mensagem',fSending:'A enviar…',
  fErr1:'Indique o seu nome e um e-mail válido.',fErr2:'Escreva a sua pergunta.',fErr3:'Para enviar, aceite o tratamento dos dados.',
- fDone:'Obrigado, {n}. A sua mensagem foi enviada à equipa e respondemos para {e} em dias úteis.',fFail:'Não foi possível enviar agora. Escreva-nos para <a href="mailto:oficial@noxx.pt">oficial@noxx.pt</a> ou ligue <a href="tel:+351213536538">+351 213 536 538</a>.',
+ fDone:'Obrigado, {n}. A sua mensagem foi enviada à equipa e respondemos para {e} em dias úteis.',fFail:'Não foi possível enviar agora. Tente novamente ou ligue <a href="tel:+351213536538">+351 213 536 538</a>.',
  liveLoad:'A abrir a conversa com a equipa…',M:['jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.'],W:['dom.','seg.','ter.','qua.','qui.','sex.','sáb.']
 },en:{
  open:'Questions? Ask our assistant',title:'NOXX Assistant',subOn:'Team available now',subOff:'Team available on business days',close:'Close',
@@ -213,12 +213,12 @@ const T={pt:{
  caseq:'Situations like that depend on your case and should be handled by our team, who will give you a reliable answer.',
  advice:'That depends on your specific case, and this assistant does not give tax advice. Our team will look at your situation.',
  hello:'Hello! How can I help? Pick a topic or type your question.',thanks:'You\'re welcome! If you need anything else, I\'m here.',
- team:'Talk to the team',teamIntro:'Talk to our team:',openNow:'We\'re available now (until {h}).',closedNow:'We\'re currently closed (Monday to Friday, 9:00–13:00 and 14:00–18:00). Leave a message and we\'ll reply on the next business day.',
- live:'Chat now',msg:'Leave a message',call:'Call +351 213 536 538',mail:'E-mail oficial@noxx.pt',
+ team:'Talk to the team',teamIntro:'Talk to our team:',openNow:'We\'re available now (until {h}).',closedNow:'We\'re currently closed (Monday to Friday, 9:00–13:00 and 14:00–18:00). Write to us and we\'ll reply on the next business day.',
+ live:'Chat now',msg:'Write to the team',call:'Call +351 213 536 538',
  next:'Upcoming tax deadlines (Business Owner\'s Handbook 2027):',all:'All',cats:{v:'VAT',i:'IRS / IRC',s:'Social Security & staff',o:'Other'},agenda:'See the tax calendar on the site',noMore:'There are no more 2027 deadlines in the Handbook.',showMore:'Show more',
  fName:'Name',fMail:'E-mail',fMsg:'Your question',fOk:'I agree that NOXX may use this data to answer my question (<a href="/privacidade.html" target="_blank">privacy policy</a>).',fSend:'Send message',fSending:'Sending…',
  fErr1:'Please enter your name and a valid e-mail.',fErr2:'Please type your question.',fErr3:'To send, please accept the data processing.',
- fDone:'Thank you, {n}. Your message was sent to the team and we\'ll reply to {e} on business days.',fFail:'We couldn\'t send it right now. E-mail us at <a href="mailto:oficial@noxx.pt">oficial@noxx.pt</a> or call <a href="tel:+351213536538">+351 213 536 538</a>.',
+ fDone:'Thank you, {n}. Your message was sent to the team and we\'ll reply to {e} on business days.',fFail:'We couldn\'t send it right now. Please try again or call <a href="tel:+351213536538">+351 213 536 538</a>.',
  liveLoad:'Opening the chat with the team…',M:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],W:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
 }};
 
@@ -408,11 +408,10 @@ function teamOptions(){const o=isOpen();
  if(CRISP_ID)items.push([t.live,()=>live(),'nxa-pri']);
  items.push([t.msg,()=>{me(t.msg);typing(form)},CRISP_ID?'':'nxa-pri']);
  items.push([t.call,()=>{location.href='tel:+351213536538'}]);
- items.push([t.mail,()=>{location.href='mailto:oficial@noxx.pt'}]);
  items.push([t.back,()=>{me(t.topics);typing(topicChips)}]);
  const c=chips(items,true);
  /* ligar e escrever não fecham a conversa: voltam a ficar ativos */
- c.querySelectorAll('button').forEach((b,i)=>{const f=b.onclick;b.onclick=()=>{if(/^(Ligar|Call|Escrever|E-mail )/.test(b.textContent)){f();setTimeout(()=>c.querySelectorAll('button').forEach(x=>x.disabled=false),50)}else f()}})}
+ c.querySelectorAll('button').forEach((b,i)=>{const f=b.onclick;b.onclick=()=>{if(/^(Ligar|Call)/.test(b.textContent)){f();setTimeout(()=>c.querySelectorAll('button').forEach(x=>x.disabled=false),50)}else f()}})}
 
 function form(){const m=bot(`<p>${esc(t.msg)}</p><form class="nxa-fm" novalidate>
  <input name="n" autocomplete="name" placeholder="${esc(t.fName)}" aria-label="${esc(t.fName)}" maxlength="120">
