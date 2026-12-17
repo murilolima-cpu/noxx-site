@@ -3,7 +3,7 @@
 //   SMTP_USER  conta Google que envia (ex.: financeiro@noxx.pt)
 //   SMTP_PASS  palavra-passe de app dessa conta (16 letras, sem espaços)
 //   MAIL_TO    destino dos pedidos (por omissão = SMTP_USER)
-//   DUVIDAS_TO destino das perguntas do assistente (por omissão = oficial@noxx.pt)
+//   DUVIDAS_TO destino das perguntas do assistente (por omissão = murilolima@noxx.pt)
 const nodemailer = require('nodemailer');
 
 const SITE = 'https://noxx-site.vercel.app';
@@ -81,11 +81,11 @@ ${P.map(t => `<p style="margin:0 0 14px">${t}</p>`).join('\n')}
   }
 }
 
-// Perguntas deixadas no assistente do site: seguem para o contacto geral (DUVIDAS_TO, por omissão oficial@noxx.pt).
+// Perguntas deixadas no assistente do site: seguem para DUVIDAS_TO (por omissão murilolima@noxx.pt).
 async function enviarDuvida(d, user, pass, res) {
   const email = clip(d['E-mail'], 200), nome = clip(d.Nome, 120), msg = clip(d.Mensagem, 3000);
   if (!nome || !okEmail(email) || !msg) return res.status(400).json({ success: false, message: 'Dados em falta' });
-  const to = process.env.DUVIDAS_TO || 'oficial@noxx.pt';
+  const to = process.env.DUVIDAS_TO || 'murilolima@noxx.pt';
   const en = d['Idioma do site'] === 'Inglês', primeiro = nome.split(/\s+/)[0];
   const tx = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass }, connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 12000 });
   const hora = +new Intl.DateTimeFormat('pt-PT', { hour: 'numeric', hour12: false, timeZone: 'Europe/Lisbon' }).format(new Date());
