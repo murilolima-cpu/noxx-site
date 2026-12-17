@@ -183,7 +183,7 @@ const CRISP_ID='';
 const T={pt:{
  open:'Dúvidas? Pergunte ao assistente',title:'Assistente NOXX',subOn:'Equipa disponível agora',subOff:'Equipa disponível em dias úteis',close:'Fechar',
  hi:'Olá! Sou o assistente automático da NOXX. Escolha um tema ou escreva a sua pergunta. Se eu não souber responder, passo-o à nossa equipa.',
- note:'Informação geral, com base no site e no Manual do Empresário 2027 da NOXX. Não substitui o aconselhamento da equipa.',
+ note:'Este é um chat automático e não substitui o aconselhamento da equipa.',
  ph:'Escreva a sua pergunta…',send:'Enviar',topics:'Temas',back:'← Outros temas',about:'Sobre {t}, posso ajudar com:',
  src:{m:'Fonte: Manual do Empresário 2027',s:'Fonte: site da NOXX'},
  ok:'Isto respondeu à sua pergunta?',yes:'Sim, obrigado',no:'Não, falar com a equipa',more:'Outra pergunta',
@@ -203,7 +203,7 @@ const T={pt:{
 },en:{
  open:'Questions? Ask our assistant',title:'NOXX Assistant',subOn:'Team available now',subOff:'Team available on business days',close:'Close',
  hi:'Hello! I\'m NOXX\'s automatic assistant. Pick a topic or type your question. If I can\'t answer, I\'ll pass you on to our team.',
- note:'General information, based on the NOXX website and the 2027 Business Owner\'s Handbook. It does not replace advice from the team.',
+ note:'This is an automated chat and does not replace advice from the team.',
  ph:'Type your question…',send:'Send',topics:'Topics',back:'← Other topics',about:'About {t}, I can help with:',
  src:{m:'Source: Business Owner\'s Handbook 2027',s:'Source: NOXX website'},
  ok:'Did this answer your question?',yes:'Yes, thanks',no:'No, talk to the team',more:'Another question',
