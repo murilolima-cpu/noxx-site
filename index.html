@@ -317,6 +317,7 @@ section{position:relative}
 .fq .q .bd>div{overflow:hidden}
 .fq .q p{color:var(--soft);padding-bottom:24px;max-width:60ch}
 .fq aside p{color:var(--soft);margin:22px 0 28px}
+.fqa{display:flex;flex-wrap:wrap;gap:12px}.fqa .bt{cursor:pointer}
 
 /* contact */
 .ct{background:var(--grey)}
@@ -673,8 +674,8 @@ footer .fg a:hover{color:#fff;transform:translateX(4px)}
  <div class="wrap fq">
   <aside class="rv">
    <h2 class="sh"><svg class="mk"><use href="#xm"/></svg><span data-i="q0">Perguntas frequentes</span></h2>
-   <p data-i="q1">Não encontra o que procura? Ligue-nos ou escreva-nos: respondemos em dias úteis.</p>
-   <a class="bt" href="tel:+351213536538"><span>+351 213 536 538</span><span class="ar"></span></a>
+   <p data-i="q1">Não encontra o que procura? Pergunte ao nosso assistente, ligue-nos ou escreva-nos: respondemos em dias úteis.</p>
+   <div class="fqa"><button type="button" class="bt" data-assistente><span data-i="q2">Perguntar ao assistente</span><span class="ar"></span></button><a class="bt ln" href="tel:+351213536538"><span>+351 213 536 538</span></a></div>
   </aside>
   <div id="qs" class="rv d1"></div>
  </div>
@@ -790,7 +791,7 @@ v0:'Expertise',v1:'A team of certified accountants supporting companies, freelan
 a0:'Deadlines that matter',a1:'Next deadline',a2:'days',a3:'hours',a4:'min',a5:'sec',a6:'Let NOXX handle it',a7:'Calendar',a8:'Usual general dates. They can change by law or extension; we always confirm your case.',a9:'Get reminders',
 b0:'More than numbers,',b0b:'a relationship of trust',b1:'Since 1972 NOXX has supported companies and families in Lisbon. Today we are a multidisciplinary team of certified accountants, with clients from more than 20 nationalities.',b2:'We turn tax into clear decisions, anticipate deadlines and stay close all year round, not only when returns are due.',b3:"Let's talk",
 i0:'New to Portugal?',i0b:'We speak your language.',i1:'If you have recently arrived in Portugal or want to open a business here, we explain the Portuguese tax system simply and handle the legal obligations so you can start with confidence.',i2:'Talk to our international team',i3:'nationalities supported',i4:'service',i5:'team, from start to finish',
-n6:'News',w0:'Tax news',w1:'News selected by NOXX from the Order of Certified Accountants, the State Budget and specialist press. Summaries are ours: always read the original source and talk to us before deciding.',l0:'The essentials of tax, once a month',l1:'This month\'s deadlines, changes in the law and what they mean for you. No spam; unsubscribe anytime.',l2:'Your e-mail',l3:'Subscribe',l4:'I agree to receive the NOXX newsletter and know I can unsubscribe at any time. <a href="privacidade.html" target="_blank">Privacy</a>',q0:'Frequently asked questions',q1:"Can't find what you need? Call or write to us: we reply on business days.",r0:'Careers',r1:"We're hiring: Accounting Technician",r2:'Send CV',r3:'Send us your application',r4:'Accounting Technician · Lisbon',r7:'Message (optional)',r8:'I have read and accept the <a href="privacidade.html" target="_blank">privacy policy</a> and authorise the processing of my data for this recruitment process.',r9:'Close',r10:'Send application',r11:'Application sent',
+n6:'News',w0:'Tax news',w1:'News selected by NOXX from the Order of Certified Accountants, the State Budget and specialist press. Summaries are ours: always read the original source and talk to us before deciding.',l0:'The essentials of tax, once a month',l1:'This month\'s deadlines, changes in the law and what they mean for you. No spam; unsubscribe anytime.',l2:'Your e-mail',l3:'Subscribe',l4:'I agree to receive the NOXX newsletter and know I can unsubscribe at any time. <a href="privacidade.html" target="_blank">Privacy</a>',q0:'Frequently asked questions',q1:"Can't find what you need? Ask our assistant, call or write to us: we reply on business days.",q2:'Ask our assistant',r0:'Careers',r1:"We're hiring: Accounting Technician",r2:'Send CV',r3:'Send us your application',r4:'Accounting Technician · Lisbon',r7:'Message (optional)',r8:'I have read and accept the <a href="privacidade.html" target="_blank">privacy policy</a> and authorise the processing of my data for this recruitment process.',r9:'Close',r10:'Send application',r11:'Application sent',
 c0:'Contact us',c1:'Phone',c2:'Address',c3:'Hours',c4:'Monday to Friday<br>9:00–13:00 · 14:00–18:00',c5:'Already a NOXX client? Your review helps others find us.',c6:'Review us on Google',c7:'Request a proposal',c8:'General enquiry',c9:'Name',c10:'Company (optional)',c11:'Phone',c12:'Profile',c13:'How can we help?',c14:'I agree that NOXX may use this data to reply to my request.',c15:'Your request goes to our team and we reply on business days.',c16:'Send request',c17:'Thank you!',c18:'We received your request and will reply on business days. (Preview: nothing was sent.)',ce:'Required',ce2:'Invalid e-mail',
 o1:'Certified accountants since 1972',o2:'Companies',o3:'Freelancers',o4:'Individuals',o5:'Follow us',o6:'Complaints Book',o7:'© 2026 NOXX. All rights reserved.',o8:'Privacy policy',o9:'Cookies',o10:'Dispute resolution',o11:'Legal information',o12:'Certified accountants registered with the OCC',k1:'Call'};
 const PT={};document.querySelectorAll('[data-i]').forEach(e=>{PT[e.dataset.i]??=e.innerHTML});
@@ -1024,5 +1025,6 @@ apply();
 document.querySelectorAll('.rv').forEach(el=>RM?(el.classList.add('in'),el.querySelector('.odo')&&runOdo(el.querySelector('.odo'))):io.observe(el));
 go(0);onS();mqLoop();
 </script>
+<script src="/assistente.js" defer></script>
 </body>
 </html>
