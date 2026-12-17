@@ -1,0 +1,77 @@
+{
+  "atualizado": "2026-12-17",
+  "noticias": [
+    {
+      "data": "2026-12-17",
+      "fonte": "ECO",
+      "temas": ["oe"],
+      "url": "https://eco.sapo.pt/2026/12/17/seguro-diz-que-oe2027-esta-a-ser-avaliado-por-juristas-e-economistas-da-sua-casa-civil/",
+      "pt": {"titulo": "OE 2027: Presidente decide antes do Natal", "resumo": "O decreto do Orçamento chegou a Belém a 15 de dezembro e está a ser analisado por juristas e economistas. O Presidente disse que anuncia a decisão antes do Natal; o prazo legal para promulgar ou vetar termina a 4 de janeiro."},
+      "en": {"titulo": "Budget 2027: President to decide before Christmas", "resumo": "The Budget decree reached the President on 15 December and is being reviewed by lawyers and economists. He said he will announce his decision before Christmas; the legal deadline to sign or veto is 4 January."}
+    },
+    {
+      "data": "2026-12-15",
+      "fonte": "Jornal Económico",
+      "temas": ["empresas"],
+      "url": "https://jornaleconomico.sapo.pt/noticias/cerca-de-70-das-empresas-ainda-nao-aderiram-a-simplificacao-do-ciclo-contributivo/",
+      "pt": {"titulo": "Novo ciclo contributivo obrigatório a 1 de janeiro", "resumo": "O novo modelo de declaração de remunerações à Segurança Social passa a ser obrigatório para todas as entidades empregadoras em 2027. A meio de dezembro, cerca de 70% ainda não tinha aderido. Confirme se o seu programa de salários está preparado."},
+      "en": {"titulo": "New Social Security pay reporting mandatory from 1 January", "resumo": "The new model for reporting pay to Social Security becomes mandatory for all employers in 2027. By mid-December, about 70% had not yet joined. Check that your payroll software is ready."}
+    },
+    {
+      "data": "2026-12-11",
+      "fonte": "OCC · Vida Económica",
+      "temas": ["ordem", "particulares"],
+      "url": "https://www.occ.pt/pt-pt/noticias/apoio-familias-numerosas-deducao-do-irs-para-o-terceiro-dependente-e-seguintes",
+      "pt": {"titulo": "IRS: dedução maior a partir do terceiro filho", "resumo": "A Lei 67/2026 reforça a dedução à coleta de IRS para famílias com três ou mais dependentes, de forma faseada em 2027 e 2028. A Ordem explica as novas regras."},
+      "en": {"titulo": "IRS: bigger deduction from the third child", "resumo": "Law 67/2026 increases the IRS tax credit for families with three or more dependants, phased in over 2027 and 2028. The Order explains the new rules."}
+    },
+    {
+      "data": "2026-12-10",
+      "fonte": "OCC · Negócios",
+      "temas": ["ordem", "oe", "particulares"],
+      "url": "https://www.occ.pt/pt-pt/noticias/revogacao-do-irs-reduzido-para-rendas-moderadas",
+      "pt": {"titulo": "Fim da taxa de 10% para rendas moderadas", "resumo": "A versão final do OE 2027 revoga a taxa de IRS de 10% sobre rendas moderadas (até 2.300 €), em troca do IVA zero num cabaz alimentar. A Ordem defende que a revogação só pode valer para o futuro e pediu esclarecimento à AT."},
+      "en": {"titulo": "End of the 10% rate on moderate rents", "resumo": "The final 2027 Budget repeals the 10% IRS rate on moderate rents (up to €2,300), in exchange for zero VAT on a food basket. The Order argues the repeal can only apply going forward and has asked the Tax Authority to clarify."}
+    },
+    {
+      "data": "2026-11-24",
+      "fonte": "OE 2027",
+      "temas": ["oe", "particulares"],
+      "url": "https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b",
+      "pt": {"titulo": "Limites dos escalões de IRS sobem 3,88%", "resumo": "As taxas mantêm-se, mas os nove escalões são atualizados e o mínimo de existência passa para 13.580 € por ano."},
+      "en": {"titulo": "IRS bracket limits rise 3.88%", "resumo": "Rates stay the same, but all nine brackets are updated and the minimum subsistence amount rises to €13,580 a year."}
+    },
+    {
+      "data": "2026-11-24",
+      "fonte": "OE 2027",
+      "temas": ["oe", "particulares"],
+      "url": "https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b",
+      "pt": {"titulo": "Recibos verdes: retenção de 23% passa a poder ser ajustada", "resumo": "Os trabalhadores independentes vão poder ajustar a retenção na fonte ao longo do ano, de acordo com os rendimentos efetivos."},
+      "en": {"titulo": "Freelancers: the 23% withholding can now be adjusted", "resumo": "Self-employed workers will be able to adjust withholding tax during the year according to their actual income."}
+    },
+    {
+      "data": "2026-11-24",
+      "fonte": "Empresas",
+      "temas": ["oe", "empresas"],
+      "url": "https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b",
+      "pt": {"titulo": "Salário mínimo sobe para 970 € em janeiro", "resumo": "A atualização entra no processamento salarial de janeiro de 2027. Os prémios de produtividade ficam isentos de IRS e TSU até 6% do salário base anual, com condições."},
+      "en": {"titulo": "Minimum wage rises to €970 in January", "resumo": "The update applies from January 2027 payroll. Productivity bonuses are exempt from IRS and social security up to 6% of annual base salary, under conditions."}
+    },
+    {
+      "data": "2026-11-24",
+      "fonte": "OE 2027",
+      "temas": ["oe", "particulares"],
+      "url": "https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b",
+      "pt": {"titulo": "Dedução das rendas sobe para 1.000 €", "resumo": "O limite da dedução à coleta passa de 900 € para 1.000 €, e até 1.100 € para rendimentos mais baixos."},
+      "en": {"titulo": "Rent deduction rises to €1,000", "resumo": "The tax credit limit rises from €900 to €1,000, and up to €1,100 for lower incomes."}
+    },
+    {
+      "data": "2026-11-24",
+      "fonte": "OE 2027",
+      "temas": ["oe", "particulares"],
+      "url": "https://contaspoupanca.pt/dicas/2026-11-24-orcamento-do-estado-2027-as-mudancas-que-vao-mexer-na-sua-carteira-a-partir-de-janeiro-2871034b",
+      "pt": {"titulo": "IRS Jovem mantém-se em 2027", "resumo": "O regime continua a aplicar-se a jovens até aos 35 anos, nos primeiros dez anos de rendimentos do trabalho."},
+      "en": {"titulo": "IRS Jovem continues in 2027", "resumo": "The regime still applies to young people up to age 35, for their first ten years of work income."}
+    }
+  ]
+}
