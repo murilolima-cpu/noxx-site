@@ -1,4 +1,4 @@
-/* Assistente NOXX: perguntas e respostas a partir do site e do Manual do Empresário 2027. Sem IA, sem cookies. */
+/* Assistente NOXX: perguntas e respostas a partir do site, do Manual do Empresário 2027 e de fontes oficiais. Sem IA, sem cookies. */
 (function(){
 /* Base de conhecimento do assistente: só conteúdo do site e do Manual do Empresário 2027 da NOXX.
    Cada entrada: t = tema, q = pergunta [pt, en], a = resposta [pt, en], k = palavras-chave (sem acentos),
@@ -7,6 +7,8 @@ const TOPICS=[
  ['prazos','Prazos fiscais','Tax deadlines'],
  ['irs','IRS e particulares','Personal income tax (IRS)'],
  ['arranque','Abrir empresa','Starting a company'],
+ ['iva','IVA','VAT'],
+ ['indep','Recibos verdes (independentes)','Freelancers (recibos verdes)'],
  ['despesas','Despesas e faturas','Expenses and invoices'],
  ['rh','Trabalhadores e salários','Employees and payroll'],
  ['noxx','Enviar documentos à NOXX','Sending documents to NOXX'],
@@ -63,9 +65,9 @@ const KB=[
   a:['<ul><li><b>Conta bancária:</b> tem de ser aberta até 5 dias após a constituição, num banco registado no Banco de Portugal (os impostos portugueses não se pagam com uma conta estrangeira). Leve ao banco o RCBE e a certidão permanente.</li><li><b>Declaração de início de atividade:</b> até 15 dias após a constituição.</li></ul>',
      '<ul><li><b>Bank account:</b> must be opened within 5 days of incorporation, with a bank registered with Banco de Portugal (Portuguese taxes cannot be paid from a foreign account). Take the RCBE and the permanent certificate to the bank.</li><li><b>Declaration of start of activity:</b> within 15 days of incorporation.</li></ul>'],
   k:'conta bancaria banco inicio atividade abrir prazo dias constituicao estrangeira bank account start activity days incorporation foreign'},
- {t:'arranque',s:'m',q:['Mensal ou trimestral: qual é o meu regime de IVA?','Monthly or quarterly: which VAT regime applies?'],
-  a:['<p>Segundo o Manual: <b>mensal</b> se o volume de negócios esperado for igual ou superior a 650.000,00 €, ou por opção; <b>trimestral</b> se for inferior a 650.000,00 €.</p><p>Para saber o que se aplica ao seu caso, fale com a equipa.</p>',
-     '<p>According to the Handbook: <b>monthly</b> if expected turnover is €650,000.00 or more, or by choice; <b>quarterly</b> if it is below €650,000.00.</p><p>To find out what applies to you, talk to the team.</p>'],
+ {t:'iva',s:'m',q:['Mensal ou trimestral: qual é o meu regime de IVA?','Monthly or quarterly: which VAT regime applies?'],
+  a:['<p><b>Mensal</b> se o volume de negócios esperado for igual ou superior a 650.000,00 €, ou por opção; <b>trimestral</b> se for inferior a 650.000,00 €.</p><p>Para saber o que se aplica ao seu caso, fale com a equipa.</p>',
+     '<p><b>Monthly</b> if expected turnover is €650,000.00 or more, or by choice; <b>quarterly</b> if it is below €650,000.00.</p><p>To find out what applies to you, talk to the team.</p>'],
   k:'regime iva mensal trimestral volume negocios 650 vat regime monthly quarterly turnover'},
  {t:'arranque',s:'m',q:['O que faço às senhas das Finanças e da Segurança Social?','What do I do with the tax and Social Security passwords?'],
   a:['<p>A senha da Autoridade Tributária e o código da Segurança Social chegam por carta à sede da empresa. Assim que chegarem, envie-os à equipa responsável na NOXX. Sempre que mudarem, avise-nos.</p>',
@@ -76,9 +78,29 @@ const KB=[
      '<p>Your invoicing software must be certified by the Tax Authority, and the invoice series must be created and reported before you start invoicing. NOXX can help with this.</p>'],
   k:'programa faturacao software certificado series faturar invoicing software certified series'},
  {t:'arranque',s:'m',q:['O que preciso para abrir um estabelecimento?','What do I need to open premises?'],
-  a:['<p>Checklist do Manual:</p><ul><li>CAE e objeto social adequados</li><li>Utilização autorizada do imóvel</li><li>Licenciamento ou comunicação prévia (confirme na câmara municipal e nas entidades do setor)</li><li>Livro de Reclamações físico e eletrónico</li><li>Horário de funcionamento</li><li>Programa de faturação certificado</li><li>Mapa de horário de trabalho e mapa de férias</li><li>Higiene e segurança no trabalho, seguros e o Centro de Arbitragem de Consumo (RAL) da sua atividade</li></ul><p>Comunique à NOXX a data de abertura, o contrato de arrendamento, o programa de faturação e as contratações.</p>',
-     '<p>Handbook checklist:</p><ul><li>Suitable CAE code and corporate purpose</li><li>Authorised use of the property</li><li>Licence or prior notice (check with the town council and sector bodies)</li><li>Paper and electronic Complaints Book</li><li>Opening hours</li><li>Certified invoicing software</li><li>Working hours schedule and holiday schedule</li><li>Health and safety at work, insurance and the consumer arbitration centre (RAL) for your activity</li></ul><p>Tell NOXX the opening date, lease agreement, invoicing software and any hiring.</p>'],
+  a:['<p>Checklist de abertura:</p><ul><li>CAE e objeto social adequados</li><li>Utilização autorizada do imóvel</li><li>Licenciamento ou comunicação prévia (confirme na câmara municipal e nas entidades do setor)</li><li>Livro de Reclamações físico e eletrónico</li><li>Horário de funcionamento</li><li>Programa de faturação certificado</li><li>Mapa de horário de trabalho e mapa de férias</li><li>Higiene e segurança no trabalho, seguros e o Centro de Arbitragem de Consumo (RAL) da sua atividade</li></ul><p>Comunique à NOXX a data de abertura, o contrato de arrendamento, o programa de faturação e as contratações.</p>',
+     '<p>Opening checklist:</p><ul><li>Suitable CAE code and corporate purpose</li><li>Authorised use of the property</li><li>Licence or prior notice (check with the town council and sector bodies)</li><li>Paper and electronic Complaints Book</li><li>Opening hours</li><li>Certified invoicing software</li><li>Working hours schedule and holiday schedule</li><li>Health and safety at work, insurance and the consumer arbitration centre (RAL) for your activity</li></ul><p>Tell NOXX the opening date, lease agreement, invoicing software and any hiring.</p>'],
   k:'estabelecimento loja abrir espaco licenca licenciamento livro reclamacoes cae horario premises shop open licence complaints book'},
+
+ /* iva (fontes oficiais: Código do IVA, Portal das Finanças) */
+ {t:'iva',q:['Quais são as taxas de IVA?','What are the VAT rates?'],
+  a:['<p>No continente, o IVA tem três taxas:</p><ul><li><b>6%</b> (taxa reduzida)</li><li><b>13%</b> (taxa intermédia)</li><li><b>23%</b> (taxa normal, aplicada a tudo o que não está nas listas das taxas reduzida e intermédia)</li></ul><p>A Madeira e os Açores têm taxas próprias, mais baixas. Para saber que taxa se aplica ao seu produto ou serviço, fale com a equipa.</p>',
+     '<p>On the mainland, VAT has three rates:</p><ul><li><b>6%</b> (reduced rate)</li><li><b>13%</b> (intermediate rate)</li><li><b>23%</b> (standard rate, for everything not on the reduced or intermediate lists)</li></ul><p>Madeira and the Azores have their own, lower rates. To find out which rate applies to your product or service, talk to the team.</p>'],
+  k:'taxa taxas iva 23 13 6 normal intermedia reduzida percentagem continente madeira acores vat rate rates standard reduced'},
+ {t:'iva',q:['Posso ficar isento de IVA?','Can I be exempt from VAT?'],
+  a:['<p>Existe um regime especial de isenção (artigo 53.º do Código do IVA) para quem, no ano civil anterior, não ultrapassou <b>15.000 €</b> de volume de negócios em Portugal e não faz exportações nem atividades relacionadas.</p><p>Quem começa atividade declara o volume de negócios previsto para esse ano. Para confirmar se o regime se aplica ao seu caso, fale com a equipa.</p>',
+     '<p>There is a special exemption regime (article 53 of the VAT Code) for those whose turnover in Portugal did not exceed <b>€15,000</b> in the previous calendar year and who do not export or carry out related activities.</p><p>If you are starting out, you declare the turnover you expect for that year. To confirm whether the regime applies to you, talk to the team.</p>'],
+  k:'isento isencao iva artigo 53 15000 15 mil limite regime especial pequeno exempt exemption vat threshold small'},
+
+ /* independentes (fontes oficiais: Segurança Social, Código do IRS) */
+ {t:'indep',q:['Quanto desconto para a Segurança Social a recibos verdes?','How much Social Security do freelancers pay?'],
+  a:['<ul><li><b>Taxa:</b> 21,4% (25,2% para empresários em nome individual e cônjuges).</li><li><b>Base:</b> 70% do valor dos serviços prestados ou 20% das vendas de bens, declarados de três em três meses.</li><li><b>Contribuição mínima:</b> 20 € por mês, quando não há rendimentos ou o valor calculado é inferior.</li><li><b>Início de atividade:</b> só começa a pagar no 12.º mês após o início de atividade.</li></ul><p>A declaração trimestral entrega-se até ao fim de janeiro, abril, julho e outubro.</p>',
+     '<ul><li><b>Rate:</b> 21.4% (25.2% for sole traders and their spouses).</li><li><b>Base:</b> 70% of services provided or 20% of sales of goods, declared every three months.</li><li><b>Minimum contribution:</b> €20 per month, when there is no income or the amount due is lower.</li><li><b>Starting out:</b> you only start paying in the 12th month after starting your activity.</li></ul><p>The quarterly return is due by the end of January, April, July and October.</p>'],
+  k:'seguranca social recibos verdes independente quanto desconto contribuicao taxa 21 4 70 rendimento relevante primeiro ano isencao 12 meses minimo freelancer social security contribution rate first year'},
+ {t:'indep',q:['Qual é a retenção na fonte nos recibos verdes?','What is the withholding tax on recibos verdes?'],
+  a:['<p>Desde 2025, a taxa de retenção na fonte de IRS para as atividades profissionais a recibos verdes é de <b>23%</b> (antes era 25%). Pode optar por reter 25%.</p><p>Há situações em que não é obrigatório reter, por exemplo quando o cliente é um particular. Para saber o que se aplica a si, fale com a equipa.</p>',
+     '<p>Since 2025, the IRS withholding rate for professional activities on recibos verdes is <b>23%</b> (previously 25%). You can choose to withhold 25%.</p><p>In some cases withholding is not required, for example when the client is a private individual. To find out what applies to you, talk to the team.</p>'],
+  k:'retencao fonte recibos verdes 23 25 irs categoria b independente withholding tax freelancer'},
 
  /* despesas */
  {t:'despesas',s:'m',q:['Que faturas são aceites como gasto da empresa?','Which invoices are accepted as company expenses?'],
@@ -193,12 +215,12 @@ const T={pt:{
  caseq:'Situações como essa dependem do seu caso e devem ser vistas pela nossa equipa, que lhe responde com segurança.',
  advice:'Essa pergunta depende do seu caso concreto, e este assistente não dá aconselhamento fiscal. A nossa equipa analisa a sua situação.',
  hello:'Olá! Em que posso ajudar? Escolha um tema ou escreva a sua pergunta.',thanks:'De nada! Se precisar de mais alguma coisa, estou por aqui.',
- team:'Falar com a equipa',teamIntro:'Fale com a nossa equipa:',openNow:'Estamos disponíveis agora (até às {h}).',closedNow:'Neste momento estamos fora do horário (segunda a sexta, 9h–13h e 14h–18h). Deixe mensagem e respondemos no próximo dia útil.',
- live:'Conversar agora',msg:'Deixar mensagem',call:'Ligar +351 213 536 538',mail:'Escrever para oficial@noxx.pt',
- next:'Próximos prazos fiscais (Manual do Empresário 2027):',all:'Todos',cats:{v:'IVA',i:'IRS / IRC',s:'Seg. Social e pessoal',o:'Outros'},agenda:'Ver agenda fiscal no site',noMore:'Não há mais prazos de 2027 no Manual.',showMore:'Mostrar mais',
+ team:'Falar com a equipa',teamIntro:'Fale com a nossa equipa:',openNow:'Estamos disponíveis agora (até às {h}).',closedNow:'Neste momento estamos fora do horário (segunda a sexta, 9h–13h e 14h–18h). Escreva-nos e respondemos no próximo dia útil.',
+ live:'Conversar agora',msg:'Escrever à equipa',call:'Ligar +351 213 536 538',
+ next:'Próximos prazos fiscais:',all:'Todos',cats:{v:'IVA',i:'IRS / IRC',s:'Seg. Social e pessoal',o:'Outros'},agenda:'Ver agenda fiscal no site',noMore:'Não há mais prazos para 2027.',showMore:'Mostrar mais',
  fName:'Nome',fMail:'E-mail',fMsg:'A sua pergunta',fOk:'Aceito que a NOXX use estes dados para responder à minha pergunta (<a href="/privacidade.html" target="_blank">política de privacidade</a>).',fSend:'Enviar mensagem',fSending:'A enviar…',
  fErr1:'Indique o seu nome e um e-mail válido.',fErr2:'Escreva a sua pergunta.',fErr3:'Para enviar, aceite o tratamento dos dados.',
- fDone:'Obrigado, {n}. A sua mensagem foi enviada à equipa e respondemos para {e} em dias úteis.',fFail:'Não foi possível enviar agora. Escreva-nos para <a href="mailto:oficial@noxx.pt">oficial@noxx.pt</a> ou ligue <a href="tel:+351213536538">+351 213 536 538</a>.',
+ fDone:'Obrigado, {n}. A sua mensagem foi enviada à equipa e respondemos para {e} em dias úteis.',fFail:'Não foi possível enviar agora. Tente novamente ou ligue <a href="tel:+351213536538">+351 213 536 538</a>.',
  liveLoad:'A abrir a conversa com a equipa…',M:['jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.'],W:['dom.','seg.','ter.','qua.','qui.','sex.','sáb.']
 },en:{
  open:'Questions? Ask our assistant',title:'NOXX Assistant',subOn:'Team available now',subOff:'Team available on business days',close:'Close',
@@ -213,12 +235,12 @@ const T={pt:{
  caseq:'Situations like that depend on your case and should be handled by our team, who will give you a reliable answer.',
  advice:'That depends on your specific case, and this assistant does not give tax advice. Our team will look at your situation.',
  hello:'Hello! How can I help? Pick a topic or type your question.',thanks:'You\'re welcome! If you need anything else, I\'m here.',
- team:'Talk to the team',teamIntro:'Talk to our team:',openNow:'We\'re available now (until {h}).',closedNow:'We\'re currently closed (Monday to Friday, 9:00–13:00 and 14:00–18:00). Leave a message and we\'ll reply on the next business day.',
- live:'Chat now',msg:'Leave a message',call:'Call +351 213 536 538',mail:'E-mail oficial@noxx.pt',
- next:'Upcoming tax deadlines (Business Owner\'s Handbook 2027):',all:'All',cats:{v:'VAT',i:'IRS / IRC',s:'Social Security & staff',o:'Other'},agenda:'See the tax calendar on the site',noMore:'There are no more 2027 deadlines in the Handbook.',showMore:'Show more',
+ team:'Talk to the team',teamIntro:'Talk to our team:',openNow:'We\'re available now (until {h}).',closedNow:'We\'re currently closed (Monday to Friday, 9:00–13:00 and 14:00–18:00). Write to us and we\'ll reply on the next business day.',
+ live:'Chat now',msg:'Write to the team',call:'Call +351 213 536 538',
+ next:'Upcoming tax deadlines:',all:'All',cats:{v:'VAT',i:'IRS / IRC',s:'Social Security & staff',o:'Other'},agenda:'See the tax calendar on the site',noMore:'There are no more deadlines for 2027.',showMore:'Show more',
  fName:'Name',fMail:'E-mail',fMsg:'Your question',fOk:'I agree that NOXX may use this data to answer my question (<a href="/privacidade.html" target="_blank">privacy policy</a>).',fSend:'Send message',fSending:'Sending…',
  fErr1:'Please enter your name and a valid e-mail.',fErr2:'Please type your question.',fErr3:'To send, please accept the data processing.',
- fDone:'Thank you, {n}. Your message was sent to the team and we\'ll reply to {e} on business days.',fFail:'We couldn\'t send it right now. E-mail us at <a href="mailto:oficial@noxx.pt">oficial@noxx.pt</a> or call <a href="tel:+351213536538">+351 213 536 538</a>.',
+ fDone:'Thank you, {n}. Your message was sent to the team and we\'ll reply to {e} on business days.',fFail:'We couldn\'t send it right now. Please try again or call <a href="tel:+351213536538">+351 213 536 538</a>.',
  liveLoad:'Opening the chat with the team…',M:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],W:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
 }};
 
@@ -358,7 +380,7 @@ function answer(e,silent){if(!silent)me(e.q[li()]);
  (silent?f=>f():typing)(()=>{
   if(e.fn==='next')return deadlines();
   if(e.fn==='agenda'){bot(`<p>${esc(e.q[li()])}</p><div class="nxa-go"><a href="#agenda">${esc(t.agenda)}</a></div>`).querySelector('a').onclick=closeSoon;return deadlines()}
-  let h=e.a[li()];if(e.s)h+=`<span class="nxa-src">${esc(t.src[e.s])}</span>`;
+  let h=e.a[li()];
   if(e.go)h+=`<div class="nxa-go">${e.go.map(g=>`<a href="${g[2]}"${/^http/.test(g[2])?' target="_blank" rel="noopener"':''}>${esc(g[li()])}</a>`).join('')}</div>`;
   const m=bot(h);m.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',closeSoon));
   if(e.handoff)return teamOptions();
@@ -374,7 +396,7 @@ function renderDL(m){
  const show=list.slice(0,dn);
  const per=p=>p?(L==='en'?p.replace(' e ',' and '):p):'';
  m.innerHTML=`<p>${esc(t.next)}</p>`+(show.length?`<ul class="nxa-dl">${show.map(x=>`<li><span class="nxa-d">${x.d.getDate()}<small>${t.M[x.d.getMonth()]}</small></span><span class="nxa-n">${esc(x.l[li()])}${x.p?`<small>${L==='en'?'Period':'Período'}: ${esc(per(x.p))}</small>`:''}</span></li>`).join('')}</ul>`:`<p>${esc(t.noMore)}</p>`)+
-  `<span class="nxa-src">${esc(t.src.m)}</span><div class="nxa-go"><a href="#agenda">${esc(t.agenda)}</a></div>`;
+  `<div class="nxa-go"><a href="#agenda">${esc(t.agenda)}</a></div>`;
  m.querySelector('.nxa-go a').onclick=closeSoon;
  const c=chips([[t.all,()=>{dcat='';dn=6;again(m,c)},dcat?'':'nxa-pri'],...Object.keys(t.cats).map(k=>[t.cats[k],()=>{dcat=k;dn=6;again(m,c)},dcat===k?'nxa-pri':'']),...(list.length>dn?[[t.showMore,()=>{dn+=8;again(m,c)}]]:[]),[t.back,()=>{me(t.topics);typing(topicChips)}]]);
  c.querySelectorAll('button').forEach(b=>b.disabled=false);
@@ -383,7 +405,7 @@ function renderDL(m){
 
 /* pesquisa por palavras */
 const CASE=/\b(divida|dividas|coima|coimas|multa|penhora|inspecao|notificacao|notificado|atraso|atrasado|esqueci|penalty|fine|debt|late|inspection|notice)\b/;
-const ADV=/\b(devo|deveria|taxa|escalao|escaloes|compensa|vale a pena|melhor opcao|melhor regime|qual e melhor|qual o melhor|posso deduzir|quanto (vou )?pag|quanto e que pago|simula|calcul|aconselh|tax rate|bracket|should i|is it better|better option|can i deduct|how much (will|do) i pay|calculate|advise)/;
+const ADV=/\b(devo|deveria|taxa de irs|taxa irs|escalao|escaloes|compensa|vale a pena|melhor opcao|melhor regime|qual e melhor|qual o melhor|posso deduzir|quanto (vou )?pag|quanto e que pago|simula|calcul|aconselh|tax rate|bracket|should i|is it better|better option|can i deduct|how much (will|do) i pay|calculate|advise)/;
 function search(q){const w=words(q);if(!w.length)return[];
  return KB.map(e=>{const kk=norm(e.k+' '+e.q[0]+' '+e.q[1]),qq=norm(e.q[li()]),aa=norm(e.a?e.a[li()].replace(/<[^>]+>/g,' '):'');let s=0;
   w.forEach(x=>{const st=x.length>6?x.slice(0,6):x.replace(/s$/,''),re=new RegExp('\\b'+st);if(re.test(kk))s+=2;if(re.test(qq))s+=1.5;if(re.test(aa))s+=.5});
@@ -408,11 +430,10 @@ function teamOptions(){const o=isOpen();
  if(CRISP_ID)items.push([t.live,()=>live(),'nxa-pri']);
  items.push([t.msg,()=>{me(t.msg);typing(form)},CRISP_ID?'':'nxa-pri']);
  items.push([t.call,()=>{location.href='tel:+351213536538'}]);
- items.push([t.mail,()=>{location.href='mailto:oficial@noxx.pt'}]);
  items.push([t.back,()=>{me(t.topics);typing(topicChips)}]);
  const c=chips(items,true);
  /* ligar e escrever não fecham a conversa: voltam a ficar ativos */
- c.querySelectorAll('button').forEach((b,i)=>{const f=b.onclick;b.onclick=()=>{if(/^(Ligar|Call|Escrever|E-mail )/.test(b.textContent)){f();setTimeout(()=>c.querySelectorAll('button').forEach(x=>x.disabled=false),50)}else f()}})}
+ c.querySelectorAll('button').forEach((b,i)=>{const f=b.onclick;b.onclick=()=>{if(/^(Ligar|Call)/.test(b.textContent)){f();setTimeout(()=>c.querySelectorAll('button').forEach(x=>x.disabled=false),50)}else f()}})}
 
 function form(){const m=bot(`<p>${esc(t.msg)}</p><form class="nxa-fm" novalidate>
  <input name="n" autocomplete="name" placeholder="${esc(t.fName)}" aria-label="${esc(t.fName)}" maxlength="120">
