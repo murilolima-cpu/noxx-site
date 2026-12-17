@@ -1,4 +1,4 @@
-/* Assistente NOXX: perguntas e respostas a partir do site e do Manual do Empresário 2027. Sem IA, sem cookies. */
+/* Assistente NOXX: perguntas e respostas a partir do site, do Manual do Empresário 2027 e de fontes oficiais. Sem IA, sem cookies. */
 (function(){
 /* Base de conhecimento do assistente: só conteúdo do site e do Manual do Empresário 2027 da NOXX.
    Cada entrada: t = tema, q = pergunta [pt, en], a = resposta [pt, en], k = palavras-chave (sem acentos),
@@ -7,6 +7,8 @@ const TOPICS=[
  ['prazos','Prazos fiscais','Tax deadlines'],
  ['irs','IRS e particulares','Personal income tax (IRS)'],
  ['arranque','Abrir empresa','Starting a company'],
+ ['iva','IVA','VAT'],
+ ['indep','Recibos verdes (independentes)','Freelancers (recibos verdes)'],
  ['despesas','Despesas e faturas','Expenses and invoices'],
  ['rh','Trabalhadores e salários','Employees and payroll'],
  ['noxx','Enviar documentos à NOXX','Sending documents to NOXX'],
@@ -63,7 +65,7 @@ const KB=[
   a:['<ul><li><b>Conta bancária:</b> tem de ser aberta até 5 dias após a constituição, num banco registado no Banco de Portugal (os impostos portugueses não se pagam com uma conta estrangeira). Leve ao banco o RCBE e a certidão permanente.</li><li><b>Declaração de início de atividade:</b> até 15 dias após a constituição.</li></ul>',
      '<ul><li><b>Bank account:</b> must be opened within 5 days of incorporation, with a bank registered with Banco de Portugal (Portuguese taxes cannot be paid from a foreign account). Take the RCBE and the permanent certificate to the bank.</li><li><b>Declaration of start of activity:</b> within 15 days of incorporation.</li></ul>'],
   k:'conta bancaria banco inicio atividade abrir prazo dias constituicao estrangeira bank account start activity days incorporation foreign'},
- {t:'arranque',s:'m',q:['Mensal ou trimestral: qual é o meu regime de IVA?','Monthly or quarterly: which VAT regime applies?'],
+ {t:'iva',s:'m',q:['Mensal ou trimestral: qual é o meu regime de IVA?','Monthly or quarterly: which VAT regime applies?'],
   a:['<p><b>Mensal</b> se o volume de negócios esperado for igual ou superior a 650.000,00 €, ou por opção; <b>trimestral</b> se for inferior a 650.000,00 €.</p><p>Para saber o que se aplica ao seu caso, fale com a equipa.</p>',
      '<p><b>Monthly</b> if expected turnover is €650,000.00 or more, or by choice; <b>quarterly</b> if it is below €650,000.00.</p><p>To find out what applies to you, talk to the team.</p>'],
   k:'regime iva mensal trimestral volume negocios 650 vat regime monthly quarterly turnover'},
@@ -79,6 +81,26 @@ const KB=[
   a:['<p>Checklist de abertura:</p><ul><li>CAE e objeto social adequados</li><li>Utilização autorizada do imóvel</li><li>Licenciamento ou comunicação prévia (confirme na câmara municipal e nas entidades do setor)</li><li>Livro de Reclamações físico e eletrónico</li><li>Horário de funcionamento</li><li>Programa de faturação certificado</li><li>Mapa de horário de trabalho e mapa de férias</li><li>Higiene e segurança no trabalho, seguros e o Centro de Arbitragem de Consumo (RAL) da sua atividade</li></ul><p>Comunique à NOXX a data de abertura, o contrato de arrendamento, o programa de faturação e as contratações.</p>',
      '<p>Opening checklist:</p><ul><li>Suitable CAE code and corporate purpose</li><li>Authorised use of the property</li><li>Licence or prior notice (check with the town council and sector bodies)</li><li>Paper and electronic Complaints Book</li><li>Opening hours</li><li>Certified invoicing software</li><li>Working hours schedule and holiday schedule</li><li>Health and safety at work, insurance and the consumer arbitration centre (RAL) for your activity</li></ul><p>Tell NOXX the opening date, lease agreement, invoicing software and any hiring.</p>'],
   k:'estabelecimento loja abrir espaco licenca licenciamento livro reclamacoes cae horario premises shop open licence complaints book'},
+
+ /* iva (fontes oficiais: Código do IVA, Portal das Finanças) */
+ {t:'iva',q:['Quais são as taxas de IVA?','What are the VAT rates?'],
+  a:['<p>No continente, o IVA tem três taxas:</p><ul><li><b>6%</b> (taxa reduzida)</li><li><b>13%</b> (taxa intermédia)</li><li><b>23%</b> (taxa normal, aplicada a tudo o que não está nas listas das taxas reduzida e intermédia)</li></ul><p>A Madeira e os Açores têm taxas próprias, mais baixas. Para saber que taxa se aplica ao seu produto ou serviço, fale com a equipa.</p>',
+     '<p>On the mainland, VAT has three rates:</p><ul><li><b>6%</b> (reduced rate)</li><li><b>13%</b> (intermediate rate)</li><li><b>23%</b> (standard rate, for everything not on the reduced or intermediate lists)</li></ul><p>Madeira and the Azores have their own, lower rates. To find out which rate applies to your product or service, talk to the team.</p>'],
+  k:'taxa taxas iva 23 13 6 normal intermedia reduzida percentagem continente madeira acores vat rate rates standard reduced'},
+ {t:'iva',q:['Posso ficar isento de IVA?','Can I be exempt from VAT?'],
+  a:['<p>Existe um regime especial de isenção (artigo 53.º do Código do IVA) para quem, no ano civil anterior, não ultrapassou <b>15.000 €</b> de volume de negócios em Portugal e não faz exportações nem atividades relacionadas.</p><p>Quem começa atividade declara o volume de negócios previsto para esse ano. Para confirmar se o regime se aplica ao seu caso, fale com a equipa.</p>',
+     '<p>There is a special exemption regime (article 53 of the VAT Code) for those whose turnover in Portugal did not exceed <b>€15,000</b> in the previous calendar year and who do not export or carry out related activities.</p><p>If you are starting out, you declare the turnover you expect for that year. To confirm whether the regime applies to you, talk to the team.</p>'],
+  k:'isento isencao iva artigo 53 15000 15 mil limite regime especial pequeno exempt exemption vat threshold small'},
+
+ /* independentes (fontes oficiais: Segurança Social, Código do IRS) */
+ {t:'indep',q:['Quanto desconto para a Segurança Social a recibos verdes?','How much Social Security do freelancers pay?'],
+  a:['<ul><li><b>Taxa:</b> 21,4% (25,2% para empresários em nome individual e cônjuges).</li><li><b>Base:</b> 70% do valor dos serviços prestados ou 20% das vendas de bens, declarados de três em três meses.</li><li><b>Contribuição mínima:</b> 20 € por mês, quando não há rendimentos ou o valor calculado é inferior.</li><li><b>Início de atividade:</b> só começa a pagar no 12.º mês após o início de atividade.</li></ul><p>A declaração trimestral entrega-se até ao fim de janeiro, abril, julho e outubro.</p>',
+     '<ul><li><b>Rate:</b> 21.4% (25.2% for sole traders and their spouses).</li><li><b>Base:</b> 70% of services provided or 20% of sales of goods, declared every three months.</li><li><b>Minimum contribution:</b> €20 per month, when there is no income or the amount due is lower.</li><li><b>Starting out:</b> you only start paying in the 12th month after starting your activity.</li></ul><p>The quarterly return is due by the end of January, April, July and October.</p>'],
+  k:'seguranca social recibos verdes independente quanto desconto contribuicao taxa 21 4 70 rendimento relevante primeiro ano isencao 12 meses minimo freelancer social security contribution rate first year'},
+ {t:'indep',q:['Qual é a retenção na fonte nos recibos verdes?','What is the withholding tax on recibos verdes?'],
+  a:['<p>Desde 2025, a taxa de retenção na fonte de IRS para as atividades profissionais a recibos verdes é de <b>23%</b> (antes era 25%). Pode optar por reter 25%.</p><p>Há situações em que não é obrigatório reter, por exemplo quando o cliente é um particular. Para saber o que se aplica a si, fale com a equipa.</p>',
+     '<p>Since 2025, the IRS withholding rate for professional activities on recibos verdes is <b>23%</b> (previously 25%). You can choose to withhold 25%.</p><p>In some cases withholding is not required, for example when the client is a private individual. To find out what applies to you, talk to the team.</p>'],
+  k:'retencao fonte recibos verdes 23 25 irs categoria b independente withholding tax freelancer'},
 
  /* despesas */
  {t:'despesas',s:'m',q:['Que faturas são aceites como gasto da empresa?','Which invoices are accepted as company expenses?'],
@@ -383,7 +405,7 @@ function renderDL(m){
 
 /* pesquisa por palavras */
 const CASE=/\b(divida|dividas|coima|coimas|multa|penhora|inspecao|notificacao|notificado|atraso|atrasado|esqueci|penalty|fine|debt|late|inspection|notice)\b/;
-const ADV=/\b(devo|deveria|taxa|escalao|escaloes|compensa|vale a pena|melhor opcao|melhor regime|qual e melhor|qual o melhor|posso deduzir|quanto (vou )?pag|quanto e que pago|simula|calcul|aconselh|tax rate|bracket|should i|is it better|better option|can i deduct|how much (will|do) i pay|calculate|advise)/;
+const ADV=/\b(devo|deveria|taxa de irs|taxa irs|escalao|escaloes|compensa|vale a pena|melhor opcao|melhor regime|qual e melhor|qual o melhor|posso deduzir|quanto (vou )?pag|quanto e que pago|simula|calcul|aconselh|tax rate|bracket|should i|is it better|better option|can i deduct|how much (will|do) i pay|calculate|advise)/;
 function search(q){const w=words(q);if(!w.length)return[];
  return KB.map(e=>{const kk=norm(e.k+' '+e.q[0]+' '+e.q[1]),qq=norm(e.q[li()]),aa=norm(e.a?e.a[li()].replace(/<[^>]+>/g,' '):'');let s=0;
   w.forEach(x=>{const st=x.length>6?x.slice(0,6):x.replace(/s$/,''),re=new RegExp('\\b'+st);if(re.test(kk))s+=2;if(re.test(qq))s+=1.5;if(re.test(aa))s+=.5});
